@@ -46,7 +46,7 @@ CATEGORIES: dict[str, list[str]] = {
         "lets-do-bakery-farmcharm-compat", "lets-do-furniture",
     ],
     "Exploration": [
-        "terralith", "structory", "structory-towers", "towns-and-towers", "explorify",
+        "terralith", "structory", "towns-and-towers", "explorify",
         "yungs-better-dungeons", "yungs-better-mineshafts", "yungs-better-strongholds",
         "yungs-better-desert-temples", "natures-compass", "explorers-compass",
     ],

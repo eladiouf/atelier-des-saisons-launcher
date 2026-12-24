@@ -4,7 +4,7 @@
  "pack_version": "1.0.0",
  "minecraft": "1.21.1",
  "loader": "neoforge-21.1.268",
- "generated_at": "2026-12-24T22:30:46+00:00",
+ "generated_at": "2026-12-24T22:35:17+00:00",
  "repo": "eladiouf/atelier-des-saisons-launcher",
  "release": "pack-v1",
  "bundle": {
@@ -836,172 +836,165 @@
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0117_Structory_26.2_v1.3.7.jar"
   },
   {
-   "path": "mods/Structory_Towers_26.2_v1.0.17.jar",
-   "size": 491515,
-   "sha256": "226d8cb187e0d4fb75571db017c0abb26176aec16586c337a1b5620f3805a372",
-   "asset": "ads_0118_Structory_Towers_26.2_v1.0.17.jar",
-   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0118_Structory_Towers_26.2_v1.0.17.jar"
-  },
-  {
    "path": "mods/structure_pool_api-neoforge-1.2.1+1.21.1.jar",
    "size": 140459,
    "sha256": "c18460025b07bc05fdc95bf62621c6b56f45e4eeb1c319f12787f39eb9315ea9",
-   "asset": "ads_0119_structure_pool_api-neoforge-1.2.1_1.21.1.jar",
-   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0119_structure_pool_api-neoforge-1.2.1_1.21.1.jar"
+   "asset": "ads_0118_structure_pool_api-neoforge-1.2.1_1.21.1.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0118_structure_pool_api-neoforge-1.2.1_1.21.1.jar"
   },
   {
    "path": "mods/supplementaries-1.21.1-4.1.8-neoforge.jar",
    "size": 13948218,
    "sha256": "ba067ea6bf840b7fe8cf5d5c0085cc771046efa1e1c34023857f6a984ce15451",
-   "asset": "ads_0120_supplementaries-1.21.1-4.1.8-neoforge.jar",
-   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0120_supplementaries-1.21.1-4.1.8-neoforge.jar"
+   "asset": "ads_0119_supplementaries-1.21.1-4.1.8-neoforge.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0119_supplementaries-1.21.1-4.1.8-neoforge.jar"
   },
   {
    "path": "mods/t_and_t-fabric-neoforge-1.13.11.jar",
    "size": 3553006,
    "sha256": "270fc0d1c99e54bc15f43d64bdaac60a90cb896efc357af624988e677136440f",
-   "asset": "ads_0121_t_and_t-fabric-neoforge-1.13.11.jar",
-   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0121_t_and_t-fabric-neoforge-1.13.11.jar"
+   "asset": "ads_0120_t_and_t-fabric-neoforge-1.13.11.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0120_t_and_t-fabric-neoforge-1.13.11.jar"
   },
   {
    "path": "mods/Terralith_1.21.1_v2.6.2_Neoforge.jar",
    "size": 2814865,
    "sha256": "d38bd304897731b42f6c013cdc07e082e74411e80c74aabcee385251beb3b546",
-   "asset": "ads_0122_Terralith_1.21.1_v2.6.2_Neoforge.jar",
-   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0122_Terralith_1.21.1_v2.6.2_Neoforge.jar"
+   "asset": "ads_0121_Terralith_1.21.1_v2.6.2_Neoforge.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0121_Terralith_1.21.1_v2.6.2_Neoforge.jar"
   },
   {
    "path": "mods/veinminer-client-neoforge-2.14.1+1.21.1.jar",
    "size": 257983,
    "sha256": "e14656cf327227062221a9c0f23038aac75121319fcac16ea0413d6076588ffc",
-   "asset": "ads_0123_veinminer-client-neoforge-2.14.1_1.21.1.jar",
-   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0123_veinminer-client-neoforge-2.14.1_1.21.1.jar"
+   "asset": "ads_0122_veinminer-client-neoforge-2.14.1_1.21.1.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0122_veinminer-client-neoforge-2.14.1_1.21.1.jar"
   },
   {
    "path": "mods/veinminer-neoforge-2.14.1+1.21.1.jar",
    "size": 1258412,
    "sha256": "0a495dc564b0d3408be3cc8f34c0a47c30f8fe2627c4115a09fa23787f0464e6",
-   "asset": "ads_0124_veinminer-neoforge-2.14.1_1.21.1.jar",
-   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0124_veinminer-neoforge-2.14.1_1.21.1.jar"
+   "asset": "ads_0123_veinminer-neoforge-2.14.1_1.21.1.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0123_veinminer-neoforge-2.14.1_1.21.1.jar"
   },
   {
    "path": "mods/village_taverns-neoforge-1.3.0+1.21.1.jar",
    "size": 132922,
    "sha256": "d253da1816c49494d916be389c67ae4102ae5a1f00922f3a7fc66c53fae01133",
-   "asset": "ads_0125_village_taverns-neoforge-1.3.0_1.21.1.jar",
-   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0125_village_taverns-neoforge-1.3.0_1.21.1.jar"
+   "asset": "ads_0124_village_taverns-neoforge-1.3.0_1.21.1.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0124_village_taverns-neoforge-1.3.0_1.21.1.jar"
   },
   {
    "path": "mods/villagernames-1.21.1-9.0.jar",
    "size": 82093,
    "sha256": "b167c194ea1aaf1ea6d8f7f366cda78e2cceb009148321abcf55a77fb66e8e48",
-   "asset": "ads_0126_villagernames-1.21.1-9.0.jar",
-   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0126_villagernames-1.21.1-9.0.jar"
+   "asset": "ads_0125_villagernames-1.21.1-9.0.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0125_villagernames-1.21.1-9.0.jar"
   },
   {
    "path": "mods/villagersplus-neoforge-mc1.21.1-4.1.1.jar",
    "size": 464358,
    "sha256": "a5088429cb760763c0782c1c2a1da0d64a803ffe5ee0fc5a1f692e24e1bddc26",
-   "asset": "ads_0127_villagersplus-neoforge-mc1.21.1-4.1.1.jar",
-   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0127_villagersplus-neoforge-mc1.21.1-4.1.1.jar"
+   "asset": "ads_0126_villagersplus-neoforge-mc1.21.1-4.1.1.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0126_villagersplus-neoforge-mc1.21.1-4.1.1.jar"
   },
   {
    "path": "mods/villagertradingplus-neoforge-mc1.21.1-1.1.1.jar",
    "size": 269697,
    "sha256": "b869f73bca34796befba85ddb5e72d318276e74cdce66841526751624d2abdef",
-   "asset": "ads_0128_villagertradingplus-neoforge-mc1.21.1-1.1.1.jar",
-   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0128_villagertradingplus-neoforge-mc1.21.1-1.1.1.jar"
+   "asset": "ads_0127_villagertradingplus-neoforge-mc1.21.1-1.1.1.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0127_villagertradingplus-neoforge-mc1.21.1-1.1.1.jar"
   },
   {
    "path": "mods/visuality-forge-3.0.0.jar",
    "size": 132898,
    "sha256": "d9d25b3d89d24034ba8dd0d0d4d8c6e596728427f02b8248a6e429d6e585b579",
-   "asset": "ads_0129_visuality-forge-3.0.0.jar",
-   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0129_visuality-forge-3.0.0.jar"
+   "asset": "ads_0128_visuality-forge-3.0.0.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0128_visuality-forge-3.0.0.jar"
   },
   {
    "path": "mods/voicechat-neoforge-1.21.1-2.6.22.jar",
    "size": 4918442,
    "sha256": "63116a4d21bd57221482d971dd85822f7c723c210b60411670cdb0aa26873cac",
-   "asset": "ads_0130_voicechat-neoforge-1.21.1-2.6.22.jar",
-   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0130_voicechat-neoforge-1.21.1-2.6.22.jar"
+   "asset": "ads_0129_voicechat-neoforge-1.21.1-2.6.22.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0129_voicechat-neoforge-1.21.1-2.6.22.jar"
   },
   {
    "path": "mods/wakes-1.21.1-NeoForge-1.4.2.jar",
    "size": 231224,
    "sha256": "e2ea1a12502236371517ff41294463364ee5c497a922b9bfb7a4a6b7cef0782c",
-   "asset": "ads_0131_wakes-1.21.1-NeoForge-1.4.2.jar",
-   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0131_wakes-1.21.1-NeoForge-1.4.2.jar"
+   "asset": "ads_0130_wakes-1.21.1-NeoForge-1.4.2.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0130_wakes-1.21.1-NeoForge-1.4.2.jar"
   },
   {
    "path": "mods/WakesSableCompat v1.0.0-1.21.1.jar",
    "size": 25834,
    "sha256": "0076fec80379bc17f2375249f943f3bd4fa7c54015383d5590f00a7bc7f54192",
-   "asset": "ads_0132_WakesSableCompat_v1.0.0-1.21.1.jar",
-   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0132_WakesSableCompat_v1.0.0-1.21.1.jar"
+   "asset": "ads_0131_WakesSableCompat_v1.0.0-1.21.1.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0131_WakesSableCompat_v1.0.0-1.21.1.jar"
   },
   {
    "path": "mods/waystones-neoforge-1.21.1-21.1.48.jar",
    "size": 1254655,
    "sha256": "55d35d06bc273a97324c0a24728d199dc9e42f43c57f62d3ec61969eb09bae06",
-   "asset": "ads_0133_waystones-neoforge-1.21.1-21.1.48.jar",
-   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0133_waystones-neoforge-1.21.1-21.1.48.jar"
+   "asset": "ads_0132_waystones-neoforge-1.21.1-21.1.48.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0132_waystones-neoforge-1.21.1-21.1.48.jar"
   },
   {
    "path": "mods/xaerominimap-neoforge-1.21.1-26.6.0.jar",
    "size": 2186351,
    "sha256": "d3398221b2262abfe2d394b588122e5b3fd2e4d8c4bf66a5fd357352fcf51b2e",
-   "asset": "ads_0134_xaerominimap-neoforge-1.21.1-26.6.0.jar",
-   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0134_xaerominimap-neoforge-1.21.1-26.6.0.jar"
+   "asset": "ads_0133_xaerominimap-neoforge-1.21.1-26.6.0.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0133_xaerominimap-neoforge-1.21.1-26.6.0.jar"
   },
   {
    "path": "mods/xaeros_waystones_compatibility-NeoForge-1.21.1-2.1.0.jar",
    "size": 7308,
    "sha256": "fcd0a18f5f5940b31353ee70ddb0194cf1cd9565a8bfc9557c93804e34422b89",
-   "asset": "ads_0135_xaeros_waystones_compatibility-NeoForge-1.21.1-2.1.0.jar",
-   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0135_xaeros_waystones_compatibility-NeoForge-1.21.1-2.1.0.jar"
+   "asset": "ads_0134_xaeros_waystones_compatibility-NeoForge-1.21.1-2.1.0.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0134_xaeros_waystones_compatibility-NeoForge-1.21.1-2.1.0.jar"
   },
   {
    "path": "mods/xaeroworldmap-neoforge-1.21.1-1.47.0.jar",
    "size": 1427078,
    "sha256": "6a42b6f01bd96b496e5fcc07d4541bad1a699d9ec8ad58ad40d5dcfe23a7d4c7",
-   "asset": "ads_0136_xaeroworldmap-neoforge-1.21.1-1.47.0.jar",
-   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0136_xaeroworldmap-neoforge-1.21.1-1.47.0.jar"
+   "asset": "ads_0135_xaeroworldmap-neoforge-1.21.1-1.47.0.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0135_xaeroworldmap-neoforge-1.21.1-1.47.0.jar"
   },
   {
    "path": "mods/YungsApi-1.21.1-NeoForge-5.1.9.jar",
    "size": 413763,
    "sha256": "375e0b2f988ab4f5bde182166c0f0b102377adc8f823660c24ade08b0b3cde56",
-   "asset": "ads_0137_YungsApi-1.21.1-NeoForge-5.1.9.jar",
-   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0137_YungsApi-1.21.1-NeoForge-5.1.9.jar"
+   "asset": "ads_0136_YungsApi-1.21.1-NeoForge-5.1.9.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0136_YungsApi-1.21.1-NeoForge-5.1.9.jar"
   },
   {
    "path": "mods/YungsBetterDesertTemples-1.21.1-NeoForge-4.1.5.jar",
    "size": 905839,
    "sha256": "2c3191ad447092cc7873a06e92f16bd3e2ff9dc31e93268b8893d06dd89e1fd6",
-   "asset": "ads_0138_YungsBetterDesertTemples-1.21.1-NeoForge-4.1.5.jar",
-   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0138_YungsBetterDesertTemples-1.21.1-NeoForge-4.1.5.jar"
+   "asset": "ads_0137_YungsBetterDesertTemples-1.21.1-NeoForge-4.1.5.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0137_YungsBetterDesertTemples-1.21.1-NeoForge-4.1.5.jar"
   },
   {
    "path": "mods/YungsBetterDungeons-1.21.1-NeoForge-5.1.4.jar",
    "size": 782160,
    "sha256": "61816c3b7c9d92c6b44f93dce87ceb0a22827f20285d5d9c4d10d519d734de04",
-   "asset": "ads_0139_YungsBetterDungeons-1.21.1-NeoForge-5.1.4.jar",
-   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0139_YungsBetterDungeons-1.21.1-NeoForge-5.1.4.jar"
+   "asset": "ads_0138_YungsBetterDungeons-1.21.1-NeoForge-5.1.4.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0138_YungsBetterDungeons-1.21.1-NeoForge-5.1.4.jar"
   },
   {
    "path": "mods/YungsBetterMineshafts-1.21.1-NeoForge-5.1.1.jar",
    "size": 493967,
    "sha256": "5625930dfb3240820d6e4ecf55fff0c39f70ce782fad117a4d418251184c7be0",
-   "asset": "ads_0140_YungsBetterMineshafts-1.21.1-NeoForge-5.1.1.jar",
-   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0140_YungsBetterMineshafts-1.21.1-NeoForge-5.1.1.jar"
+   "asset": "ads_0139_YungsBetterMineshafts-1.21.1-NeoForge-5.1.1.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0139_YungsBetterMineshafts-1.21.1-NeoForge-5.1.1.jar"
   },
   {
    "path": "mods/YungsBetterStrongholds-1.21.1-NeoForge-5.1.3.jar",
    "size": 461244,
    "sha256": "a9cab2fc01538368862365691f7d215309801aed0b390351681b6b60a1db7b58",
-   "asset": "ads_0141_YungsBetterStrongholds-1.21.1-NeoForge-5.1.3.jar",
-   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0141_YungsBetterStrongholds-1.21.1-NeoForge-5.1.3.jar"
+   "asset": "ads_0140_YungsBetterStrongholds-1.21.1-NeoForge-5.1.3.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0140_YungsBetterStrongholds-1.21.1-NeoForge-5.1.3.jar"
   }
  ]
 }
