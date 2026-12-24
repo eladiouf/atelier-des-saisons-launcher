@@ -1,0 +1,485 @@
+#!/usr/bin/env python3
+"""Télécharge et vérifie tous les fichiers du pack Atelier des Saisons.
+
+Produit :
+  - pack_stage/mods/*.jar                      (mods, uploadés en assets GitHub)
+  - pack_overrides/shaderpacks/*.zip           (shaderpacks, dans le bundle overrides)
+  - pack_overrides/config/paxi/resourcepacks/* (resource packs chargés par Paxi)
+  - build/pack_meta.json                       (métadonnées pour publication / serveur)
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import shutil
+import sys
+import time
+import urllib.parse
+import urllib.request
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+STAGE = ROOT / "pack_stage"
+OVERRIDES = ROOT / "pack_overrides"
+BUILD = ROOT / "build"
+UA = {"User-Agent": "AtelierDesSaisons-publisher/1.0 (+https://github.com/eladiouf/atelier-des-saisons-launcher)"}
+
+CATEGORIES: dict[str, list[str]] = {
+    "Create & technique": [
+        "create-aeronautics", "create", "sable", "create-pipes-n-physics",
+        "create-steam-n-rails-1.21.1", "copycats", "create-deco",
+        "create-railways-navigator", "create-aeronautics-transmission-linkage",
+        "create-aeronautics-encased-fluid-pipes", "create-aeronautics-toolgun",
+        "create-central-kitchen", "create-dragons-plus", "create-integrated-farming",
+    ],
+    "Saisons": ["serene-seasons"],
+    "Hands-On & immersion": [
+        "handson-vanilla", "handson-delight", "handson-furniture", "handson-letsdo",
+        "sound-physics-remastered", "ambientsounds", "pf-neoforge",
+        "presence-footsteps-x-sable", "falling-leaves-plus",
+    ],
+    "Agriculture & mobilier": [
+        "farmers-delight", "lets-do-farm-charm", "lets-do-vinery",
+        "lets-do-candlelight-farmcharm-compat", "lets-do-herbalbrews",
+        "lets-do-bakery-farmcharm-compat", "lets-do-furniture",
+    ],
+    "Exploration": [
+        "terralith", "structory", "structory-towers", "towns-and-towers", "explorify",
+        "yungs-better-dungeons", "yungs-better-mineshafts", "yungs-better-strongholds",
+        "yungs-better-desert-temples", "natures-compass", "explorers-compass",
+    ],
+    "Hostilité": [
+        "borninchaos", "mutant-monsters", "illager-invasion", "creeper-overhaul",
+        "mowzies-mobs", "deeperdarker", "friends-and-foes-forge", "aquamirae",
+    ],
+    "Gear & combat": ["simply-swords", "better-combat", "immersive-armors", "advanced-netherite"],
+    "Mining": ["veinminer", "veinminer-client", "create-ore-excavation", "spelunkery"],
+    "Building & déco": [
+        "macaws-bridges", "macaws-doors", "macaws-roofs", "macaws-windows",
+        "macaws-trapdoors", "macaws-fences-and-walls", "macaws-paths-and-pavings",
+        "chipped", "supplementaries", "framedblocks", "construction-wand-kots",
+    ],
+    "Villages & quotidien": [
+        "guard-villagers", "villagersplus", "villager-names-serilum",
+        "village-taverns", "bountiful", "chefs-delight",
+    ],
+    "Visuel & voix": [
+        "simple-voice-chat", "iris", "colorwheel", "aeronautics-hot-air-fix",
+        "entity-model-features", "entitytexturefeatures", "3dskinlayers",
+        "not-enough-animations", "particle-rain", "visuality-forge",
+        "wakes-reforged", "ship-trails-for-sable", "paxi",
+    ],
+    "Confort & performance": [
+        "jei", "jade", "jade-addons-forge", "appleskin", "mouse-tweaks",
+        "xaeros-minimap", "xaeros-world-map",
+        "xaeros-minimap-world-map-waystones-compatibility-forge", "waystones",
+        "sophisticated-backpacks", "corpse", "comforts", "carry-on",
+        "carryon-aeronautics-compat", "sodium", "sodium-extra", "ferrite-core",
+        "modernfix", "immediatelyfast", "entityculling", "clumps",
+    ],
+}
+
+# Versions épinglées (quand la dernière publication n'est pas celle qu'on veut)
+VERSION_OVERRIDES: dict[str, str] = {
+    "create-steam-n-rails-1.21.1": "0.3.0-beta.2+neoforge-mc1.21.1",
+    "create-railways-navigator": "0.10.1-beta+1.21.1-neoforge",
+    "modernfix": "5.29.0+mc1.21.1",
+    "simple-voice-chat": "neoforge-1.21.1-2.6.22",
+    "iris": "1.8.14-beta.1+1.21.1-neoforge",
+    "falling-leaves-plus": "21.1.2",
+    "paxi": "1.21.1-NeoForge-5.1.3",
+    "jei": "19.76.1.484",
+}
+
+# Mods CurseForge uniquement (pas présents sur Modrinth)
+CURSEFORGE_MODS: list[dict] = [
+    {
+        "slug": "refurbished-furniture",
+        "title": "MrCrayfish's Furniture Mod: Refurbished",
+        "version": "1.0.22",
+        "filename": "refurbished_furniture-neoforge-1.21.1-1.0.22.jar",
+        "url": "https://mediafilez.forgecdn.net/files/7473/565/refurbished_furniture-neoforge-1.21.1-1.0.22.jar",
+        "size": 7133477,
+        "category": "Agriculture & mobilier",
+        "required_by": [],
+    },
+    {
+        "slug": "framework",
+        "title": "Framework",
+        "version": "0.13.11",
+        "filename": "framework-neoforge-1.21.1-0.13.11.jar",
+        "url": "https://mediafilez.forgecdn.net/files/7530/361/framework-neoforge-1.21.1-0.13.11.jar",
+        "size": 0,  # vérifiée au téléchargement
+        "category": "Bibliothèques",
+        "required_by": ["Refurbished Furniture"],
+    },
+    {
+        "slug": "hands-on-fishing",
+        "title": "Hands-On Fishing",
+        "version": "1.2.0",
+        "filename": "handson_fishing-neoforge-1.21.1-1.2.0.jar",
+        "url": "https://mediafilez.forgecdn.net/files/10542/838/handson_fishing-neoforge-1.21.1-1.2.0.jar",
+        "size": 1640185,
+        "category": "Hands-On & immersion",
+        "required_by": [],
+    },
+]
+
+# Bibliothèques dont la dépendance n'est pas déclarée côté Modrinth
+MANUAL_LIBS: list[dict] = [
+    {"slug": "dragonlib", "version": "3.1.1+1.21.1-neoforge", "reason": "Create Railways Navigator"},
+    {"slug": "kambrik", "version": "8.0.0-beta.2", "reason": "Bountiful"},
+]
+
+SHADER_AND_RESOURCE_PACKS: list[dict] = [
+    {
+        "kind": "shaderpack",
+        "project": "complementary-reimagined",
+        "title": "Complementary Shaders - Reimagined",
+        "version": "r5.10.1",
+        "filename": "ComplementaryReimagined_r5.10.1.zip",
+    },
+    {
+        "kind": "shaderpack",
+        "project": "i-like-vanilla",
+        "title": "I Like Vanilla",
+        "version": "v1.5.0b",
+        "filename": "I Like Vanilla v1.5.0b.zip",
+    },
+    {
+        "kind": "resourcepack",
+        "project": "fresh-animations",
+        "title": "Fresh Animations",
+        "version": "1.11.2",
+        "filename": "FreshAnimations_v1.11.2_1.20+.zip",
+    },
+]
+
+
+def log(*a):
+    print(*a, flush=True)
+
+
+class Http:
+    def __init__(self):
+        self._cache: dict[str, object] = {}
+
+    def get(self, url: str, *, raw: bool = False, retries: int = 5, timeout: int = 120, headers: dict | None = None):
+        last = None
+        for attempt in range(retries):
+            try:
+                req = urllib.request.Request(url, headers={**UA, **(headers or {})})
+                with urllib.request.urlopen(req, timeout=timeout) as r:
+                    data = r.read()
+                if raw:
+                    return data
+                try:
+                    return json.loads(data)
+                except Exception:
+                    return data
+            except Exception as e:  # noqa: BLE001
+                last = e
+                time.sleep(1.5 * (attempt + 1))
+        raise RuntimeError(f"GET {url} échoué: {last}")
+
+    def json(self, url: str):
+        if url not in self._cache:
+            self._cache[url] = self.get(url)
+        return self._cache[url]
+
+
+HTTP = Http()
+
+
+def project(ident: str) -> dict:
+    try:
+        return HTTP.json(f"https://api.modrinth.com/v2/project/{ident}")
+    except Exception as e:  # noqa: BLE001
+        return {"error": str(e), "title": ident, "slug": ident}
+
+
+def versions(slug: str) -> list[dict]:
+    q = urllib.parse.urlencode({"game_versions": json.dumps(["1.21.1"]), "loaders": json.dumps(["neoforge"])})
+    return HTTP.json(f"https://api.modrinth.com/v2/project/{slug}/version?{q}")
+
+
+def choose_version(slug: str, versions_list: list[dict], explicit: str | None = None) -> dict:
+    if explicit:
+        for v in versions_list:
+            if v["version_number"] == explicit:
+                return v
+        raise RuntimeError(f"Version {explicit!r} introuvable pour {slug}")
+    rel = [v for v in versions_list if v.get("version_type") == "release"]
+    if rel:
+        return rel[0]
+    return versions_list[0]
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def sha1_file(path: Path) -> str:
+    h = hashlib.sha1()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def sha512_file(path: Path) -> str:
+    h = hashlib.sha512()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def valid_zip(path: Path) -> bool:
+    try:
+        with zipfile.ZipFile(path) as z:
+            return z.testzip() is None
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def download_verified(url: str, dest: Path, *, size: int | None = None, sha1: str | None = None,
+                      sha512: str | None = None, retries: int = 4) -> None:
+    dest.parent.mkdir(parents=True, exist_ok=True)
+
+    def ok() -> bool:
+        if not dest.is_file():
+            return False
+        if size and dest.stat().st_size != size:
+            return False
+        if sha1 and sha1_file(dest).lower() != sha1.lower():
+            return False
+        if sha512 and sha512_file(dest).lower() != sha512.lower():
+            return False
+        return valid_zip(dest)
+
+    if ok():
+        return
+    last = None
+    part = dest.with_name(dest.name + ".part")
+    for attempt in range(retries):
+        try:
+            log(f"  ↓ {dest.name} ({size/1048576:.1f} Mo)" if size else f"  ↓ {dest.name}")
+            data = HTTP.get(url, raw=True, timeout=600)
+            part.write_bytes(data)
+            if size and part.stat().st_size != size:
+                raise RuntimeError(f"taille {part.stat().st_size} != {size}")
+            if sha1 and sha1_file(part).lower() != sha1.lower():
+                raise RuntimeError("SHA-1 incorrect")
+            if sha512 and sha512_file(part).lower() != sha512.lower():
+                raise RuntimeError("SHA-512 incorrect")
+            if not valid_zip(part):
+                raise RuntimeError("archive ZIP/JAR invalide")
+            os.replace(part, dest)
+            return
+        except Exception as e:  # noqa: BLE001
+            last = e
+            try:
+                part.unlink(missing_ok=True)
+            except OSError:
+                pass
+            time.sleep(2 * (attempt + 1))
+    raise RuntimeError(f"Téléchargement de {dest.name} impossible: {last}")
+
+
+def main() -> int:
+    (STAGE / "mods").mkdir(parents=True, exist_ok=True)
+    (OVERRIDES / "shaderpacks").mkdir(parents=True, exist_ok=True)
+    (OVERRIDES / "config" / "paxi" / "resourcepacks").mkdir(parents=True, exist_ok=True)
+    BUILD.mkdir(parents=True, exist_ok=True)
+
+    root_to_cat: dict[str, str] = {}
+    for cat, slugs in CATEGORIES.items():
+        for s in slugs:
+            root_to_cat[s] = cat
+    manual_by_slug = {m["slug"]: m for m in MANUAL_LIBS}
+
+    selected: dict[str, dict] = {}
+    auto_notes: dict[str, list[str]] = {}
+
+    def resolve(slug: str, parent: str | None = None):
+        if slug in selected:
+            if parent and slug not in root_to_cat:
+                auto_notes.setdefault(slug, [])
+                if parent not in auto_notes[slug]:
+                    auto_notes[slug].append(parent)
+            return
+        p = project(slug)
+        if "error" in p:
+            raise RuntimeError(f"Projet Modrinth introuvable: {slug} ({p['error']})")
+        vs = versions(slug)
+        if not vs:
+            raise RuntimeError(f"Aucune version 1.21.1 NeoForge pour {slug}")
+        explicit = VERSION_OVERRIDES.get(slug) or (manual_by_slug.get(slug) or {}).get("version")
+        v = choose_version(slug, vs, explicit)
+        f = next((x for x in v["files"] if x.get("primary")), v["files"][0])
+        cat = root_to_cat.get(slug, "Bibliothèques")
+        selected[slug] = {
+            "slug": slug,
+            "project_id": p["id"],
+            "title": p["title"],
+            "version": v["version_number"],
+            "version_type": v.get("version_type"),
+            "date": (v.get("date_published") or "")[:10],
+            "category": cat,
+            "source": "modrinth",
+            "url": f["url"],
+            "filename": f["filename"],
+            "size": f["size"],
+            "hashes": f.get("hashes", {}),
+            "client_side": p.get("client_side"),
+            "server_side": p.get("server_side"),
+        }
+        if slug in manual_by_slug:
+            selected[slug]["manual_reason"] = manual_by_slug[slug]["reason"]
+        if parent and slug not in root_to_cat:
+            auto_notes.setdefault(slug, []).append(parent)
+        for d in v.get("dependencies", []):
+            if d.get("dependency_type") != "required":
+                continue
+            pid = d.get("project_id")
+            if not pid and d.get("version_id"):
+                try:
+                    pid = HTTP.json(f"https://api.modrinth.com/v2/version/{d['version_id']}").get("project_id")
+                except Exception:  # noqa: BLE001
+                    pid = None
+            if not pid:
+                continue
+            dp = project(pid)
+            if "error" in dp:
+                raise RuntimeError(f"Dépendance introuvable de {slug}: {pid}")
+            dslug = dp["slug"]
+            if dslug in ("neoforge", "minecraft", "forge", "fabricloader"):
+                continue
+            resolve(dslug, parent=slug)
+            if dslug not in root_to_cat:
+                auto_notes.setdefault(dslug, [])
+                if slug not in auto_notes[dslug]:
+                    auto_notes[dslug].append(slug)
+
+    for cat, slugs in CATEGORIES.items():
+        for slug in slugs:
+            resolve(slug)
+    for m in MANUAL_LIBS:
+        resolve(m["slug"])
+
+    # Mods CurseForge
+    for m in CURSEFORGE_MODS:
+        if m["filename"] in {e["filename"] for e in selected.values()}:
+            continue
+        p = project(m["slug"]) if m["slug"] != "framework" else {"error": "cf-only"}
+        selected[f"cf:{m['slug']}"] = {
+            "slug": m["slug"],
+            "project_id": None,
+            "title": m["title"],
+            "version": m["version"],
+            "version_type": "release",
+            "date": "",
+            "category": m["category"],
+            "source": "curseforge",
+            "url": m["url"],
+            "filename": m["filename"],
+            "size": m["size"],
+            "hashes": {},
+            "client_side": "required",
+            "server_side": "required",
+            "required_by": m.get("required_by", []),
+        }
+
+    log(f"Résolution terminée: {len(selected)} mods")
+
+    # Téléchargement des mods
+    manifest_entries: list[dict] = []
+    meta_mods: list[dict] = []
+    for key in sorted(selected.keys(), key=lambda k: selected[k]["filename"].lower()):
+        e = selected[key]
+        dest = STAGE / "mods" / e["filename"]
+        hashes = e.get("hashes") or {}
+        download_verified(
+            e["url"], dest,
+            size=e["size"] or None,
+            sha1=hashes.get("sha1"),
+            sha512=hashes.get("sha512"),
+        )
+        sha = sha256_file(dest)
+        size = dest.stat().st_size
+        # Renseigne la taille réelle (utile pour Framework)
+        e["size"] = size
+        e["sha256"] = sha
+        meta_mods.append({k: v for k, v in e.items() if k not in ("hashes", "url")})
+        manifest_entries.append({
+            "path": f"mods/{e['filename']}",
+            "size": size,
+            "sha256": sha,
+            "filename": e["filename"],
+        })
+
+    # Shaderpacks et resource packs
+    meta_packs: list[dict] = []
+    for spec in SHADER_AND_RESOURCE_PACKS:
+        q = urllib.parse.urlencode({"game_versions": json.dumps(["1.21.1"])})
+        vs = HTTP.json(f"https://api.modrinth.com/v2/project/{spec['project']}/version?{q}")
+        v = next((x for x in vs if x["version_number"] == spec["version"]), None)
+        if not v:
+            raise RuntimeError(f"Version {spec['version']} introuvable pour {spec['project']} (dispo: {[x['version_number'] for x in vs[:6]]})")
+        f = next((x for x in v["files"] if x.get("primary")), v["files"][0])
+        if spec["kind"] == "shaderpack":
+            dest = OVERRIDES / "shaderpacks" / spec["filename"]
+        else:
+            dest = OVERRIDES / "config" / "paxi" / "resourcepacks" / spec["filename"]
+        hashes = f.get("hashes", {})
+        download_verified(f["url"], dest, size=f["size"], sha1=hashes.get("sha1"), sha512=hashes.get("sha512"))
+        meta_packs.append({
+            **spec,
+            "size": dest.stat().st_size,
+            "sha256": sha256_file(dest),
+            "url": f["url"],
+            "rel": str(dest.relative_to(OVERRIDES)).replace("\\", "/"),
+        })
+
+    # Métadonnées
+    by_cat: dict[str, int] = {}
+    for m in meta_mods:
+        by_cat[m["category"]] = by_cat.get(m["category"], 0) + 1
+    meta = {
+        "name": "Atelier des Saisons",
+        "minecraft": "1.21.1",
+        "neoforge": "21.1.268",
+        "mod_count": len(meta_mods),
+        "library_count": by_cat.get("Bibliothèques", 0),
+        "content_count": len(meta_mods) - by_cat.get("Bibliothèques", 0),
+        "by_category": by_cat,
+        "total_mod_bytes": sum(m["size"] for m in meta_mods),
+        "mods": meta_mods,
+        "packs": meta_packs,
+        "manifest_files": manifest_entries,
+    }
+    (BUILD / "pack_meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
+    log(f"Terminé: {meta['mod_count']} mods ({meta['content_count']} contenus + {meta['library_count']} bibliothèques), "
+        f"{meta['total_mod_bytes']/1048576:.1f} Mo")
+    log("Catégories:", json.dumps(by_cat, ensure_ascii=False))
+    auto_libs = sorted(k for k in selected if k not in root_to_cat and not k.startswith("cf:") and not selected[k].get("manual_reason"))
+    log("Bibliothèques auto:", ", ".join(f"{selected[k]['title']} ({selected[k]['version']})" for k in auto_libs))
+    missing_manual = [k for k in manual_by_slug if k not in selected]
+    if missing_manual:
+        log("ATTENTION bibliothèques manuelles non résolues:", missing_manual)
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except Exception as e:  # noqa: BLE001
+        log("ERREUR:", e)
+        sys.exit(1)

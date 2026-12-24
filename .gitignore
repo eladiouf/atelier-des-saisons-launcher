@@ -1,0 +1,15 @@
+# Build outputs
+build/
+dist/
+pack_stage/
+pack_overrides/
+build_pack.log
+*.spec
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local secrets / caches
+.env
+*.token
+tools/.publish_state.json
