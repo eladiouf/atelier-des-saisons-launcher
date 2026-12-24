@@ -43,7 +43,7 @@ def build_compat_datapack() -> None:
     # Farmer's Delight accepte les ingrédients Let's Do / Create dans ses recettes
     tags: dict[str, list[str]] = {
         "c:foods/cabbage": ["farm_and_charm:lettuce"],
-        "c:foods/dough": ["farm_and_charm:dough", "bakery:dough", "bakery:sweet_dough"],
+        "c:foods/dough": ["farm_and_charm:dough", "bakery:sweet_dough"],
         "c:foods/pasta": ["farm_and_charm:raw_pasta"],
         "c:foods/raw_chicken": ["farm_and_charm:chicken_parts"],
         "c:foods/raw_beef": ["farm_and_charm:minced_beef"],
