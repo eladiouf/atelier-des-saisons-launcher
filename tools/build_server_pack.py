@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 STAGE = ROOT / "build" / "server_pack"
 SERVER_TEST = ROOT / "build" / "server_test"
 DIST = ROOT / "dist"
-NAME = "AtelierDesSaisons-Server-v1.0.0.zip"
+NAME = "AtelierDesSaisons-Server-v1.1.0.zip"
 KEEP_ALWAYS = {
     "athena-neoforge-1.21.1-4.0.6.jar",
     "SimplyTooltips-neoforge-0.1.5.jar",
@@ -28,7 +28,7 @@ README_SERVEUR = """# Atelier des Saisons — Pack serveur (NeoForge 1.21.1)
 
 Ce pack contient tout ce qu'il faut pour héberger **Atelier des Saisons** sur un serveur dédié (VeryCloud ou autre) :
 
-- `mods/` : 119 mods côté serveur (les mods purement client — Iris, Sodium, EMF/ETF, Xaero's, animations, etc. — sont exclus ; Athena et Simply Tooltips sont conservés car requis par Chipped et Simply Swords) ;
+- `mods/` : mods côté serveur (les mods purement client — Iris, Sodium, EMF/ETF, Xaero's, animations, MoreCulling, BadOptimizations, Dynamic FPS, etc. — sont exclus ; Athena et Simply Tooltips sont conservés car requis par Chipped et Simply Swords ; ServerCore et Chunky sont ajoutés en plus pour la performance et la pré-génération) ;
 - `config/` : configurations serveur, dont le datapack `config/paxi/datapacks/atelier_compat`, `config/sereneseasons/seasons.toml` (saisons de 15 jours) et `config/voicechat/voicechat-server.properties` (Simple Voice Chat, port UDP 24454) ;
 - `server.properties` : exemple préconfiguré (comptes hors-ligne / Ely.by, `allow-flight=true` pour Create Aeronautics) ;
 - `eula.txt` : `eula=true` (à accepter) ;
@@ -81,6 +81,13 @@ Ce pack contient tout ce qu'il faut pour héberger **Atelier des Saisons** sur u
    - `[voicechat] Voice chat server started at port 24454` (ou ton port UDP) ;
    - aucune erreur bloquante (les avertissements Spelunkery / Railways / GeckoLib / Sable `copycat_catwalk` sont bénins).
 7. En jeu, tape `/datapack list` : `atelier_compat` doit apparaître comme pack chargé (couleur Paxi). Les recettes croisées Farmer's Delight ↔ Let's Do sont alors actives.
+8. **Optimisation & pré-génération** : le pack serveur inclut **Lithium**, **Noisium**, **Structure Layout Optimizer**, **ServerCore** (distance de vue dynamique, plafonds de mobs, etc.) et **Chunky**. Après le premier démarrage, pré-génère le monde pour éviter les ralentissements de génération (surtout avec Tectonic + Terralith + Oh The Biomes We've Gone) :
+   ```
+   chunky radius 2500
+   chunky start
+   chunky progress
+   ```
+   (dans la console, sans slash). Compte plusieurs dizaines de minutes ; tu peux jouer pendant que ça tourne.
 
 ## Commandes utiles
 
@@ -94,7 +101,8 @@ Ce pack contient tout ce qu'il faut pour héberger **Atelier des Saisons** sur u
 - **Create Aeronautics / Sable** nécessitent le mod côté serveur ET côté client (physics engine) : le pack serveur contient Sable, Create Aeronautics, Steam 'n' Rails, Create, etc.
 - **Saisons** : `config/sereneseasons/seasons.toml` est réglé sur 5 jours par sous-saison, soit **15 jours par saison** (60 jours par an). Modifiable si besoin.
 - **Crops / météo / saisons** : les cultures Farmer's Delight et Let's Do poussent selon les tags fournis par les mods ; les tags `atelier_compat` ajoutent les ponts d'ingrédients.
-- Le pack serveur a été testé : démarrage OK, **13 629 recettes**, **9 003 advancements**, **13 data packs** dont `atelier_compat`, `/reload` OK.
+- Le pack serveur a été testé : démarrage OK, datapack `atelier_compat` chargé, `/reload` OK, recettes et advancements chargés sans erreur de tag.
+- **Monde** : Terralith + Tectonic (version compatible Terralith incluse) + Oh The Biomes We've Gone + Geophilic + Terralith: ReStoned + Incendium (Nether) + Nullscape (End) + structures YUNG's (dont Nether Fortresses, Ocean Monuments, Jungle Temples, Witch Huts), Towns and Towers, Structory, Explorify.
 """
 
 
@@ -110,6 +118,12 @@ def main() -> None:
             continue
         shutil.copy2(ROOT / "pack_stage" / "mods" / m["filename"], STAGE / "mods" / m["filename"])
         count += 1
+    # Mods réservés au serveur (ServerCore, Chunky)
+    for so in meta.get("server_only", []):
+        src = ROOT / "pack_stage" / "server_only" / so["filename"]
+        if src.is_file():
+            shutil.copy2(src, STAGE / "mods" / so["filename"])
+            count += 1
 
     # config : partie générée par le test serveur, puis on réinjecte les fichiers maîtres
     src_cfg = SERVER_TEST / "config"
@@ -169,7 +183,11 @@ def main() -> None:
         "",
     ]), encoding="utf-8")
     (STAGE / "eula.txt").write_text("eula=true\n", encoding="utf-8")
-    (STAGE / "README-SERVEUR.md").write_text(README_SERVEUR, encoding="utf-8")
+    readme = README_SERVEUR.replace(
+        "mods côté serveur (les mods purement client",
+        f"{count} mods côté serveur (les mods purement client",
+    )
+    (STAGE / "README-SERVEUR.md").write_text(readme, encoding="utf-8")
 
     DIST.mkdir(exist_ok=True)
     out = DIST / NAME

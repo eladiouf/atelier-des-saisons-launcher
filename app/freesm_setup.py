@@ -289,30 +289,81 @@ def create_shortcuts(install_dir: Path) -> list[Path]:
     return made
 
 
-def ensure_default_options(game_dir: Path) -> bool:
-    """Copie les options par défaut (français, rendu, etc.) si options.txt n'existe pas.
+def _read_options_kv(path: Path) -> tuple[list[str], dict[str, str]]:
+    lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+    kv: dict[str, str] = {}
+    for line in lines:
+        if ":" in line and not line.lstrip().startswith("#"):
+            k, v = line.split(":", 1)
+            kv[k.strip()] = v.strip()
+    return lines, kv
 
-    Ne touche jamais à un options.txt existant (les réglages du joueur sont conservés).
-    Ajoute simplement `lang:fr_fr` s'il manque dans un fichier existant.
+
+def ensure_default_options(game_dir: Path) -> bool:
+    """Applique les options par défaut optimisées (profil v2) sans écraser les choix du joueur.
+
+    - Nouvelle installation : copie `defaultoptions/options.txt`.
+    - Installation v1.0.0 : migration unique du profil v1 vers v2 (ajoute les clés manquantes,
+      abaisse renderDistance 12→10 et simulationDistance 10→8 seulement si elles ont encore les
+      anciennes valeurs par défaut ; tout réglage personnalisé est conservé).
+    - Ensuite : ne touche plus à options.txt (sauf ajout de `lang:fr_fr` s'il manque).
     """
     game_dir = Path(game_dir)
     target = game_dir / "options.txt"
     template = game_dir / "defaultoptions" / "options.txt"
+    marker = game_dir / "defaultoptions" / ".profile_v2"
     if not target.is_file():
         if template.is_file():
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(template, target)
+            try:
+                marker.parent.mkdir(parents=True, exist_ok=True)
+                marker.write_text("2\n", encoding="utf-8")
+            except OSError:
+                pass
             return True
         return False
+    if marker.is_file():
+        try:
+            lines, kv = _read_options_kv(target)
+            if "lang" not in kv:
+                lines.append("lang:fr_fr")
+                target.write_text("\n".join(lines).rstrip("\n") + "\n", encoding="utf-8")
+                return True
+        except OSError:
+            pass
+        return False
+    if not template.is_file():
+        return False
     try:
-        lines = target.read_text(encoding="utf-8", errors="replace").splitlines()
-        if not any(l.startswith("lang:") for l in lines):
-            lines.append("lang:fr_fr")
-            target.write_text("\n".join(lines).rstrip("\n") + "\n", encoding="utf-8")
-            return True
+        lines, kv = _read_options_kv(target)
+        _, tpl = _read_options_kv(template)
+        old_defaults = {"renderDistance": "12", "simulationDistance": "10"}
+        keys_present = set(kv.keys())
+        out: list[str] = []
+        seen: set[str] = set()
+        for line in lines:
+            if ":" in line and not line.lstrip().startswith("#"):
+                k, v = line.split(":", 1)
+                k = k.strip()
+                if k in tpl and k != "lang":
+                    if k in old_defaults and v.strip() == old_defaults[k]:
+                        line = f"{k}:{tpl[k]}"
+                seen.add(k)
+            out.append(line)
+        for k, v in tpl.items():
+            if k not in seen:
+                out.append(f"{k}:{v}")
+                seen.add(k)
+        target.write_text("\n".join(out).rstrip("\n") + "\n", encoding="utf-8")
+        try:
+            marker.parent.mkdir(parents=True, exist_ok=True)
+            marker.write_text("2\n", encoding="utf-8")
+        except OSError:
+            pass
+        return True
     except OSError:
-        pass
-    return False
+        return False
 
 
 def configure_all(install_dir: Path, username: str) -> dict:

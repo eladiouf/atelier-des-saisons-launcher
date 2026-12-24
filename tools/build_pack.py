@@ -45,10 +45,14 @@ CATEGORIES: dict[str, list[str]] = {
         "lets-do-candlelight-farmcharm-compat", "lets-do-herbalbrews",
         "lets-do-bakery-farmcharm-compat", "lets-do-furniture",
     ],
-    "Exploration": [
-        "terralith", "structory", "towns-and-towers", "explorify",
+    "Exploration & monde": [
+        "terralith", "tectonic", "oh-the-biomes-weve-gone", "geophilic",
+        "terralith-restoned", "incendium", "nullscape",
+        "structory", "towns-and-towers", "explorify",
         "yungs-better-dungeons", "yungs-better-mineshafts", "yungs-better-strongholds",
-        "yungs-better-desert-temples", "natures-compass", "explorers-compass",
+        "yungs-better-desert-temples", "yungs-better-nether-fortresses",
+        "yungs-better-ocean-monuments", "yungs-better-jungle-temples",
+        "yungs-better-witch-huts", "natures-compass", "explorers-compass",
     ],
     "Hostilité": [
         "borninchaos", "mutant-monsters", "illager-invasion", "creeper-overhaul",
@@ -78,8 +82,16 @@ CATEGORIES: dict[str, list[str]] = {
         "sophisticated-backpacks", "corpse", "comforts", "carry-on",
         "carryon-aeronautics-compat", "sodium", "sodium-extra", "ferrite-core",
         "modernfix", "immediatelyfast", "entityculling", "clumps",
+        "lithium", "noisium", "dynamic-fps", "moreculling",
+        "structure-layout-optimizer", "badoptimizations",
     ],
 }
+
+# Mods ajoutés uniquement au pack serveur (jamais dans le client)
+SERVER_ONLY: list[dict] = [
+    {"slug": "servercore", "version": "1.5.19+1.21.1"},
+    {"slug": "chunky", "version": "1.4.23"},
+]
 
 # Versions épinglées (quand la dernière publication n'est pas celle qu'on veut)
 VERSION_OVERRIDES: dict[str, str] = {
@@ -457,6 +469,23 @@ def main() -> int:
             "rel": str(dest.relative_to(OVERRIDES)).replace("\\", "/"),
         })
 
+    # Mods réservés au serveur (ServerCore, Chunky) : téléchargés à part, hors manifeste client
+    server_only_meta: list[dict] = []
+    so_dir = STAGE / "server_only"
+    so_dir.mkdir(parents=True, exist_ok=True)
+    for spec in SERVER_ONLY:
+        p = project(spec["slug"])
+        vs = versions(spec["slug"])
+        v = choose_version(spec["slug"], vs, spec.get("version"))
+        f = next((x for x in v["files"] if x.get("primary")), v["files"][0])
+        dest = so_dir / f["filename"]
+        hashes = f.get("hashes", {})
+        download_verified(f["url"], dest, size=f["size"], sha1=hashes.get("sha1"), sha512=hashes.get("sha512"))
+        server_only_meta.append({
+            "slug": spec["slug"], "title": p["title"], "version": v["version_number"],
+            "filename": f["filename"], "size": dest.stat().st_size, "sha256": sha256_file(dest),
+        })
+
     # Métadonnées
     by_cat: dict[str, int] = {}
     for m in meta_mods:
@@ -473,6 +502,7 @@ def main() -> int:
         "mods": meta_mods,
         "packs": meta_packs,
         "manifest_files": manifest_entries,
+        "server_only": server_only_meta,
     }
     (BUILD / "pack_meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
     log(f"Terminé: {meta['mod_count']} mods ({meta['content_count']} contenus + {meta['library_count']} bibliothèques), "

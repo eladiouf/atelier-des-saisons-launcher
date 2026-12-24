@@ -376,7 +376,7 @@ def build_configs() -> None:
         "allowUnknownShaders=true",
         "enableDebugOptions=false",
         "disableUpdateMessage=true",
-        "maxShadowRenderDistance=32",
+        "maxShadowRenderDistance=24",
         "colorSpace=SRGB",
         "",
     ]))
@@ -397,14 +397,22 @@ def build_configs() -> None:
         "",
     ]))
 
-    # Options par défaut (copiées seulement si options.txt n'existe pas encore)
+    # Options par défaut optimisées (appliquées aux nouvelles installations et migrées une fois
+    # sur les installations v1.0.0 ; les réglages personnalisés ensuite sont préservés).
     write("defaultoptions/options.txt", "\n".join([
         "lang:fr_fr",
-        "renderDistance:12",
-        "simulationDistance:10",
+        "renderDistance:10",
+        "simulationDistance:8",
+        "entityDistanceScaling:0.75",
+        "particles:1",
         "graphicsMode:1",
         "maxFps:120",
         "enableVsync:true",
+        "mipmapLevels:4",
+        "biomeBlendRadius:2",
+        "renderClouds:true",
+        "weather:true",
+        "fullscreen:false",
         "pauseOnLostFocus:false",
         "autoJump:false",
         "soundCategory_master:1.0",
