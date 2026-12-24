@@ -13,3 +13,4 @@ __pycache__/
 .env
 *.token
 tools/.publish_state.json
+installer.log
