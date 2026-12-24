@@ -91,6 +91,8 @@ VERSION_OVERRIDES: dict[str, str] = {
     "falling-leaves-plus": "21.1.2",
     "paxi": "1.21.1-NeoForge-5.1.3",
     "jei": "19.76.1.484",
+    # Aquamirae 7.2.13 casse avec Fragmentum 5.5+/5.6 (NoSuchElementException au registre) : on reste sur 5.4.0
+    "fragmentum": "5.4.0",
 }
 
 # Mods CurseForge uniquement (pas présents sur Modrinth)
@@ -424,6 +426,13 @@ def main() -> int:
             "sha256": sha,
             "filename": e["filename"],
         })
+
+    # Nettoie les anciens jars qui ne font plus partie du pack
+    expected_names = {e["filename"] for e in selected.values()}
+    for old in (STAGE / "mods").iterdir():
+        if old.is_file() and old.name not in expected_names:
+            log(f"  - retrait ancien fichier: {old.name}")
+            old.unlink(missing_ok=True)
 
     # Shaderpacks et resource packs
     meta_packs: list[dict] = []

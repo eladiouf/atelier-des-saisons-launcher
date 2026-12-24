@@ -4,7 +4,7 @@
  "pack_version": "1.0.0",
  "minecraft": "1.21.1",
  "loader": "neoforge-21.1.268",
- "generated_at": "2026-12-24T22:20:28+00:00",
+ "generated_at": "2026-12-24T22:30:46+00:00",
  "repo": "eladiouf/atelier-des-saisons-launcher",
  "release": "pack-v1",
  "bundle": {
@@ -353,11 +353,11 @@
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0048_ferritecore-7.0.3-neoforge.jar"
   },
   {
-   "path": "mods/fragmentum-5.6.0+1.21.1-neoforge.jar",
-   "size": 8066262,
-   "sha256": "080d495f0e6a7c6802a123db55eef2d9fee0b6087de8e6289bbc4a9b9ac7541c",
-   "asset": "ads_0049_fragmentum-5.6.0_1.21.1-neoforge.jar",
-   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0049_fragmentum-5.6.0_1.21.1-neoforge.jar"
+   "path": "mods/fragmentum-5.4.0+1.21.1-neoforge.jar",
+   "size": 7815344,
+   "sha256": "fb7e1b28d54fda52c62df2a7c050e772030d7c75663d1679371deb0a860d3c1f",
+   "asset": "ads_0049_fragmentum-5.4.0_1.21.1-neoforge.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0049_fragmentum-5.4.0_1.21.1-neoforge.jar"
   },
   {
    "path": "mods/FramedBlocks-10.6.3.jar",
