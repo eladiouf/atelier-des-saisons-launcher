@@ -224,6 +224,37 @@ def main() -> int:
     gh = GitHub(find_token(), repo)
     state_path = build_dir / "publish_state.json"
 
+    # Réutilise les noms d'assets existants (manifeste précédent) pour ne pas réuploader
+    # les mods inchangés quand l'ordre alphabétique change.
+    prev_assets: dict[str, str] = {}
+    prev_idx = 0
+    prev_manifest_path = project / "pack" / "manifest.json"
+    if prev_manifest_path.is_file():
+        try:
+            prev = json.loads(prev_manifest_path.read_text(encoding="utf-8"))
+            for e in prev.get("files") or []:
+                if e.get("path") and e.get("asset"):
+                    prev_assets[e["path"]] = e["asset"]
+                    m = re.match(r"ads_(\d+)_", e["asset"])
+                    if m:
+                        prev_idx = max(prev_idx, int(m.group(1)))
+        except Exception:  # noqa: BLE001
+            pass
+    used_names = set(prev_assets.values())
+    next_idx = prev_idx + 1
+
+    def asset_for(rel_path: str, filename: str) -> str:
+        nonlocal next_idx
+        old = prev_assets.get(rel_path)
+        if old:
+            return old
+        while True:
+            cand = safe_asset_name(next_idx, filename)
+            next_idx += 1
+            if cand not in used_names:
+                used_names.add(cand)
+                return cand
+
     # 1) Bundle overrides
     ov_tmp = build_dir / "overrides_build.zip"
     ov_sha, ov_size, ov_count = build_overrides_zip(overrides_dir, ov_tmp)
@@ -250,13 +281,14 @@ def main() -> int:
         existing = gh.list_assets(release_id)
 
         entries_for_upload = []
-        for idx, m in enumerate(sorted(mods, key=lambda x: x["filename"].lower()), start=1):
+        for m in sorted(mods, key=lambda x: x["filename"].lower()):
             src = project / "pack_stage" / "mods" / m["filename"]
             if not src.is_file():
                 raise SystemExit(f"Fichier manquant: {src}")
-            asset = safe_asset_name(idx, m["filename"])
+            rel_path = f"mods/{m['filename']}"
+            asset = asset_for(rel_path, m["filename"])
             entries_for_upload.append({
-                "path": f"mods/{m['filename']}",
+                "path": rel_path,
                 "size": src.stat().st_size,
                 "sha256": sha256_file(src),
                 "source": str(src),
@@ -314,11 +346,12 @@ def main() -> int:
         log(f"Upload terminé en {time.time()-t0:.0f}s.")
     else:
         entries_for_upload = []
-        for idx, m in enumerate(sorted(mods, key=lambda x: x["filename"].lower()), start=1):
+        for m in sorted(mods, key=lambda x: x["filename"].lower()):
             src = project / "pack_stage" / "mods" / m["filename"]
-            asset = safe_asset_name(idx, m["filename"])
+            rel_path = f"mods/{m['filename']}"
+            asset = asset_for(rel_path, m["filename"])
             entries_for_upload.append({
-                "path": f"mods/{m['filename']}",
+                "path": rel_path,
                 "size": src.stat().st_size,
                 "sha256": sha256_file(src),
                 "source": str(src),

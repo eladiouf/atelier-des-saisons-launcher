@@ -69,7 +69,7 @@ CATEGORIES: dict[str, list[str]] = {
         "simple-voice-chat", "iris", "colorwheel", "aeronautics-hot-air-fix",
         "entity-model-features", "entitytexturefeatures", "3dskinlayers",
         "not-enough-animations", "particle-rain", "visuality-forge",
-        "wakes-reforged", "ship-trails-for-sable", "paxi",
+        "wakes-reforged", "paxi",
     ],
     "Confort & performance": [
         "jei", "jade", "jade-addons-forge", "appleskin", "mouse-tweaks",

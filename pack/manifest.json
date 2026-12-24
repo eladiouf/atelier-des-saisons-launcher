@@ -4,7 +4,7 @@
  "pack_version": "1.0.0",
  "minecraft": "1.21.1",
  "loader": "neoforge-21.1.268",
- "generated_at": "2026-12-24T22:35:17+00:00",
+ "generated_at": "2026-12-24T22:38:29+00:00",
  "repo": "eladiouf/atelier-des-saisons-launcher",
  "release": "pack-v1",
  "bundle": {
@@ -925,13 +925,6 @@
    "sha256": "e2ea1a12502236371517ff41294463364ee5c497a922b9bfb7a4a6b7cef0782c",
    "asset": "ads_0130_wakes-1.21.1-NeoForge-1.4.2.jar",
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0130_wakes-1.21.1-NeoForge-1.4.2.jar"
-  },
-  {
-   "path": "mods/WakesSableCompat v1.0.0-1.21.1.jar",
-   "size": 25834,
-   "sha256": "0076fec80379bc17f2375249f943f3bd4fa7c54015383d5590f00a7bc7f54192",
-   "asset": "ads_0131_WakesSableCompat_v1.0.0-1.21.1.jar",
-   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0131_WakesSableCompat_v1.0.0-1.21.1.jar"
   },
   {
    "path": "mods/waystones-neoforge-1.21.1-21.1.48.jar",

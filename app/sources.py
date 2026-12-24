@@ -46,7 +46,7 @@ INSTANCE_ID = "Atelier-des-Saisons"
 INSTANCE_NAME = "Atelier des Saisons"
 MIN_MEM_MB = 1024
 MAX_MEM_MB = 6144  # 6 Go par défaut (7 Go conseillés sur un PC 16 Go)
-TARGET_MOD_COUNT = 140
+TARGET_MOD_COUNT = 139
 
 # Serveurs préchargés dans servers.dat (visibles directement dans Multiplayer).
 # Aucun serveur 1.21.1 n'est encore défini : ajouter ici {"ip": "...", "name": "..."}
