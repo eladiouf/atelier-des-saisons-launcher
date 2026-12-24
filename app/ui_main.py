@@ -248,7 +248,7 @@ class MainWindow:
                 font=ui.font(16, "bold"), command=self._on_install_clicked,
             )
             self.btn_primary.pack(fill="x")
-            note = ("Environ 1 Go à télécharger • Le premier lancement installe NeoForge automatiquement (2–5 min) • "
+            note = ("Environ 600 Mo à télécharger • Le premier lancement installe NeoForge automatiquement (2–5 min) • "
                     "6 Go de RAM par défaut (7 Go conseillés sur un PC 16 Go) • Shaders et Simple Voice Chat inclus")
 
         ctk.CTkLabel(body, text=note, font=ui.font(11), text_color=ui.DIM, justify="left",

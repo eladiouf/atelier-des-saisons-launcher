@@ -1,142 +1,184 @@
-# Beyond Depth — Installateur tout-en-un
+# Atelier des Saisons — installateur & pack
 
-Installateur Windows pour le modpack **Beyond Depth** (Minecraft 1.20.1 / Forge 47.4.29) : Java 17 détecté sur le PC ou portable, Freesm Launcher préconfiguré, 478 mods (dont Chunky 1.3.146) + configurations, compte hors-ligne automatique et **mise à jour des mods à chaque lancement via GitHub Releases**.
+> **Fabrique. Cultive. Explore. Survole.**
 
-## Pour les joueurs (amis)
+**Atelier des Saisons** est un modpack **vanilla+** pour **Minecraft 1.21.1 / NeoForge 21.1.268**, pensé pour jouer à plusieurs (amis sur Freesm Launcher, comptes hors-ligne ou Ely.by). Il est **entièrement séparé de Beyond Depth** : aucun fichier, aucune instance, aucun serveur ni raccourci de Beyond Depth n'est modifié.
 
-1. Télécharge **`BeyondDepth-Setup.exe`** :
-   👉 https://github.com/eladiouf/beyond-depth-launcher/releases/latest/download/BeyondDepth-Setup.exe
-2. Double-clique dessus. Si Windows affiche un avertissement SmartScreen (l'exécutable n'est pas signé), clique sur **Informations complémentaires → Exécuter quand même**.
-3. Choisis ton pseudo en jeu, clique sur **Installer Beyond Depth**, puis attends.
-4. Clique sur **Lancer Beyond Depth** (ou utilise le raccourci **Beyond Depth** créé sur le Bureau).
-
-> 👑 Au lancement de l'installateur, un écran d'accueil proclame : **« Eladiouf est votre maître ! »**
-
-### Tu as déjà installé Beyond Depth ?
-
-**Ne réinstalle rien.** Relance simplement le raccourci **Beyond Depth** : la mise à jour des mods se fait automatiquement au lancement.
-
-Si tu rouvres `BeyondDepth-Setup.exe` sur un PC où Beyond Depth est déjà installé, il **détecte l'installation** et affiche :
-
-- **« Installation détectée »** et l'état **« Mise à jour disponible »** ou **« À jour »** ;
-- **« Appliquer la mise à jour et jouer »** : vérifie les mods, applique uniquement les différences, puis lance le jeu ;
-- **« Appliquer la mise à jour sans lancer le jeu »** / **« Réparer l'installation (sans réinstaller) »**.
-
-Dans tous les cas, **Java 17 (déjà installé sur le PC ou portable), Freesm Launcher, le compte (y compris un compte Ely.by ajouté ensuite), les réglages et les fichiers déjà valides sont conservés** : seuls les mods/fichiers manquants ou modifiés sont récupérés, et les mods retirés du pack sont nettoyés. Le chemin de Java choisi est mémorisé dans `cache/java.json` et utilisé par Freesm (`JavaPath`).
-
-> 🎮 **Serveur préchargé :** depuis la v1.3.0, le serveur **VeryCloud — Beyond Depth** (`game.verycloud.fr:25577`) est ajouté automatiquement dans la liste **Multiplayer** (`servers.dat`) dès l'installation. Les autres serveurs déjà présents sont conservés. Si tu avais déjà Beyond Depth avant la v1.3.0, relance `BeyondDepth-Setup.exe` (mise à jour sans réinstallation du pack) ou ajoute simplement `game.verycloud.fr:25577` dans Multiplayer.
-
-Ensuite, à chaque lancement, l'application :
-
-- vérifie les 478 mods + resourcepacks + shaderpack par empreinte SHA-256 ;
-- affiche **« Tout est à jour »** ou **« Mise à jour appliquée »** (avec le nombre de fichiers récupérés) ;
-- télécharge uniquement les fichiers manquants ou modifiés ;
-- retire les anciens mods retirés du pack ;
-- met à jour les configurations si besoin ;
-- lance Minecraft directement sur Beyond Depth.
-
-> **Compte :** aucun compte Microsoft n'est nécessaire. L'installateur crée un compte hors-ligne avec ton pseudo. Pour un skin **Ely.by**, tu peux plus tard ouvrir Freesm Launcher (`%LOCALAPPDATA%\BeyondDepth\Launcher\freesmlauncher.exe`), ajouter ton compte Ely.by et le définir par défaut : l'instance Beyond Depth l'utilisera.
->
-> **PC :** Windows 10/11 64 bits. Le pack alloue 8 Go de RAM : 16 Go de RAM système sont recommandés (ferme les navigateurs lourds avant de jouer). Le premier lancement télécharge Forge et les bibliothèques Minecraft (2 à 4 minutes).
-
-## Ce que fait l'installateur
-
-| Étape | Détail |
+| | |
 |---|---|
-| Java 17 | **Vérifie d'abord si Java 17 (64 bits) est déjà installé sur le PC** (`JAVA_HOME`, `PATH`, dossiers Oracle / Adoptium / Microsoft / Zulu / Corretto / BellSoft / Semeru / `.jdks`, etc.). S'il est trouvé et compatible, il est **réutilisé sans rien télécharger**. Sinon, télécharge Eclipse Temurin JRE 17 (Windows x64) et l'extrait dans `%LOCALAPPDATA%\BeyondDepth\Java` — aucun droit administrateur. |
-| Freesm Launcher | Télécharge Freesm Launcher 3.0.0 portable (SHA-256 vérifié) dans `%LOCALAPPDATA%\BeyondDepth\Launcher`. |
-| Pack Beyond Depth | Lit `pack/manifest.json` et télécharge les 529 fichiers (478 mods, 50 resourcepacks, 1 shaderpack) + l'archive des configurations (KubeJS, configs, etc.). |
-| Configuration | Crée le compte hors-ligne, l'instance Forge 47.4.29, ajoute le serveur `game.verycloud.fr:25577` dans `servers.dat` (fusion sans écraser les serveurs existants), crée les raccourcis Bureau/Menu Démarrer et installe l'application `BeyondDepth.exe`. |
+| **Version du pack** | 1.0.0 |
+| **Minecraft** | 1.21.1 |
+| **Loader** | NeoForge 21.1.268 |
+| **Java** | Java 21 (64 bits) |
+| **Mods** | 139 mods : 109 contenus + 30 bibliothèques (~456 Mo de jars) |
+| **RAM** | 6 Go alloués par défaut (7 Go conseillés sur un PC 16 Go) |
+| **Dépôt** | `eladiouf/atelier-des-saisons-launcher` |
 
-L'application `BeyondDepth.exe` sert à la fois d'installateur, de hub, de vérificateur de mods (`--sync`) et de lanceur (`--play`).
+---
 
-### Désinstallation manuelle
+## Télécharger et installer
 
-Supprime le dossier `%LOCALAPPDATA%\BeyondDepth` et le raccourci **Beyond Depth** du Bureau. Aucune entrée de registre n'est créée.
+**Lien unique pour les amis :**
+https://github.com/eladiouf/atelier-des-saisons-launcher/releases/latest/download/AtelierDesSaisons-Setup.exe
 
-## Ajouter / retirer un mod (côté admin)
+1. Télécharge `AtelierDesSaisons-Setup.exe`.
+2. Exécute-le (Windows SmartScreen : **Informations complémentaires → Exécuter quand même**).
+3. Choisis ton pseudo (3 à 16 caractères, lettres/chiffres/`_`), puis clique sur **Installer Atelier des Saisons**.
+4. Une fois l'installation terminée, clique sur **Lancer Atelier des Saisons** (ou utilise le raccourci **Atelier des Saisons** créé sur le Bureau / le Menu Démarrer).
 
-Les fichiers du pack sont hébergés dans les **GitHub Releases** (pas dans l'historique Git, pour éviter la limite de 100 Mo/fichier et garder le dépôt léger). Le fichier **`pack/manifest.json`** est la source de vérité : chaque lancement le lit et compare les hash SHA-256.
+L'installateur s'occupe de tout :
 
-Prérequis : Python 3.10+ et un accès Git avec tes identifiants GitHub (`git credential`).
+- **Java 21** : réutilise un Java 21 déjà présent sur le PC (JAVA_HOME, PATH, Adoptium, Oracle, Zulu, Microsoft, etc.) ou installe un JRE Temurin 21 portable dans `%LOCALAPPDATA%\AtelierDesSaisons\Java` ;
+- **Freesm Launcher 3.0.0** portable dans `%LOCALAPPDATA%\AtelierDesSaisons\Launcher`, avec l'instance **Atelier-des-Saisons** (NeoForge 21.1.268) ;
+- **le pack complet** : 139 mods vérifiés SHA-256 + configurations, shaderpacks, resource packs et datapack de compatibilité ;
+- **un compte hors-ligne** (aucun mot de passe demandé) ; un compte **Ely.by** peut être ajouté ensuite dans Freesm (optionnel, pour les skins) ;
+- les **raccourcis** Bureau / Menu Démarrer.
+
+### Tu as déjà installé Atelier des Saisons ?
+
+**Ne réinstalle rien.** Le raccourci **Atelier des Saisons** lance l'application qui vérifie et applique automatiquement les mises à jour du pack (delta : seuls les fichiers manquants ou modifiés sont téléchargés), puis lance le jeu. Ton compte, tes réglages, Java et Freesm sont conservés.
+
+---
+
+## Ce que contient le pack
+
+### Create & technique (14 mods)
+Create 6.0.10, Sable 2.0.7, **Create Aeronautics 1.3.3** (airships, avions, voitures, physique des sous-niveaux), **Create: Pipes'n physics** (écoulement des fluides, pression, centrifugeuses), **Steam 'n' Rails Neoforge** (trains, rails, signaux), **Create Railways Navigator** (navigation et tableaux de trains), **Copycats+**, **Create Deco**, **Create: Central Kitchen**, **Create: Dragons Plus**, **Create: Integrated Farming**, et les addons Aeronautics **Transmission & Linkage**, **Encased Fluid Pipes**, **Toolgun**.
+
+### Saisons (1 mod)
+**Serene Seasons** 10.1.0.9 (+ GlitchCore) : saisons de **15 jours** (5 jours par sous-saison, cycle de 60 jours), configurées dans `config/sereneseasons/seasons.toml`.
+
+### Hands-On & immersion (10 mods)
+**Hands-On Vanilla**, **Hands-On Delight**, **Hands-On Furniture**, **Hands-On Let's Do**, **Hands-On Fishing** (fabrication, cuisson, découpe, pêche à la main), Sound Physics Remastered, AmbientSounds, Presence Footsteps (+ compat Sable), **Falling Leaves Plus**. Les mods Hands-On disposent de traductions françaises dans le pack (`AtelierFrancais`).
+
+### Agriculture & mobilier (8 mods)
+**Farmer's Delight**, **Let's Do : Farm & Charm, Vinery, Candlelight, HerbalBrews, Bakery (Farm & Charm compat), Furniture**, **MrCrayfish's Furniture Mod : Refurbished** (avec Framework).
+
+### Exploration (10 mods)
+**Terralith**, Structory, **Towns and Towers**, Explorify, **YUNG's Better** Dungeons / Mineshafts / Strongholds / Desert Temples, Nature's Compass, Explorer's Compass.
+
+### Hostilité (8 mods)
+**Born in Chaos**, Mutant Monsters, Illager Invasion, Creeper Overhaul, **Mowzie's Mobs**, **Deeper and Darker**, Friends & Foes, **Aquamirae**.
+
+### Gear & combat (4 mods)
+**Simply Swords**, **Better Combat**, **Immersive Armors**, **Advanced Netherite**.
+
+### Mining (4 mods)
+**VeinMiner** (+ VeinMiner Hotkey), **Create Ore Excavation**, **Spelunkery**.
+
+### Building & déco (11 mods)
+**Macaw's** Bridges, Doors, Roofs, Windows, Trapdoors, Fences and Walls, Paths and Pavings ; **Chipped** (+ Athena) ; **Supplementaries** ; **FramedBlocks** ; **Construction Wand - KOTS**.
+
+### Villages & quotidien (6 mods)
+**VillagersPlus** (+ VillagersTradingPlus), **Guard Villagers**, **Village Taverns**, **Villager Names**, **Bountiful** (bêta, testé au lancement), **Chef's Delight**.
+
+### Visuel & voix (12 mods)
+**Simple Voice Chat 2.6.22**, **Iris Shaders 1.8.14-beta.1**, **Sodium 0.8.15**, **Colorwheel 1.3.3** (Create/Flywheel + Iris + Sable), **Aeronautics Hot Air Fix**, **EMF** + **ETF** (Fresh Animations), **3D Skin Layers**, **Not Enough Animations**, **Particle Rain**, **Visuality: Reforged**, **Wakes Reforged**, **Paxi** (datapacks/resource packs globaux).
+
+### Confort & performance (21 mods)
+JEI, Jade, Jade Addons, AppleSkin, Mouse Tweaks, Xaero's Minimap + World Map (+ compat Waystones), Waystones, Sophisticated Backpacks, Corpse, Comforts, Carry On (+ compat Aeronautics), Sodium Extra, FerriteCore, ModernFix, ImmediatelyFast, Entity Culling, Clumps.
+
+### Compatibilité Farmer's Delight × Let's Do × Create
+Le pack embarque un datapack maison **`atelier_compat`** chargé globalement par **Paxi** (`config/paxi/datapacks/atelier_compat`) :
+
+- **tags partagés** : `c:foods/leafy_green`, `c:foods/dough`, `c:foods/pasta`, `c:foods/raw_chicken`, `c:foods/raw_beef`, `c:foods/raw_bacon`, `c:foods/cooked_bacon`, `c:foods/cooked_chicken`, `c:foods/cooked_beef`, `c:foods/raw_mutton`, `c:foods/cooked_mutton`, `c:foods/berry` (grappes de raisin Vinery), `c:milk` (bouteille de lait FD), `c:flour` (farine de blé Create), `c:dough`/`c:doughs` (pâte FD), `c:pasta` (pâtes FD) ;
+- **planche à découper Farmer's Delight** : découpe de la laitue Let's Do en feuilles de chou, découpe des morceaux de poulet Farm & Charm en `chicken_cuts`, écorçage des bûches/bois de cerisier noir Vinery avec dépôt d'écorce ;
+- **recettes croisées** : marmite Farmer's Delight → *Barley Soup*, *Goulash*, *Oatmeal with Strawberries* ; marmite Let's Do → *Vegetable Soup* et *Chicken Soup* Farmer's Delight ;
+- **Create: Central Kitchen** automatise les Cooking Pots, planches, poêles et fours Farmer's Delight ; **Create: Integrated Farming** récolte notamment les cultures Farmer's Delight et Supplementaries ; **Chef's Delight** amène les plats Farmer's Delight dans les villages.
+
+### Visuel
+- **Shaders** : **Complementary Reimagined r5.10.1** est activé par défaut (`config/iris.properties`) ; **I Like Vanilla v1.5.0b** est fourni comme alternative légère dans le menu Shaders (Iris). Colorwheel assure la compatibilité Create/Flywheel + Sable, et Aeronautics Hot Air Fix corrige l'artefact d'overlay d'air chaud.
+- **Fresh Animations 1.11.2** + EMF + ETF : créatures animées.
+- **AtelierFrancais** : corrections et compléments français (Serene Seasons, Hands-On Vanilla/Delight/Furniture/Let's Do).
+- En cas de PC modeste : désactiver les shaders ou passer sur **I Like Vanilla** ; 6 Go de RAM par défaut (7 Go si 16 Go disponibles).
+
+### Simple Voice Chat
+- Version **2.6.22** identique client et serveur.
+- Le mod est déjà installé dans le pack. Au premier lancement : assistant micro/casque, puis **Push-to-Talk** (touche configurable).
+- **Comptes hors-ligne / Ely.by** : la voix fonctionne (le serveur doit être en `online-mode=false`, comme pour les comptes hors-ligne). L'erreur `Cannot contact authentication server` observée sur Beyond Depth venait du service de skins Ely.by (`skinsystem.ely.by` HTTP 500), pas de Simple Voice Chat.
+- **Serveur** : Simple Voice Chat doit être installé côté serveur, avec un **port UDP** ouvert (24454 par défaut). Voir le pack serveur.
+
+---
+
+## Serveur (NeoForge 1.21.1)
+
+Le serveur VeryCloud de **Beyond Depth** est en Forge 1.20.1 : il ne peut pas héberger ce pack. Il faut un serveur **NeoForge 21.1.268 / Minecraft 1.21.1 / Java 21**.
+
+Un pack serveur prêt à l'emploi est publié avec la release applicative :
+**`AtelierDesSaisons-Server-v1.0.0.zip`**
+https://github.com/eladiouf/atelier-des-saisons-launcher/releases/latest/download/AtelierDesSaisons-Server-v1.0.0.zip
+
+Il contient :
+- `mods/` : les 119 mods nécessaires côté serveur (les mods purement client comme Iris, Sodium, EMF/ETF, Xaero's, etc. sont exclus) ;
+- `config/` : configurations serveur générées, dont `config/paxi/datapacks/atelier_compat`, `config/sereneseasons/seasons.toml` et `config/voicechat/voicechat-server.properties` (port UDP 24454) ;
+- `server.properties` (exemple : `online-mode=false`, `allow-flight=true`) et `eula.txt` ;
+- `README-SERVEUR.md` : procédure d'installation et vérifications.
+
+Une fois le serveur créé, ajouter son adresse dans `app/sources.py` (`DEFAULT_SERVERS`), reconstruire l'application (`tools/build_exe.ps1`) et publier une nouvelle release : elle sera préchargée dans `servers.dat` chez les joueurs, comme pour Beyond Depth.
+
+---
+
+## Développement / publication
 
 ```powershell
-# Ajouter un ou plusieurs mods (ils vont dans mods/)
-python tools/add_mod.py --add "C:\Downloads\nouveau_mod.jar"
+# 1) Télécharger et vérifier les 139 mods + shaderpacks + Fresh Animations
+python tools/build_pack.py
 
-# Ajouter tous les .jar d'un dossier
-python tools/add_mod.py --add-dir "C:\Downloads\nouveaux_mods"
+# 2) Générer les configs, le datapack atelier_compat et les corrections FR
+python tools/build_overrides.py
 
-# Retirer un mod
-python tools/add_mod.py --remove "mods/ancien_mod.jar"
+# 3) Publier les ressources sur la release GitHub « pack-v1 » et écrire pack/manifest.json
+python tools/publish_pack.py --workers 6
 
-# Lister le contenu du pack
-python tools/add_mod.py --list
+# 4) Construire l'application (installateur + hub + updater + lanceur)
+& tools/build_exe.ps1
+
+# 5) (re)générer les visuels si besoin
+python tools/make_assets.py
 ```
-
-Le script :
-
-1. envoie le fichier comme asset de la release `pack-v1` ;
-2. met à jour `pack/manifest.json` (chemin, taille, SHA-256, URL) ;
-3. commit et pousse le manifeste sur `main`.
-
-Dès le prochain lancement, l'updater des joueurs télécharge le nouveau mod (et supprime les mods retirés) avant de démarrer le jeu. Un remplacement de mod (même nom, nouveau contenu) est détecté automatiquement par le changement de SHA-256.
-
-> Les assets déjà publiés ne sont jamais supprimés lors d'un retrait : les joueurs qui ont l'ancien manifeste en cache hors-ligne ne cassent rien, et la release peut contenir jusqu'à 1000 assets (530 actuellement).
-
-## Architecture du dépôt
 
 ```
 app/
   main.py            # point d'entrée : installateur, hub, --sync, --play, --cli-install
-  sources.py         # URLs/versions épinglées (Freesm, Java, GitHub)
-  paths.py           # chemins (%LOCALAPPDATA%\BeyondDepth), dossiers connus Windows
-  net.py             # HTTP, manifeste, téléchargements vérifiés SHA-256
-  sync.py            # vérification / mise à jour / nettoyage du pack
-  java_detect.py     # détection d'un Java 17 64 bits déjà installé sur le PC (JAVA_HOME, PATH, dossiers)
-  servers.py         # préchargement du serveur VeryCloud dans servers.dat (NBT, sans écraser l'existant)
-  installer.py       # étapes : Java 17 (réutilisé ou installé), Freesm, pack, configuration
-  freesm_setup.py    # freesmlauncher.cfg, accounts.json hors-ligne, instance, raccourcis
+  sources.py         # constantes (dépôt, versions, Java 21, NeoForge 21.1.268, RAM, serveurs)
+  paths.py           # chemins (%LOCALAPPDATA%\AtelierDesSaisons), dossiers Windows
+  net.py             # HTTP, manifeste (API GitHub puis raw), téléchargements SHA-256
+  sync.py            # vérification / mise à jour / nettoyage du pack, lancement Freesm
+  java_detect.py     # détection d'un Java 21 64 bits déjà installé
+  servers.py         # lecture/écriture NBT de servers.dat (fusion sans perte)
+  installer.py       # étapes : Java 21, Freesm, pack, configuration
+  freesm_setup.py    # freesmlauncher.cfg, accounts.json hors-ligne, instance NeoForge, options, raccourcis
   ui_common.py       # thème (nuit / or / turquoise)
   ui_main.py         # interface personnalisée de l'installateur + hub
   ui_sync.py         # fenêtre de vérification/mise à jour + lancement
-assets/              # icône, logo, visuel de l'installateur
-pack/manifest.json   # manifeste du pack (fichiers + bundle overrides)
 tools/
-  publish_pack.py    # publication initiale : overrides.zip + 529 fichiers + manifeste
-  add_mod.py         # ajout/retrait de mods et mise à jour du manifeste
-  build_exe.ps1      # compilation PyInstaller → dist/BeyondDepth.exe
+  build_pack.py      # télécharge et vérifie tous les jars/packs (Modrinth + CurseForge)
+  build_overrides.py # génère configs, datapack atelier_compat, ressource pack FR
+  publish_pack.py    # upload des mods + overrides sur la release « pack-v1 » et manifeste
+  add_mod.py         # ajout/retrait rapide d'un mod (assets stables ads_XXXX)
+  make_assets.py     # icônes, logo, bannière
+  build_exe.ps1      # PyInstaller onefile -> dist/AtelierDesSaisons.exe
+pack/
+  manifest.json      # manifeste du pack (139 mods + bundle overrides) utilisé par l'updater
 ```
 
-### Reconstruction de l'exécutable
+### Notes de test (v1.0.0)
+- **Client** : lancement jusqu'au menu principal validé sur Java 21 / NeoForge 21.1.268 / 6 Go de RAM ; Iris charge bien `ComplementaryReimagined_r5.10.1.zip` ; Paxi charge `AtelierFrancais`, `FreshAnimations_v1.11.2_1.20+.zip`, `aeronauticshotairfix:hot_air_fix` ; `atelier_compat` est chargé comme datapack global.
+- **Serveur** : démarrage validé avec 119 mods, 13 data packs (dont `atelier_compat`), 13 629 recettes, 9 003 advancements, `/reload` OK.
+- **Ajustements de compatibilité effectués** :
+  - retrait de **Quark** (crash d'initialisation avec Sable) et de **Create: Connected** (incompatibilité signalée) ;
+  - retrait de **Structory: Towers 1.0.17** (`neoforge.mods.toml` sans `modLoader`, rejeté par NeoForge 21.1.268) ;
+  - retrait de **Wakes x Sable Compat 1.0.0** (mixin cassé avec Wakes 1.4.x) ;
+  - **Fragmentum épinglé 5.4.0** (Aquamirae 7.2.13 plante avec 5.5/5.6) ;
+  - **Create Railways Navigator 0.10.1-beta** et **ModernFix 5.29.0** épinglés (versions stables au moment de la construction) ;
+  - **Bountiful + Kambrik 8.0.0-beta.2** conservés (démarrage OK).
+- **Bruit de logs bénin** : avertissements Spelunkery (génération dynamique d'overrides Create), erreurs de loot tables Railways pour des mods de compatibilité absents, quelques animations GeckoLib de créatures (Born in Chaos/Mowzie's) et modèles `born_in_chaos_v1`, avertissement Sable `copycats:copycat_catwalk`. Aucun n'empêche le lancement ni le jeu.
+- **Non inclus volontairement** : shaders Oculus/Embeddium (remplacés par Sodium + Iris + Colorwheel), Quark, Simple Voice Chat n'est plus exclu (il est obligatoire dans ce pack), Distant Horizons (lourd, compat Sable incertaine).
 
-```powershell
-pip install -r requirements-build.txt
-powershell -ExecutionPolicy Bypass -File tools/build_exe.ps1
-```
+---
 
-Le binaire est produit dans `dist/BeyondDepth.exe` (≈ 33 Mo). Pour publier une nouvelle version, copie-le sous le nom `BeyondDepth-Setup.exe` dans une release GitHub (tag `vX.Y.Z`) : le lien `releases/latest/download/BeyondDepth-Setup.exe` pointera automatiquement dessus.
+## Remerciements
 
-### Commandes utiles
+Tous les mods, shaderpacks et resource packs appartiennent à leurs auteurs respectifs (voir leurs pages Modrinth / CurseForge). Pack **Atelier des Saisons** assemblé par **Eladiouf**.
 
-```powershell
-# Installation sans interface (tests / debug) dans un dossier dédié
-$env:BEYOND_DEPTH_DIR = "C:\Temp\BeyondDepthTest"
-python run.py --cli-install --username TestJoueur
-
-# Vérifier / mettre à jour les mods sans interface
-python run.py --version
-
-# Installer depuis les sources avec le dossier par défaut
-python run.py
-```
-
-Variables d'environnement utiles (tests) : `BEYOND_DEPTH_DIR` (dossier d'installation), `BEYOND_DEPTH_NO_SHORTCUTS=1` (ne pas créer de raccourcis), `BEYOND_DEPTH_SKIP_SYNC=1` (utilisé par `--play` pour éviter une double vérification dans le pré-lancement Freesm).
-
-## Sécurité et limites
-
-- Tous les téléchargements (Java, Freesm, bundle de configs, chaque mod) sont vérifiés par **SHA-256** et écrits atomiquement (`.part` puis remplacement).
-- Le manifeste et les assets sont publics ; aucune donnée personnelle n'est collectée par l'installateur. Le pseudo choisi reste en local.
-- L'exécutable n'est pas signé par un certificat commercial : SmartScreen peut afficher un avertissement au premier téléchargement.
-- Les mods appartiennent à leurs auteurs respectifs et conservent leurs licences ; ce dépôt ne fait que distribu­er le pack pour une petite communauté privée. Si un auteur demande le retrait d'un mod, retire-le avec `tools/add_mod.py --remove`.
-- GitHub Releases peut être lent ou indisponible selon la connexion ; en mode hors-ligne, l'updater réutilise le dernier manifeste en cache si tous les fichiers locaux sont valides.
+👑 *Eladiouf est votre maître !*

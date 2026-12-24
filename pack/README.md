@@ -1,8 +1,13 @@
-# Manifeste du pack
+# pack/manifest.json — Atelier des Saisons
 
-`manifest.json` est généré et mis à jour par `tools/publish_pack.py` (publication initiale) et `tools/add_mod.py` (ajout/retrait de mods). Ne pas l'éditer à la main.
+Ce manifeste est généré par `python tools/publish_pack.py` et lu par l'updater (`app/net.py` + `app/sync.py`).
 
-- `files[]` : les 528 fichiers de base (477 mods, 50 resourcepacks, 1 shaderpack) avec `path`, `size`, `sha256`, `url` (asset de la release `pack-v1`) et `asset`.
-- `bundle` : archive `bd_overrides_<sha12>.zip` contenant `config/`, `defaultconfigs/`, `essential/`, `kubejs/`, `resourcepacks/` et `shaderpacks/` du pack d'origine.
+Il décrit :
 
-L'installateur et `BeyondDepth.exe --sync` lisent ce fichier à chaque lancement (avec cache local pour le mode hors-ligne).
+- `pack_version` / `minecraft` / `loader` : version du pack (1.0.0), Minecraft 1.21.1, NeoForge 21.1.268 ;
+- `bundle` : archive des overrides (configs, datapack Paxi `atelier_compat`, corrections FR, shaderpacks, Fresh Animations, options par défaut) vérifiée SHA-256 ;
+- `files` : les 139 mods (`mods/<fichier>.jar`) avec taille, SHA-256 et URL de téléchargement sur la release GitHub `pack-v1`.
+
+L'updater vérifie chaque fichier local (taille + SHA-256), télécharge uniquement les fichiers manquants ou modifiés, extrait le bundle d'overrides, applique les options par défaut si `options.txt` est absent et retire les mods qui ne font plus partie du pack.
+
+Pour ajouter ou retirer un mod manuellement : `python tools/add_mod.py --add <fichier.jar>` / `--remove mods/<fichier>.jar`.

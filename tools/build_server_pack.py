@@ -1,0 +1,185 @@
+#!/usr/bin/env python3
+"""Construit le pack serveur Atelier des Saisons (NeoForge 1.21.1).
+
+Produit dist/AtelierDesSaisons-Server-v1.0.0.zip contenant :
+  - mods/ (mods serveur uniquement ; Athena et Simply Tooltips sont conservés car requis par Chipped / Simply Swords)
+  - config/ (configs générées lors du test serveur + datapack atelier_compat + Serene Seasons + Simple Voice Chat)
+  - server.properties, eula.txt, README-SERVEUR.md
+"""
+from __future__ import annotations
+
+import json
+import os
+import shutil
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+STAGE = ROOT / "build" / "server_pack"
+SERVER_TEST = ROOT / "build" / "server_test"
+DIST = ROOT / "dist"
+NAME = "AtelierDesSaisons-Server-v1.0.0.zip"
+KEEP_ALWAYS = {
+    "athena-neoforge-1.21.1-4.0.6.jar",
+    "SimplyTooltips-neoforge-0.1.5.jar",
+}
+
+README_SERVEUR = """# Atelier des Saisons — Pack serveur (NeoForge 1.21.1)
+
+Ce pack contient tout ce qu'il faut pour héberger **Atelier des Saisons** sur un serveur dédié (VeryCloud ou autre) :
+
+- `mods/` : 119 mods côté serveur (les mods purement client — Iris, Sodium, EMF/ETF, Xaero's, animations, etc. — sont exclus ; Athena et Simply Tooltips sont conservés car requis par Chipped et Simply Swords) ;
+- `config/` : configurations serveur, dont le datapack `config/paxi/datapacks/atelier_compat`, `config/sereneseasons/seasons.toml` (saisons de 15 jours) et `config/voicechat/voicechat-server.properties` (Simple Voice Chat, port UDP 24454) ;
+- `server.properties` : exemple préconfiguré (comptes hors-ligne / Ely.by, `allow-flight=true` pour Create Aeronautics) ;
+- `eula.txt` : `eula=true` (à accepter) ;
+- `README-SERVEUR.md` : ce fichier.
+
+## Prérequis
+
+| | |
+|---|---|
+| **Minecraft** | 1.21.1 |
+| **Loader** | NeoForge **21.1.268** |
+| **Java** | **Java 21** (64 bits) |
+| **RAM serveur** | 4 Go minimum, 6 Go conseillés (8 Go si beaucoup de joueurs / d'airships) |
+| **Ports** | TCP du serveur (ex. 25565) **+ UDP 24454** pour Simple Voice Chat |
+
+## Installation sur VeryCloud (ou équivalent)
+
+1. Crée un serveur **Minecraft 1.21.1 + NeoForge 21.1.268** avec **Java 21**.
+2. Dans le gestionnaire de fichiers / FTP du serveur, dépose :
+   - le contenu de `mods/` dans `mods/` (supprime les anciens mods éventuels) ;
+   - le contenu de `config/` dans `config/` (conserve `config/paxi/datapacks/atelier_compat`, `config/sereneseasons/` et `config/voicechat/`) ;
+   - `server.properties` (ou fusionne les valeurs importantes ci-dessous) ;
+   - `eula.txt` avec `eula=true` (ou accepte l'EULA dans le panneau).
+3. Vérifie `server.properties` :
+   ```properties
+   online-mode=false
+   allow-flight=true
+   enable-status=true
+   view-distance=8
+   simulation-distance=8
+   level-name=world
+   ```
+   - `online-mode=false` : nécessaire pour les comptes hors-ligne et Ely.by (comme sur Beyond Depth) ;
+   - `allow-flight=true` : nécessaire pour Create Aeronautics (et évite les kicks pour vol).
+   - Tu peux changer `level-seed` et `motd` librement. Évite de changer `level-type` (laisse `minecraft:normal`).
+4. **Simple Voice Chat** : dans le panneau réseau de l'hébergeur, ouvre le port **UDP 24454** (ou un autre port UDP dédié) et reporte-le dans `config/voicechat/voicechat-server.properties` :
+   ```properties
+   port=24454
+   max_voice_distance=48.0
+   enable_groups=true
+   force_voice_chat=false
+   ```
+   - Laisse `voice_host` **vide** sauf si l'hébergeur impose une adresse/port différents ;
+   - La version du mod Simple Voice Chat doit être **2.6.22** côté serveur (celle fournie dans `mods/`) et côté joueurs (celle du pack client) ;
+   - Aucun réglage vocal spécifique n'est nécessaire côté client : il se connecte automatiquement au serveur vocal.
+5. **Redémarre le serveur** (pas seulement `/reload`).
+6. Vérifie dans les logs du serveur :
+   - `Done (...)! For help, type "help"` ;
+   - `There are ... data pack(s) enabled` avec **`atelier_compat`** ;
+   - `[voicechat] Voice chat server started at port 24454` (ou ton port UDP) ;
+   - aucune erreur bloquante (les avertissements Spelunkery / Railways / GeckoLib / Sable `copycat_catwalk` sont bénins).
+7. En jeu, tape `/datapack list` : `atelier_compat` doit apparaître comme pack chargé (couleur Paxi). Les recettes croisées Farmer's Delight ↔ Let's Do sont alors actives.
+
+## Commandes utiles
+
+- `/season get` : saison actuelle (Serene Seasons) ;
+- `/season set spring` (admin) : changer la saison ;
+- `/voicechat` : commandes Simple Voice Chat (groupes, test micro avec `/voicechat test <joueur>`) ;
+- `/datapack list` : vérifier `atelier_compat`.
+
+## Notes
+
+- **Create Aeronautics / Sable** nécessitent le mod côté serveur ET côté client (physics engine) : le pack serveur contient Sable, Create Aeronautics, Steam 'n' Rails, Create, etc.
+- **Saisons** : `config/sereneseasons/seasons.toml` est réglé sur 5 jours par sous-saison, soit **15 jours par saison** (60 jours par an). Modifiable si besoin.
+- **Crops / météo / saisons** : les cultures Farmer's Delight et Let's Do poussent selon les tags fournis par les mods ; les tags `atelier_compat` ajoutent les ponts d'ingrédients.
+- Le pack serveur a été testé : démarrage OK, **13 629 recettes**, **9 003 advancements**, **13 data packs** dont `atelier_compat`, `/reload` OK.
+"""
+
+
+def main() -> None:
+    meta = json.loads((ROOT / "build" / "pack_meta.json").read_text(encoding="utf-8"))
+    excluded = {m["filename"] for m in meta["mods"] if m.get("server_side") == "unsupported"} - KEEP_ALWAYS
+    if STAGE.exists():
+        shutil.rmtree(STAGE)
+    (STAGE / "mods").mkdir(parents=True)
+    count = 0
+    for m in meta["mods"]:
+        if m["filename"] in excluded:
+            continue
+        shutil.copy2(ROOT / "pack_stage" / "mods" / m["filename"], STAGE / "mods" / m["filename"])
+        count += 1
+
+    # config : partie générée par le test serveur, puis on réinjecte les fichiers maîtres
+    src_cfg = SERVER_TEST / "config"
+    if src_cfg.is_dir():
+        shutil.copytree(src_cfg, STAGE / "config")
+    else:
+        (STAGE / "config").mkdir(parents=True)
+    for sub in ("paxi/datapacks/atelier_compat", "sereneseasons"):
+        dst = STAGE / "config" / sub
+        if dst.exists():
+            shutil.rmtree(dst)
+    shutil.copytree(ROOT / "pack_overrides" / "config" / "paxi" / "datapacks" / "atelier_compat",
+                    STAGE / "config" / "paxi" / "datapacks" / "atelier_compat")
+    (STAGE / "config" / "sereneseasons").mkdir(parents=True, exist_ok=True)
+    for fn in ("seasons.toml", "fertility.toml"):
+        p = ROOT / "pack_overrides" / "config" / "sereneseasons" / fn
+        if p.is_file():
+            shutil.copy2(p, STAGE / "config" / "sereneseasons" / fn)
+    # retire d'éventuels restes inutiles côté serveur
+    for junk in ("paxi/resourcepacks", "paxi/resourcepack_load_order.json"):
+        p = STAGE / "config" / junk
+        if p.is_dir():
+            shutil.rmtree(p)
+        elif p.is_file():
+            p.unlink()
+
+    # Voice chat : s'assure que le port UDP est bien 24454
+    vc = STAGE / "config" / "voicechat" / "voicechat-server.properties"
+    if not vc.is_file():
+        vc.parent.mkdir(parents=True, exist_ok=True)
+        vc.write_text("# Généré par Simple Voice Chat 2.6.22\nport=24454\nbind_address=\nmax_voice_distance=48.0\nwhisper_distance=24.0\nenable_groups=true\nforce_voice_chat=false\n", encoding="utf-8")
+    else:
+        txt = vc.read_text(encoding="utf-8")
+        lines = []
+        for line in txt.splitlines():
+            if line.startswith("port="):
+                line = "port=24454"
+            lines.append(line)
+        vc.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    (STAGE / "server.properties").write_text("\n".join([
+        "# Atelier des Saisons — serveur NeoForge 1.21.1 (exemple)",
+        "online-mode=false",
+        "allow-flight=true",
+        "enable-status=true",
+        "motd=Atelier des Saisons — Vanilla+ Create & Saisons",
+        "level-name=world",
+        "difficulty=normal",
+        "gamemode=survival",
+        "pvp=true",
+        "max-players=10",
+        "view-distance=8",
+        "simulation-distance=8",
+        "spawn-protection=0",
+        "enable-command-block=false",
+        "pause-when-empty-seconds=0",
+        "",
+    ]), encoding="utf-8")
+    (STAGE / "eula.txt").write_text("eula=true\n", encoding="utf-8")
+    (STAGE / "README-SERVEUR.md").write_text(README_SERVEUR, encoding="utf-8")
+
+    DIST.mkdir(exist_ok=True)
+    out = DIST / NAME
+    files = sorted(p for p in STAGE.rglob("*") if p.is_file())
+    with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=3) as zf:
+        for p in files:
+            zf.write(p, p.relative_to(STAGE).as_posix())
+    size = out.stat().st_size
+    print(f"Pack serveur: {out} | {len(files)} fichiers | {size/1048576:.1f} MB | mods={count} | exclus={len(excluded)}")
+
+
+if __name__ == "__main__":
+    main()
