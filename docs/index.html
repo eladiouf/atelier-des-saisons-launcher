@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atelier des Saisons — Modpack Minecraft 1.21.1 Vanilla+</title>
+  <meta name="description" content="Fabrique, cultive, explore, navigue et survole. Modpack vanilla+ français pour Minecraft 1.21.1 (NeoForge 21.1.268), 200 mods prêts à jouer entre amis avec installateur en un clic.">
+  <meta name="theme-color" content="#050912">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+
+  <!-- Open Graph / Discord / WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Atelier des Saisons — Modpack Minecraft 1.21.1">
+  <meta property="og:description" content="200 mods vanilla+ français : Create, airships, bateaux, saisons, soif compatible Create, magie, cuisine, faune, quêtes & chat vocal. Installateur Windows en un clic.">
+  <meta property="og:image" content="https://eladiouf.github.io/atelier-des-saisons-launcher/assets/hero.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Atelier des Saisons — v1.4.0">
+  <meta name="twitter:description" content="Installe et rejoins tes amis sur Minecraft 1.21.1 en 3 étapes.">
+  <meta name="twitter:image" content="https://eladiouf.github.io/atelier-des-saisons-launcher/assets/hero.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand" aria-label="Atelier des Saisons">
+        <img src="assets/logo_rounded.png" alt="" width="34" height="34">
+        <span>Atelier des Saisons</span>
+      </a>
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="#installer">Installer</a>
+        <a href="#contenu">Contenu</a>
+        <a href="#parcours">Parcours</a>
+        <a href="#serveur">Serveur</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-gold btn-sm js-dl-setup" href="https://github.com/eladiouf/atelier-des-saisons-launcher/releases/latest/download/AtelierDesSaisons-Setup.exe">
+        Télécharger
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="dot"></span>
+            <span id="js-version-badge">Version 1.4.0 · Finition, Multijoueur &amp; Navigation</span>
+          </div>
+          <h1>
+            Fabrique. Cultive.<br>
+            Explore. <span class="accent-gold">Navigue.</span>
+          </h1>
+          <p class="hero-lead">
+            Un modpack <strong>vanilla+ en français</strong> pensé pour jouer entre amis sur
+            <strong>Minecraft 1.21.1</strong>. Télécharge l'installateur, choisis ton pseudo et lance le jeu —
+            Java 21, Freesm Launcher et les <strong>200 mods</strong> s'installent et se mettent à jour tout seuls.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-gold btn-lg js-dl-setup" href="https://github.com/eladiouf/atelier-des-saisons-launcher/releases/latest/download/AtelierDesSaisons-Setup.exe">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>Télécharger l'installateur</span>
+              <span class="btn-meta" id="js-setup-size">33,3 Mo</span>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#installer">Comment installer ?</a>
+          </div>
+          <p class="hero-specs mono">
+            Windows 10/11 · NeoForge 21.1.268 · <span id="js-mod-total">200</span> mods · Comptes hors-ligne &amp; Ely.by
+          </p>
+          <div class="hero-share">
+            <button type="button" class="link-btn" id="js-copy-link">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span>Copier le lien de cette page</span>
+            </button>
+            <span class="sep">·</span>
+            <a class="link-muted js-dl-server" href="https://github.com/eladiouf/atelier-des-saisons-launcher/releases/latest/download/AtelierDesSaisons-Server-v1.4.0.zip">Pack serveur (.zip)</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Emblème Atelier des Saisons">
+          <div class="compass-stage">
+            <svg class="compass-ring" viewBox="0 0 360 360" fill="none" aria-hidden="true">
+              <circle cx="180" cy="180" r="168" stroke="#1C2F4C" stroke-width="1" stroke-dasharray="3 7"/>
+              <path d="M180 18 A162 162 0 0 1 342 180" stroke="#5EE18C" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+              <path d="M342 180 A162 162 0 0 1 180 342" stroke="#F5C74C" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+              <path d="M180 342 A162 162 0 0 1 18 180" stroke="#DF8345" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+              <path d="M18 180 A162 162 0 0 1 180 18" stroke="#88C2F2" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+            </svg>
+            <img src="assets/logo_rounded.png" alt="Logo Atelier des Saisons" class="emblem">
+            <div class="season-legend" aria-hidden="true">
+              <span class="s-pill s-spring">Printemps</span>
+              <span class="s-pill s-summer">Été</span>
+              <span class="s-pill s-autumn">Automne</span>
+              <span class="s-pill s-winter">Hiver</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-step install -->
+    <section id="installer" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Prêt à jouer en 3 étapes</h2>
+          <p>Aucune installation manuelle de Forge, Java ou des mods. Un seul fichier suffit.</p>
+        </div>
+
+        <ol class="steps">
+          <li class="step-card">
+            <div class="step-num mono">01</div>
+            <h3>Télécharge le Setup</h3>
+            <p>
+              Clique sur <strong>Télécharger l'installateur</strong> et lance <code>AtelierDesSaisons-Setup.exe</code>.
+              Si Windows affiche SmartScreen : <em>Informations complémentaires → Exécuter quand même</em>.
+            </p>
+          </li>
+          <li class="step-card">
+            <div class="step-num mono">02</div>
+            <h3>Choisis ton pseudo</h3>
+            <p>
+              Entre un pseudo de 3 à 16 caractères (aucun mot de passe demandé). Tu pourras aussi ajouter un compte
+              <strong>Ely.by</strong> ensuite dans Freesm si tu veux ton skin.
+            </p>
+          </li>
+          <li class="step-card">
+            <div class="step-num mono">03</div>
+            <h3>Clique sur Lancer</h3>
+            <p>
+              Java 21, Freesm Launcher et les <strong>200 mods</strong> s'installent tout seuls. À chaque mise à jour,
+              le raccourci <em>Atelier des Saisons</em> télécharge uniquement ce qui a changé.
+            </p>
+          </li>
+        </ol>
+
+        <div class="update-banner">
+          <div>
+            <strong>Déjà installé en v1.0, v1.1, v1.2 ou v1.3 ?</strong>
+            <span>Relance simplement le nouveau Setup v1.4.0 : ton compte, tes sauvegardes et tes réglages sont conservés.</span>
+          </div>
+          <a class="btn btn-teal btn-sm js-dl-setup" href="https://github.com/eladiouf/atelier-des-saisons-launcher/releases/latest/download/AtelierDesSaisons-Setup.exe">Mettre à jour</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- What's new highlight -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head row">
+          <div>
+            <h2>Nouveautés de la v1.4.0</h2>
+            <p>Finition, multijoueur, stockage et navigation maritime.</p>
+          </div>
+          <a class="link-teal" href="https://github.com/eladiouf/atelier-des-saisons-launcher/releases/tag/v1.4.0" target="_blank" rel="noopener">Notes de version GitHub →</a>
+        </div>
+        <div class="changelog-grid">
+          <div class="mini-card">
+            <span class="tag tag-teal">Nouveau</span>
+            <h3>Small Ships &amp; Fish 'N' Ships</h3>
+            <p>Canoës, radeaux, voiliers, navires de pêche, coggues, galions et drakkars avec voiles orientables, cales et canons.</p>
+          </div>
+          <div class="mini-card">
+            <span class="tag tag-gold">Multijoueur</span>
+            <h3>Lootr, Polymorph &amp; Claims</h3>
+            <p>Butin individuel par joueur dans chaque coffre, zéro conflit de recettes, équipes et protection de zones intégrées à Xaero.</p>
+          </div>
+          <div class="mini-card">
+            <span class="tag tag-teal">Stockage</span>
+            <h3>Sophisticated &amp; Tom's Storage</h3>
+            <p>Tonneaux et coffres améliorables jusqu'au diamant, connecteur d'inventaire et terminal de craft centralisé.</p>
+          </div>
+          <div class="mini-card">
+            <span class="tag tag-gold">Finitions</span>
+            <h3>Voice Chat 2.6.28 &amp; Quêtes</h3>
+            <p>Create: Slice &amp; Dice, Enchantment Industry, Artifacts, Leaves Be Gone, Controlling, Visual Workbench et 9e chapitre Questlog.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pillars -->
+    <section id="contenu" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Un monde complet, sans usine à gaz</h2>
+          <p>Optimisé pour les PC modestes (6 Go de RAM par défaut, Sodium, Lithium, ModernFix, FerriteCore, Noisium).</p>
+        </div>
+
+        <div class="pillars">
+          <article class="pillar">
+            <div class="pillar-icon">⚙</div>
+            <h3>Create &amp; airships</h3>
+            <p>Create 6.0.10, Aeronautics (avions &amp; dirigeables), Sable, physique des fluides, trains Steam 'n' Rails, Slice &amp; Dice et Enchantment Industry.</p>
+          </article>
+          <article class="pillar">
+            <div class="pillar-icon">⛵</div>
+            <h3>Navigation &amp; bateaux</h3>
+            <p>Traverse les océans en canoë, radeau, voilier, coggue, caravelle, galion ou drakkar armé de canons. Filet de chalut et brise-glace inclus.</p>
+          </article>
+          <article class="pillar">
+            <div class="pillar-icon">☀</div>
+            <h3>Saisons &amp; soif</h3>
+            <p>Serene Seasons (15 jours par saison, 60 jours par an) et soif modérée <strong>Thirst Was Reclaimed</strong> 100 % compatible Create (Filtre à sable &amp; thé).</p>
+          </article>
+          <article class="pillar">
+            <div class="pillar-icon">🍲</div>
+            <h3>Cuisine &amp; ferme</h3>
+            <p>Farmer's Delight × Let's Do (ponts de recettes inclus), 9 addons culinaires, Brewin' and Chewin' et Cooking for Blockheads. 17 286 recettes.</p>
+          </article>
+          <article class="pillar">
+            <div class="pillar-icon">✦</div>
+            <h3>Magie &amp; combat</h3>
+            <p>Iron's Spells 'n Spellbooks (FR 95 %), Simply Swords, Better Combat, Immersive Armors, Cosmetic Armor et reliques Artifacts.</p>
+          </article>
+          <article class="pillar">
+            <div class="pillar-icon">🐾</div>
+            <h3>Faune &amp; compagnons</h3>
+            <p>Naturalist (47 animaux + 66 variantes), Critters &amp; Companions, WilderNature, Hybrid Birds, Doggy Talents Next et Cozy's Improved Cats.</p>
+          </article>
+          <article class="pillar">
+            <div class="pillar-icon">🧭</div>
+            <h3>Monde &amp; donjons</h3>
+            <p>Terralith, Tectonic, Oh The Biomes We've Gone, Incendium, Nullscape, 8 structures YUNG's, Towns &amp; Towers, Born in Chaos, Mowzie's Mobs et Aquamirae.</p>
+          </article>
+          <article class="pillar">
+            <div class="pillar-icon">🎙</div>
+            <h3>Voix &amp; visuel</h3>
+            <p>Simple Voice Chat 2.6.28 de proximité, shaders Complementary Reimagined (ou I Like Vanilla), Fresh Animations, Hands-On et traductions FR.</p>
+          </article>
+        </div>
+
+        <!-- Interactive mod explorer -->
+        <div class="explorer" id="mods">
+          <div class="explorer-head">
+            <div>
+              <h3>Explorer les <span id="js-explorer-count">200</span> mods</h3>
+              <p class="muted">Filtre par catégorie ou recherche un mod précis.</p>
+            </div>
+            <input type="search" id="js-mod-search" placeholder="Rechercher un mod (ex. Create, Ships, Iron's)…" aria-label="Rechercher un mod">
+          </div>
+          <div class="cat-chips" id="js-cat-chips" role="tablist" aria-label="Catégories de mods"></div>
+          <ul class="mod-list" id="js-mod-list" aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Questlog Parcours -->
+    <section id="parcours" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Le Parcours de l'Atelier</h2>
+          <p>Un journal de quêtes intégré en français (<strong>Questlog</strong>) : <strong>9 chapitres et 58 quêtes</strong> pour guider tout le monde, sans jamais bloquer.</p>
+        </div>
+        <div class="chapters">
+          <div class="chapter"><span class="mono">I</span><strong>Premiers pas</strong><small>7 quêtes · survie &amp; bases</small></div>
+          <div class="chapter"><span class="mono">II</span><strong>Eau pure &amp; gourde</strong><small>6 quêtes · pureté &amp; Filtre Create</small></div>
+          <div class="chapter"><span class="mono">III</span><strong>Saveurs de saison</strong><small>8 quêtes · marmite, pizza &amp; cave</small></div>
+          <div class="chapter"><span class="mono">IV</span><strong>Ferme &amp; saisons</strong><small>5 quêtes · calendrier &amp; sol riche</small></div>
+          <div class="chapter"><span class="mono">V</span><strong>Compagnons</strong><small>5 quêtes · chiens, chats &amp; faune</small></div>
+          <div class="chapter"><span class="mono">VI</span><strong>L'engrenage Create</strong><small>7 quêtes · alliage, fluides &amp; trains</small></div>
+          <div class="chapter"><span class="mono">VII</span><strong>Apprenti sorcier</strong><small>6 quêtes · grimoires &amp; sorts</small></div>
+          <div class="chapter"><span class="mono">VIII</span><strong>Au-delà</strong><small>6 quêtes · Nether &amp; End</small></div>
+          <div class="chapter"><span class="mono">IX</span><strong>Navigation &amp; stockage</strong><small>8 quêtes · navires, coffres &amp; enchants</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Server & Downloads -->
+    <section id="serveur" class="section">
+      <div class="container">
+        <div class="server-box">
+          <div class="server-info">
+            <div class="eyebrow"><span class="dot"></span><span>Héberger le serveur</span></div>
+            <h2>Pack serveur prêt à l'emploi</h2>
+            <p>
+              Archive dédiée pour <strong>NeoForge 21.1.268 / Minecraft 1.21.1 / Java 21</strong> avec les
+              <strong>173 mods serveur</strong> (ServerCore et Chunky inclus), le datapack <code>atelier_compat</code>,
+              la config soif modérée, les 58 quêtes Questlog et Simple Voice Chat sur le port <strong>UDP 24454</strong>.
+            </p>
+            <div class="checksums">
+              <div class="checksum-row">
+                <span class="mono label">Setup SHA-256</span>
+                <code id="js-sha-setup">1df672c9d763c66e20aec8b686025ecbb49235ee3d92841e41d8da5691595bf5</code>
+                <button type="button" class="copy-pill" data-copy-target="js-sha-setup">Copier</button>
+              </div>
+              <div class="checksum-row">
+                <span class="mono label">Serveur SHA-256</span>
+                <code id="js-sha-server">92cc081afdd1f9980f42ad56105a72f27b556d886e960eb87673115276c2cf70</code>
+                <button type="button" class="copy-pill" data-copy-target="js-sha-server">Copier</button>
+              </div>
+            </div>
+          </div>
+          <div class="server-cta">
+            <a class="btn btn-gold btn-lg full js-dl-setup" href="https://github.com/eladiouf/atelier-des-saisons-launcher/releases/latest/download/AtelierDesSaisons-Setup.exe">
+              Setup client (.exe)
+            </a>
+            <a class="btn btn-outline btn-lg full js-dl-server" href="https://github.com/eladiouf/atelier-des-saisons-launcher/releases/latest/download/AtelierDesSaisons-Server-v1.4.0.zip">
+              Pack serveur (.zip · 406 Mo)
+            </a>
+            <p class="tiny muted">Pense à ouvrir le port UDP 24454 et lancer <code>chunky radius 2500</code> puis <code>chunky start</code> au premier démarrage.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section section-alt">
+      <div class="container faq-wrap">
+        <div class="section-head">
+          <h2>Questions rapides</h2>
+        </div>
+        <details>
+          <summary>Windows affiche un écran bleu « SmartScreen » — c'est normal ?</summary>
+          <p>Oui : l'installateur est un fichier maison non signé auprès de Microsoft. Clique sur <strong>Informations complémentaires</strong> puis <strong>Exécuter quand même</strong>. Les empreintes SHA-256 sont vérifiables juste au-dessus.</p>
+        </details>
+        <details>
+          <summary>Faut-il un compte Minecraft officiel ou payer quelque chose ?</summary>
+          <p>Non : l'installateur crée un compte hors-ligne dans Freesm Launcher (juste un pseudo). Si tu veux ton skin, tu peux ajouter un compte Ely.by gratuit dans Freesm.</p>
+        </details>
+        <details>
+          <summary>Mon PC est modeste, ça va tourner correctement ?</summary>
+          <p>Oui : le pack inclut Sodium, Lithium, ModernFix, FerriteCore, Entity Culling, MoreCulling, Noisium et BadOptimizations avec des réglages optimisés (6 Go de RAM par défaut). Si ça rame, désactive les shaders ou choisis <em>I Like Vanilla</em> dans Options → Shaders.</p>
+        </details>
+        <details>
+          <summary>Est-ce que ça touche à mon installation Beyond Depth ?</summary>
+          <p>Absolument pas. Atelier des Saisons s'installe dans son propre dossier (<code>%LOCALAPPDATA%\AtelierDesSaisons</code>) avec son propre raccourci et son propre Freesm Launcher portable.</p>
+        </details>
+        <details>
+          <summary>Comment fonctionnent le chat vocal et les mises à jour ?</summary>
+          <p>Simple Voice Chat 2.6.28 est déjà inclus : règle juste ton micro au premier lancement (touche <strong>V</strong> pour le menu). Pour les futures versions, lance simplement le raccourci : l'application ne télécharge que les mods modifiés.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Atelier des Saisons</strong> — assemblé par Eladiouf · Minecraft 1.21.1 / NeoForge 21.1.268
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/eladiouf/atelier-des-saisons-launcher" target="_blank" rel="noopener">Code source GitHub</a>
+        <a href="https://github.com/eladiouf/atelier-des-saisons-launcher/releases" target="_blank" rel="noopener">Toutes les versions</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="js-toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
