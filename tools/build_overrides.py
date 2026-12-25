@@ -301,6 +301,159 @@ def build_v14_fr(base: str) -> None:
     write_json(f"{base}/assets/visualworkbench/lang/fr_fr.json", {
         "tag.block.visualworkbench.unaltered_workbenches": "Établis non modifiés",
     })
+    build_v15_fr(base)
+
+
+def build_v15_fr(base: str) -> None:
+    """Traductions françaises v1.5.0 : HT's TreeChop, Tree Giant, Pam's HarvestCraft 2 - Trees."""
+    write_json(f"{base}/assets/treechop/lang/fr_fr.json", {
+        "block.treechop.chopped_log": "Bûche entaillée",
+        "treechop.codec.bad_value": "UNE ERREUR EST SURVENUE",
+        "treechop.gui.big_off": "NON",
+        "treechop.gui.big_on": "OUI",
+        "treechop.gui.settings.button.chopping": "Entaille",
+        "treechop.gui.settings.button.felling": "Abattage",
+        "treechop.gui.settings.button.nothing": "Rien",
+        "treechop.gui.settings.label.chop_in_creative_mode": "Entailler en créatif",
+        "treechop.gui.settings.label.chopping": "Entaille",
+        "treechop.gui.settings.label.chopping_indicator": "Indicateur d'entaille",
+        "treechop.gui.settings.label.feedback_messages": "Messages de confirmation",
+        "treechop.gui.settings.label.felling": "Abattage",
+        "treechop.gui.settings.label.felling_options": "Options d'abattage",
+        "treechop.gui.settings.label.only_chop_trees_with_leaves": "Feuilles requises",
+        "treechop.gui.settings.label.sneaking_inverts": "S'accroupir inverse",
+        "treechop.gui.settings.label.sneaking_inverts_chopping": "S'accroupir inverse l'entaille",
+        "treechop.gui.settings.label.tooltips": "Info-bulles",
+        "treechop.gui.settings.tooltip.chop_in_creative_mode.on": "Autorise à entailler les arbres en créatif",
+        "treechop.gui.settings.tooltip.chop_in_creative_mode.off": "Ne jamais entailler les arbres en créatif",
+        "treechop.gui.settings.tooltip.chopping.on": "Entaille les arbres au lieu de casser bloc par bloc",
+        "treechop.gui.settings.tooltip.chopping.off": "Ne pas entailler les arbres",
+        "treechop.gui.settings.tooltip.chopping_indicator.on": "Affiche un indicateur à l'écran avant d'entailler",
+        "treechop.gui.settings.tooltip.chopping_indicator.off": "Masque l'indicateur d'entaille",
+        "treechop.gui.settings.tooltip.feedback_messages.on": "Affiche un message lors d'un changement par raccourci",
+        "treechop.gui.settings.tooltip.feedback_messages.off": "Masque les messages de changement par raccourci",
+        "treechop.gui.settings.tooltip.felling.on": "Fait tomber l'arbre entier après assez de coups",
+        "treechop.gui.settings.tooltip.felling.off": "Ne pas faire tomber l'arbre entier",
+        "treechop.gui.settings.tooltip.felling_options.on": "Affiche les options d'abattage sur la première page",
+        "treechop.gui.settings.tooltip.felling_options.off": "Cache les options d'abattage sur la première page",
+        "treechop.gui.settings.tooltip.only_chop_trees_with_leaves.on": "Entaille uniquement les bûches reliées à des feuilles",
+        "treechop.gui.settings.tooltip.only_chop_trees_with_leaves.off": "Autorise à entailler même sans feuilles",
+        "treechop.gui.settings.tooltip.sneaking_enables_x": "S'accroupir pour activer : %s",
+        "treechop.gui.settings.tooltip.sneaking_disables_x": "S'accroupir pour désactiver : %s",
+        "treechop.gui.settings.tooltip.sneaking_does_nothing": "S'accroupir ne change rien à l'entaille",
+        "treechop.gui.settings.tooltip.tooltips": "Afficher les info-bulles",
+        "treechop.gui.settings.title": "Réglages %s",
+        "treechop.key.cycle_sneak_behavior": "Changer le comportement accroupi",
+        "treechop.key.open_settings_overlay": "Ouvrir les réglages TreeChop",
+        "treechop.key.toggle_chopping": "Activer/désactiver l'entaille",
+        "treechop.key.toggle_felling": "Activer/désactiver l'abattage",
+        "treechop.setting.chop_in_creative_mode": "Entaille en créatif",
+        "treechop.setting.chopping": "Entaille",
+        "treechop.setting.felling": "Abattage",
+        "treechop.setting.missing_permissions": "vous n'avez pas la permission de modifier ce réglage",
+        "treechop.setting.sneak_behavior": "Comportement accroupi",
+        "treechop.setting.trees_must_have_leaves": "Feuilles requises pour abattre",
+        "treechop.sneak_behavior.invert_chopping": "INVERSER L'ENTAILLE",
+        "treechop.sneak_behavior.invert_felling": "INVERSER L'ABATTAGE",
+        "treechop.sneak_behavior.none": "AUCUN",
+        "treechop.subtitles.block_chopped": "Bûche entaillée",
+        "treechop.waila.x_out_of_y_chops": "%d/%d coups",
+        "treechop.waila.chopped_x": "%s entaillée",
+        "config.waila.plugin_treechop": "HT's TreeChop",
+        "config.waila.plugin_treechop.plugin": "HT's TreeChop",
+        "config.waila.plugin_treechop.show_num_chops_remaining": "Coups restants",
+        "config.waila.plugin_treechop.show_tree_block_counts": "Nombre de blocs",
+        "config.jade.plugin_treechop.plugin": "HT's TreeChop",
+        "config.jade.plugin_treechop.show_num_chops_remaining": "Coups restants",
+        "config.jade.plugin_treechop.show_tree_block_counts": "Nombre de blocs",
+    })
+    write_json(f"{base}/assets/taxtg/lang/fr_fr.json", {
+        "itemGroup.tab_giant_trees": "Arbres géants",
+        "item_group.taxtg.giant_trees": "Arbres géants",
+        "item.taxtg.generator_oak_tree": "Générateur de chêne géant",
+        "item.taxtg.generator_jungle_tree": "Générateur d'arbre de jungle géant",
+        "item.taxtg.generator_spruce_tree": "Générateur de sapin géant",
+        "item.taxtg.generator_cherryblossom_tree": "Générateur de cerisier géant",
+    })
+    fruits_fr = {
+        "acorn": ("Gland", "Chêne à glands"),
+        "almond": ("Amande", "Amandier"),
+        "apple": ("Pomme", "Pommier"),
+        "apricot": ("Abricot", "Abricotier"),
+        "avocado": ("Avocat", "Avocatier"),
+        "banana": ("Banane", "Bananier"),
+        "breadfruit": ("Fruit à pain", "Arbre à pain"),
+        "candlenut": ("Noix de bancoul", "Bancoulier"),
+        "cashew": ("Noix de cajou", "Anacardier"),
+        "cherry": ("Cerise", "Cerisier"),
+        "chestnut": ("Châtaigne", "Châtaignier"),
+        "cinnamon": ("Cannelle", "Cannelier"),
+        "coconut": ("Noix de coco", "Cocotier"),
+        "date": ("Datte", "Palmier dattier"),
+        "dragonfruit": ("Fruit du dragon", "Pitaya"),
+        "durian": ("Durian", "Durian"),
+        "fig": ("Figue", "Figuier"),
+        "gooseberry": ("Groseille à maquereau", "Groseillier à maquereau"),
+        "grapefruit": ("Pamplemousse", "Pamplemoussier"),
+        "guava": ("Goyave", "Goyavier"),
+        "hazelnut": ("Noisette", "Noisetier"),
+        "jackfruit": ("Jacque", "Jacquier"),
+        "lemon": ("Citron", "Citronnier"),
+        "lime": ("Citron vert", "Limettier"),
+        "lychee": ("Litchi", "Litchi"),
+        "mango": ("Mangue", "Manguier"),
+        "maple": ("Sirop d'érable", "Érable à sucre"),
+        "nutmeg": ("Muscade", "Muscadier"),
+        "olive": ("Olive", "Olivier"),
+        "orange": ("Orange", "Oranger"),
+        "papaya": ("Papaye", "Papayer"),
+        "passionfruit": ("Fruit de la passion", "Passiflore"),
+        "pawpaw": ("Asimine", "Asiminier"),
+        "peach": ("Pêche", "Pêcher"),
+        "pear": ("Poire", "Poirier"),
+        "pecan": ("Noix de pécan", "Pacanier"),
+        "peppercorn": ("Poivre", "Poivrier"),
+        "persimmon": ("Kaki", "Plaqueminier"),
+        "pinenut": ("Pignon de pin", "Pin parasol"),
+        "pistachio": ("Pistache", "Pistachier"),
+        "plum": ("Prune", "Prunier"),
+        "pomegranate": ("Grenade", "Grenadier"),
+        "rambutan": ("Ramboutan", "Ramboutanier"),
+        "soursop": ("Corossol", "Corossolier"),
+        "starfruit": ("Carambole", "Carambolier"),
+        "tamarind": ("Tamarin", "Tamarinier"),
+        "vanillabean": ("Gousse de vanille", "Vanillier"),
+        "walnut": ("Noix", "Noyer"),
+    }
+    roasted_fr = {
+        "acorn": "Gland grillé",
+        "almond": "Amande grillée",
+        "cashew": "Noix de cajou grillée",
+        "chestnut": "Châtaigne grillée",
+        "hazelnut": "Noisette grillée",
+        "pecan": "Noix de pécan grillée",
+        "pinenut": "Pignon de pin grillé",
+        "pistachio": "Pistache grillée",
+        "walnut": "Noix grillée",
+    }
+    pam_fr: dict[str, str] = {"itemGroup.pamhc2trees": "Arbres fruitiers (HarvestCraft 2)"}
+    for key, (fruit_name, tree_name) in fruits_fr.items():
+        if key == "maple":
+            pam_fr["item.pamhc2trees.maplesyrupitem"] = fruit_name
+        else:
+            pam_fr[f"item.pamhc2trees.{key}item"] = fruit_name
+        pam_fr[f"block.pamhc2trees.{key}_sapling"] = f"Pousse de {tree_name[0].lower() + tree_name[1:]}"
+        pam_fr[f"block.pamhc2trees.pam{key}"] = f"{fruit_name} (sur l'arbre)"
+    for key, label in roasted_fr.items():
+        pam_fr[f"item.pamhc2trees.roasted{key}item"] = label
+    pam_fr.update({
+        "item.pamhc2trees.mapleitem": "Sirop d'érable",
+        "block.pamhc2trees.pampaperbark": "Écorce de bouleau à papier",
+        "block.pamhc2trees.paperbark_sapling": "Pousse de bouleau à papier",
+        "block.pamhc2trees.pamspiderweb": "Toile d'araignée (sur l'arbre)",
+        "block.pamhc2trees.spiderweb_sapling": "Pousse d'arbre à toiles",
+    })
+    write_json(f"{base}/assets/pamhc2trees/lang/fr_fr.json", pam_fr)
 
 
 def build_thirst_canteen_fr(base: str) -> None:
@@ -903,6 +1056,66 @@ def build_configs() -> None:
         "",
     ]))
 
+    # Thirst Was Reclaimed : hydratation des fruits de Pam's HarvestCraft 2 - Trees
+    hc2_hydrating = [
+        ("appleitem", 2, 3), ("apricotitem", 2, 3), ("avocadoitem", 1, 2), ("bananaitem", 1, 2),
+        ("breadfruititem", 1, 2), ("cherryitem", 2, 3), ("coconutitem", 4, 5), ("dateitem", 1, 2),
+        ("dragonfruititem", 3, 4), ("durianitem", 2, 3), ("figitem", 2, 3), ("gooseberryitem", 2, 3),
+        ("grapefruititem", 3, 4), ("guavaitem", 2, 3), ("jackfruititem", 2, 3), ("lemonitem", 2, 3),
+        ("limeitem", 2, 3), ("lycheeitem", 2, 3), ("mangoitem", 3, 4), ("maplesyrupitem", 2, 2),
+        ("oliveitem", 1, 2), ("orangeitem", 3, 4), ("papayaitem", 3, 4), ("passionfruititem", 2, 3),
+        ("pawpawitem", 2, 3), ("peachitem", 3, 4), ("pearitem", 3, 4), ("persimmonitem", 2, 3),
+        ("plumitem", 2, 3), ("pomegranateitem", 3, 4), ("rambutanitem", 2, 3), ("soursopitem", 3, 4),
+        ("starfruititem", 3, 4), ("tamarinditem", 1, 2),
+    ]
+    vanilla_foods = [
+        ["minecraft:apple", 2, 3], ["minecraft:beetroot", 1, 2], ["minecraft:beetroot_soup", 5, 7],
+        ["minecraft:carrot", 1, 2], ["minecraft:chorus_fruit", 2, 3], ["minecraft:enchanted_golden_apple", 2, 3],
+        ["minecraft:glow_berries", 1, 2], ["minecraft:golden_apple", 2, 3], ["minecraft:golden_carrot", 1, 2],
+        ["minecraft:honey_bottle", 3, 3], ["minecraft:melon_slice", 4, 5], ["minecraft:mushroom_stew", 2, 3],
+        ["minecraft:popped_chorus_fruit", 1, 2], ["minecraft:rabbit_stew", 2, 3], ["minecraft:sweet_berries", 1, 2],
+    ]
+    all_foods = vanilla_foods + [[f"pamhc2trees:{k}", h, q] for k, h, q in hc2_hydrating]
+    write("config/thirst/item_settings.toml", "\n".join([
+        "[Drinks]",
+        "\t#Defines items that will recover thirst when drunk",
+        '\t#Format: [["item-id-1", hydration-amount, quenching-amount], ["item-id-2", hydration-amount, quenching-amount], ...etc]',
+        '\tdrinks = [["minecraft:milk_bucket", 10, 12], ["minecraft:potion", 6, 8], ["thirst:terracotta_water_bowl", 4, 5]]',
+        "",
+        "[Foods]",
+        "\t#Defines items that will recover thirst when eaten",
+        '\t#Format: [["item-id-1", hydration-amount, quenching-amount], ["item-id-2", hydration-amount, quenching-amount], ...etc]',
+        "\tfoods = " + json.dumps(all_foods),
+        "",
+        "[Blacklist]",
+        "\t#Format: [\"examplemod:example_item_1\", \"examplemod:example_item_2\"]",
+        "\titemsBlacklist = []",
+        "",
+        "[Remote]",
+        "\t#Check GitHub for item settings for installed mods after the server starts",
+        "\tenableRemoteItemSettings = true",
+        "",
+    ]))
+
+    # Sable : désactive le canal UDP (basculé en TCP) pour éviter le spam UDP 254 derrière Docker / VeryCloud
+    write("config/sable-common.toml", "\n".join([
+        "sub_level_splitting = true",
+        "sub_level_splitting_heatmap_steps = 200",
+        "sub_level_tracking_range = 320.0",
+        "sub_levels_with_players_cannot_unload = true",
+        "sub_level_remove_min = -10000.0",
+        "sub_level_remove_max = 100000.0",
+        "sub_level_velocity_retained_on_load = 0.9",
+        "sub_level_punch_strength_multiplier = 2.1",
+        "sub_level_punch_downward_strength_multiplier = 0.175",
+        "sub_level_punch_cooldown_ticks = 3",
+        "disable_udp_pipeline = true",
+        "attempt_udp_networking = false",
+        "sub_level_saving_log_message = true",
+        "verbose_serialization_logging = false",
+        "",
+    ]))
+
     # Options par défaut optimisées (appliquées aux nouvelles installations et migrées une fois
     # sur les installations v1.0.0 ; les réglages personnalisés ensuite sont préservés).
     write("defaultoptions/options.txt", "\n".join([
@@ -944,6 +1157,7 @@ def build_configs() -> None:
         "key_supplementaries.keybind.quiver:key.keyboard.unknown",
         "key_key.simplytooltips.cycle_tab:key.keyboard.unknown",
         "key_key.simplytooltips.capture_gif:key.keyboard.unknown",
+        "key_treechop.key.open_settings_overlay:key.keyboard.unknown",
         "",
     ]))
 
@@ -1175,6 +1389,14 @@ def build_questlog() -> None:
           "Un capteur de saison émet un signal redstone selon la saison en cours : parfait pour piloter une serre Create !",
           [obj_craft("sereneseasons:season_sensor", "Fabriquer un capteur de saison")],
           [rew_xp(45)], [req_quest("f04_sol_riche")])
+    quest("f06_bucheron", "ferme_saisons", 6, "Bûcheron de l'Atelier", "minecraft:iron_axe",
+          "HT's TreeChop est actif : entaille simplement la base d'un arbre (même un arbre géant Tree Giant !) pour tout faire tomber d'un coup. Accroupis-toi pour couper bloc par bloc.",
+          [obj_craft("minecraft:iron_axe", "Fabriquer une hache en fer")],
+          [rew_xp(25), rew_item("pamhc2trees:orange_sapling", 1)])
+    quest("f07_verger", "ferme_saisons", 7, "Le verger aux 50 fruits", "pamhc2trees:mangoitem",
+          "Pam's HarvestCraft 2 - Trees ajoute 50 arbres fruitiers récoltables au clic droit. Les fruits juteux réhydratent aussi ta barre de soif !",
+          [obj_obtain("#c:fruits", "Récolter des fruits variés", 6)],
+          [rew_xp(35), rew_item("pamhc2trees:apple_sapling", 2)], [req_quest("f06_bucheron")])
 
     # ---------------------------------------------------------------- Chapitre 5 : Compagnons (5)
     quest("a01_guide_faune", "compagnons", 1, "Naturaliste en herbe", "wildernature:field_guide",

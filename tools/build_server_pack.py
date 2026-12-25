@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Construit le pack serveur Atelier des Saisons (NeoForge 1.21.1).
 
-Produit dist/AtelierDesSaisons-Server-v1.4.0.zip contenant :
+Produit dist/AtelierDesSaisons-Server-v1.5.0.zip contenant :
   - mods/ (mods serveur uniquement ; Athena et Simply Tooltips sont conservés car requis par Chipped / Simply Swords ; ServerCore et Chunky sont ajoutés depuis pack_stage/server_only)
   - config/ (configs générées lors du test serveur + datapack atelier_compat + Serene Seasons + Thirst Was Reclaimed + Questlog « Parcours » + Simple Voice Chat)
   - server.properties, eula.txt, README-SERVEUR.md
@@ -18,15 +18,15 @@ ROOT = Path(__file__).resolve().parent.parent
 STAGE = ROOT / "build" / "server_pack"
 SERVER_TEST = ROOT / "build" / "server_test"
 DIST = ROOT / "dist"
-NAME = "AtelierDesSaisons-Server-v1.4.0.zip"
+NAME = "AtelierDesSaisons-Server-v1.5.0.zip"
 KEEP_ALWAYS = {
     "athena-neoforge-1.21.1-4.0.6.jar",
     "SimplyTooltips-neoforge-0.1.5.jar",
 }
 
-README_SERVEUR = """# Atelier des Saisons v1.4.0 — Pack serveur (NeoForge 1.21.1)
+README_SERVEUR = """# Atelier des Saisons v1.5.0 — Pack serveur (NeoForge 1.21.1)
 
-Ce pack contient tout ce qu'il faut pour héberger **Atelier des Saisons v1.4.0** sur un serveur dédié (VeryCloud ou autre) :
+Ce pack contient tout ce qu'il faut pour héberger **Atelier des Saisons v1.5.0** sur un serveur dédié (VeryCloud ou autre) :
 
 - `mods/` : mods côté serveur (les mods purement client — Iris, Sodium, EMF/ETF, animations, Traveler's Titles, Better Advancements, Controlling, Searchables, JEED, Chat Heads, MoreCulling, BadOptimizations, Dynamic FPS, etc. — sont exclus ; Athena et Simply Tooltips sont conservés car requis par Chipped et Simply Swords ; Xaero's Minimap / World Map restent inclus mais n'ont aucun effet côté serveur ; ServerCore et Chunky sont ajoutés en plus pour la performance et la pré-génération) ;
 - `config/` : configurations serveur, dont le datapack `config/paxi/datapacks/atelier_compat`, `config/sereneseasons/seasons.toml` (saisons de 15 jours), `config/thirst/common.toml` (soif modérée compatible Create), `config/questlog/` (Parcours de l'Atelier : 8 chapitres, 50 quêtes en français) et `config/voicechat/voicechat-server.properties` (Simple Voice Chat, port UDP 24454) ;
@@ -105,7 +105,9 @@ Ce pack contient tout ce qu'il faut pour héberger **Atelier des Saisons v1.4.0*
 - **Saisons** : `config/sereneseasons/seasons.toml` est réglé sur 5 jours par sous-saison, soit **15 jours par saison** (60 jours par an). Modifiable si besoin.
 - **Soif & Create (v1.3.0)** : `Thirst Was Reclaimed` + `Thirst Canteen` sont réglés en mode **modéré** (`config/thirst/common.toml` : `thirstDepletionModifier = 0.85`, Nether ×2, boire à la main autorisé). Compatibilité Create active : Filtre à sable (pompe mécanique dessus/dessous), thé des bâtisseurs, brassage Brewin' & Chewin', et les deux recettes Create 6 (`terracotta_water_bowl`, `cactus`) corrigées dans `atelier_compat`.
 - **Magie & Cuisine (v1.3.0)** : Iron's Spells 'n Spellbooks (+ Curios, Iron's Lib) ainsi que 9 addons/mods culinaires (Cultural/Rustic/Ube's/My Nether's/Ender's/Expanded/More Delight, Brewin' and Chewin', Cooking for Blockheads) sont inclus côté serveur et client.
-- **Parcours (v1.4.0)** : Questlog charge `config/questlog/` (9 chapitres, 58 quêtes en français : Premiers pas, Eau pure & gourde, Saveurs de saison, Ferme & saisons, Compagnons, L'engrenage Create, Apprenti sorcier, Au-delà, Navigation & stockage).
+- **Parcours (v1.5.0)** : Questlog charge `config/questlog/` (9 chapitres, 60 quêtes en français : Premiers pas, Eau pure & gourde, Saveurs de saison, Ferme & saisons, Compagnons, L'engrenage Create, Apprenti sorcier, Au-delà, Navigation & stockage).
+- **Forêts & vergers (v1.5.0)** : **HT's TreeChop 0.19.3** (abattage réaliste des arbres, compatible avec les arbres moddés), **Tree Giant 2.0.1** (arbres géants occasionnels par biome) et **Pam's HarvestCraft 2 - Trees 1.0.4** (58 arbres à fruits avec tags `c:fruits/*` et hydratation ajoutée dans `config/thirst/item_settings.toml`).
+- **Correctif Sable VeryCloud** : `config/sable-common.toml` désactive le canal UDP de Sable (`disable_udp_pipeline = true`, `attempt_udp_networking = false`) pour basculer la synchro des dirigeables en TCP et supprimer le spam UDP `Received an invalid packet ID: 254` derrière Docker/VeryCloud.
 - **Finition, multijoueur & navigation (v1.4.0)** : **Polymorph** (conflits de recettes), **Lootr** (butin individuel par joueur), **Sophisticated Storage** + **Tom's Simple Storage**, **Open Parties and Claims** (équipes/claims intégrés à Xaero), **Leaves Be Gone**, **Cosmetic Armor Reworked Forked**, **Visual Workbench**, **Create: Slice & Dice**, **Create: Enchantment Industry**, **Artifacts**, **Small Ships** et **Fish 'N' Ships** (voiliers, canoës, radeaux, drakkars, navires de pêche). Simple Voice Chat mis à jour en **2.6.28**.
 - **Crops / météo / saisons** : les cultures Farmer's Delight et Let's Do poussent selon les tags fournis par les mods ; les tags `atelier_compat` ajoutent les ponts d'ingrédients.
 - Le pack serveur a été testé : démarrage OK, datapack `atelier_compat` chargé, `/reload` OK, `/questlog reload` OK, recettes et advancements chargés sans erreur de tag.
@@ -153,9 +155,13 @@ def main() -> None:
         if p.is_file():
             shutil.copy2(p, STAGE / "config" / "sereneseasons" / fn)
     (STAGE / "config" / "thirst").mkdir(parents=True, exist_ok=True)
-    p_thirst = ROOT / "pack_overrides" / "config" / "thirst" / "common.toml"
-    if p_thirst.is_file():
-        shutil.copy2(p_thirst, STAGE / "config" / "thirst" / "common.toml")
+    for fn in ("common.toml", "item_settings.toml"):
+        p_thirst = ROOT / "pack_overrides" / "config" / "thirst" / fn
+        if p_thirst.is_file():
+            shutil.copy2(p_thirst, STAGE / "config" / "thirst" / fn)
+    p_sable = ROOT / "pack_overrides" / "config" / "sable-common.toml"
+    if p_sable.is_file():
+        shutil.copy2(p_sable, STAGE / "config" / "sable-common.toml")
     # retire d'éventuels restes inutiles côté serveur
     for junk in ("paxi/resourcepacks", "paxi/resourcepack_load_order.json"):
         p = STAGE / "config" / junk

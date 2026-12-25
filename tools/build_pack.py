@@ -40,11 +40,11 @@ CATEGORIES: dict[str, list[str]] = {
     "Soif & survie": ["thirst-was-reclaimed", "thirst-canteen"],
     "Hands-On & immersion": [
         "handson-vanilla", "handson-delight", "handson-furniture", "handson-letsdo",
-        "visual-workbench", "sound-physics-remastered", "ambientsounds", "pf-neoforge",
+        "visual-workbench", "treechop", "sound-physics-remastered", "ambientsounds", "pf-neoforge",
         "presence-footsteps-x-sable", "falling-leaves-plus",
     ],
     "Agriculture & mobilier": [
-        "farmers-delight", "lets-do-farm-charm", "lets-do-vinery",
+        "farmers-delight", "pams-harvestcraft-2-trees", "lets-do-farm-charm", "lets-do-vinery",
         "lets-do-candlelight-farmcharm-compat", "lets-do-herbalbrews",
         "lets-do-bakery-farmcharm-compat", "lets-do-furniture",
     ],
@@ -61,7 +61,7 @@ CATEGORIES: dict[str, list[str]] = {
         "yungs-better-desert-temples", "yungs-better-nether-fortresses",
         "yungs-better-ocean-monuments", "yungs-better-jungle-temples",
         "yungs-better-witch-huts", "natures-compass", "explorers-compass",
-        "travelers-titles", "artifacts",
+        "travelers-titles", "artifacts", "tree-giant",
     ],
     "Animaux & faune": [
         "naturalist", "critters-and-companions", "lets-do-wildernature",
@@ -171,6 +171,10 @@ VERSION_OVERRIDES: dict[str, str] = {
     "visual-workbench": "21.1.2",
     "small-ships": "2.0.2-neoforge-1.21.1",
     "fish-n-ships": "mc1.21.1-1.1.2-neoforge",
+    # Forêts & vergers (v1.5.0)
+    "treechop": "0.19.3",
+    "tree-giant": "2.0.1",
+    "pams-harvestcraft-2-trees": "1.0.4",
 }
 
 # Mods CurseForge uniquement (pas présents sur Modrinth)
