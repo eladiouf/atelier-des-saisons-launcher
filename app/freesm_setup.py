@@ -275,13 +275,16 @@ def create_shortcuts(install_dir: Path) -> list[Path]:
     if os.environ.get("ATELIER_SAISONS_NO_SHORTCUTS") == "1":
         return []
     exe = paths.installed_exe(install_dir)
+    freesm = paths.launcher_exe(install_dir)
+    target = freesm if freesm.is_file() else exe
+    args = "" if target == freesm else "--play"
     made: list[Path] = []
     for base in (paths.desktop_dir(), paths.start_menu_programs_dir()):
         try:
             lnk = base / "Atelier des Saisons.lnk"
             create_shortcut(
-                lnk, exe, "--play", exe.parent, exe,
-                "Atelier des Saisons — vérifie les mods et lance le jeu",
+                lnk, target, args, target.parent, exe,
+                "Atelier des Saisons — ouvre Freesm Launcher (comptes, Ely.by, RAM et jeu)",
             )
             made.append(lnk)
         except Exception:  # noqa: BLE001
