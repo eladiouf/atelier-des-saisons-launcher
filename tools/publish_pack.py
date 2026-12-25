@@ -29,7 +29,7 @@ import requests
 DEFAULT_REPO = "eladiouf/atelier-des-saisons-launcher"
 DEFAULT_RELEASE = "pack-v1"
 PACK_NAME = "Atelier des Saisons"
-PACK_VERSION = "1.1.0"
+PACK_VERSION = "1.2.0"
 PACK_MC = "1.21.1"
 PACK_NEOFORGE = "21.1.268"
 MANIFEST_URL_TEMPLATE = "https://github.com/{repo}/releases/download/{tag}/{asset}"

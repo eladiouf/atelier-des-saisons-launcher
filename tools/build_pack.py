@@ -54,6 +54,10 @@ CATEGORIES: dict[str, list[str]] = {
         "yungs-better-ocean-monuments", "yungs-better-jungle-temples",
         "yungs-better-witch-huts", "natures-compass", "explorers-compass",
     ],
+    "Animaux & faune": [
+        "naturalist", "critters-and-companions", "lets-do-wildernature",
+        "hybrid-birds", "doggy-talents-next", "cozys-improved-cats",
+    ],
     "Hostilité": [
         "borninchaos", "mutant-monsters", "illager-invasion", "creeper-overhaul",
         "mowzies-mobs", "deeperdarker", "friends-and-foes-forge", "aquamirae",
@@ -105,6 +109,15 @@ VERSION_OVERRIDES: dict[str, str] = {
     "jei": "19.76.1.484",
     # Aquamirae 7.2.13 casse avec Fragmentum 5.5+/5.6 (NoSuchElementException au registre) : on reste sur 5.4.0
     "fragmentum": "5.4.0",
+    # Faune & animaux (v1.2.0)
+    "naturalist": "2.0.7+1.21.1-neoforge",
+    "critters-and-companions": "2.7.1",
+    "lets-do-wildernature": "1.1.9",  # dernière bêta (correctifs) ; 1.1.4 = dernière release
+    "hybrid-birds": "mc1.21.1-1.3.4-neoforge",
+    "doggy-talents-next": "1.19.3",
+    "cozys-improved-cats": "2.3.0-NeoForge-1.21.1",
+    "yacl": "3.8.2+1.21.1-neoforge",
+    "hybrid-api": "mc1.21.1-1.2.1-neoforge",
 }
 
 # Mods CurseForge uniquement (pas présents sur Modrinth)

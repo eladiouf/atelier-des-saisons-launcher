@@ -1,2 +1,2 @@
 """Atelier des Saisons — installateur, synchroniseur de mods et lanceur."""
-__version__ = "1.1.0"
+__version__ = "1.2.0"

@@ -1,19 +1,19 @@
 {
  "schema": 1,
  "name": "Atelier des Saisons",
- "pack_version": "1.1.0",
+ "pack_version": "1.2.0",
  "minecraft": "1.21.1",
  "loader": "neoforge-21.1.268",
- "generated_at": "2026-12-25T09:53:00+00:00",
+ "generated_at": "2026-12-25T10:28:46+00:00",
  "repo": "eladiouf/atelier-des-saisons-launcher",
  "release": "pack-v1",
  "bundle": {
   "path": "overrides",
-  "asset": "ads_overrides_2c94baf69e6c.zip",
+  "asset": "ads_overrides_5fbfa8cbdf5b.zip",
   "size": 1413623,
-  "sha256": "2c94baf69e6c7494ef27b6505bb7d64473ce551c2cb2084c1ee43746ed158566",
+  "sha256": "5fbfa8cbdf5b23efa45c76b973b6f51d412989fe9ca5ecbd944f059cb713b86b",
   "files": 39,
-  "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_overrides_2c94baf69e6c.zip"
+  "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_overrides_5fbfa8cbdf5b.zip"
  },
  "files": [
   {
@@ -192,6 +192,13 @@
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0024_corpse-neoforge-1.21.1-1.1.22.jar"
   },
   {
+   "path": "mods/cozys-improved-cats-2.3-neoforge-1.21.1.jar",
+   "size": 2223442,
+   "sha256": "af01cec1eae55b0a4cd7afe2b9886bc77eb94c0a93e9cec5bc441ce212c7947e",
+   "asset": "ads_0164_cozys-improved-cats-2.3-neoforge-1.21.1.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0164_cozys-improved-cats-2.3-neoforge-1.21.1.jar"
+  },
+  {
    "path": "mods/create-1.21.1-6.0.10.jar",
    "size": 19123767,
    "sha256": "ef87fe5709f1ba1f5b8bb20a2925b5afb4669e178fd6d8bf10c167759eefe37a",
@@ -283,6 +290,13 @@
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0037_cristellib-neoforge-1.21.1-3.1.7.jar"
   },
   {
+   "path": "mods/crittersandcompanions-neoforge-1.21.1-2.7.1.jar",
+   "size": 2100021,
+   "sha256": "e24c902f193de0cbc5b4f6c34e96dec7a980843c624bf089547a8114339398ab",
+   "asset": "ads_0165_crittersandcompanions-neoforge-1.21.1-2.7.1.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0165_crittersandcompanions-neoforge-1.21.1-2.7.1.jar"
+  },
+  {
    "path": "mods/deeperdarker-neoforge-1.21.1-1.4.1.jar",
    "size": 3906057,
    "sha256": "eee3f51222b0bcc714def002ff089ac9e131d3cae4575b542fd0a7dd101fe0af",
@@ -295,6 +309,13 @@
    "sha256": "5838e52613aab37645192c542129464a751de1f9adc574b7ed0fae49b787329d",
    "asset": "ads_0160_diegesis-neoforge-1.21.1-1.0.0-beta.30.jar",
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0160_diegesis-neoforge-1.21.1-1.0.0-beta.30.jar"
+  },
+  {
+   "path": "mods/DoggyTalentsNext-1.21.1-1.19.3.jar",
+   "size": 11232151,
+   "sha256": "e45c0f07e88a552b58a569434d55fcc575b643f5c244681711292a62c2e2f564",
+   "asset": "ads_0166_DoggyTalentsNext-1.21.1-1.19.3.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0166_DoggyTalentsNext-1.21.1-1.19.3.jar"
   },
   {
    "path": "mods/dragonlib-3.1.1+mc1.21.1-neoforge.jar",
@@ -465,6 +486,20 @@
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0163_handson_vanilla-neoforge-1.21.1-1.6.0.jar"
   },
   {
+   "path": "mods/hapi-neoforge-1.21.1-1.2.1.jar",
+   "size": 725135,
+   "sha256": "2d41143c245bd69cf8f84529d70efb5cc6c2603ee5df7b982873fea5d22ce728",
+   "asset": "ads_0167_hapi-neoforge-1.21.1-1.2.1.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0167_hapi-neoforge-1.21.1-1.2.1.jar"
+  },
+  {
+   "path": "mods/hybrid_birds-neoforge-1.21.1-1.3.4.jar",
+   "size": 1822162,
+   "sha256": "b31840b17281ed62a1abe7807254f0c267961027c94bee7bc8c2b2ec7427bffb",
+   "asset": "ads_0168_hybrid_birds-neoforge-1.21.1-1.3.4.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0168_hybrid_birds-neoforge-1.21.1-1.3.4.jar"
+  },
+  {
    "path": "mods/IllagerInvasion-v21.1.6-1.21.1-NeoForge.jar",
    "size": 2361701,
    "sha256": "5adfdd0df0c5dbe81e4458da50442b58863f9db9f22abc182f81e487eef0e6db",
@@ -591,6 +626,13 @@
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0078_letsdo-vinery-neoforge-1.5.7.jar"
   },
   {
+   "path": "mods/letsdo-wildernature-neoforge-1.1.9.jar",
+   "size": 3271028,
+   "sha256": "25df5918730b35e3d76defa63fc0c1d815811edabcbf5a9257935ad692403768",
+   "asset": "ads_0169_letsdo-wildernature-neoforge-1.1.9.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0169_letsdo-wildernature-neoforge-1.1.9.jar"
+  },
+  {
    "path": "mods/lithium-neoforge-0.15.4+mc1.21.1.jar",
    "size": 774220,
    "sha256": "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757",
@@ -701,6 +743,13 @@
    "sha256": "1e20340a6642dcd6e43399292825f8cd84a079e0b917e36cf7341e787b626a4f",
    "asset": "ads_0092_MutantMonsters-v21.1.1-1.21.1-NeoForge.jar",
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0092_MutantMonsters-v21.1.1-1.21.1-NeoForge.jar"
+  },
+  {
+   "path": "mods/naturalist-2.0.7-neoforge-1.21.1.jar",
+   "size": 11347884,
+   "sha256": "2740593710eba0a917f862e535f3e2ef06c39ccdd6441986da02f9dd4394f03a",
+   "asset": "ads_0170_naturalist-2.0.7-neoforge-1.21.1.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0170_naturalist-2.0.7-neoforge-1.21.1.jar"
   },
   {
    "path": "mods/NaturesCompass-1.21.1-3.4.0-neoforge.jar",
@@ -1051,6 +1100,13 @@
    "sha256": "6a42b6f01bd96b496e5fcc07d4541bad1a699d9ec8ad58ad40d5dcfe23a7d4c7",
    "asset": "ads_0135_xaeroworldmap-neoforge-1.21.1-1.47.0.jar",
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0135_xaeroworldmap-neoforge-1.21.1-1.47.0.jar"
+  },
+  {
+   "path": "mods/yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar",
+   "size": 1118651,
+   "sha256": "b5c30321b46cfaa521645a04aff89d2804d8167a25bb23ad4b1ae8da73093a2f",
+   "asset": "ads_0171_yet_another_config_lib_v3-3.8.2_1.21.1-neoforge.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0171_yet_another_config_lib_v3-3.8.2_1.21.1-neoforge.jar"
   },
   {
    "path": "mods/YungsApi-1.21.1-NeoForge-5.1.9.jar",
