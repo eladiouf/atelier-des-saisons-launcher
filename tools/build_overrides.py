@@ -411,7 +411,6 @@ def build_configs() -> None:
         "mipmapLevels:4",
         "biomeBlendRadius:2",
         "renderClouds:true",
-        "weather:true",
         "fullscreen:false",
         "pauseOnLostFocus:false",
         "autoJump:false",

@@ -4,16 +4,16 @@
  "pack_version": "1.1.0",
  "minecraft": "1.21.1",
  "loader": "neoforge-21.1.268",
- "generated_at": "2026-12-24T23:50:10+00:00",
+ "generated_at": "2026-12-25T09:53:00+00:00",
  "repo": "eladiouf/atelier-des-saisons-launcher",
  "release": "pack-v1",
  "bundle": {
   "path": "overrides",
-  "asset": "ads_overrides_8e3aa668f68c.zip",
-  "size": 1413629,
-  "sha256": "8e3aa668f68c68f0fabe4307ee6dfc66607c7eeee62e4d6bdd183c237384cfa6",
+  "asset": "ads_overrides_2c94baf69e6c.zip",
+  "size": 1413623,
+  "sha256": "2c94baf69e6c7494ef27b6505bb7d64473ce551c2cb2084c1ee43746ed158566",
   "files": 39,
-  "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_overrides_8e3aa668f68c.zip"
+  "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_overrides_2c94baf69e6c.zip"
  },
  "files": [
   {
@@ -113,13 +113,6 @@
    "sha256": "de96ef570ae18bdc32d9a9a02e5ff90dfffaf1e04fe3dbe4c8989d7cdb3285b8",
    "asset": "ads_0013_carryon-neoforge-1.21.1-2.2.8.jar",
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0013_carryon-neoforge-1.21.1-2.2.8.jar"
-  },
-  {
-   "path": "mods/CarryOnAeroCompat-1.21.1-1.1.1.jar",
-   "size": 71561,
-   "sha256": "7cb883e81261b309815e5256d1548a0fc0ec45df9966c118fb794ddaab7c9df0",
-   "asset": "ads_0014_CarryOnAeroCompat-1.21.1-1.1.1.jar",
-   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0014_CarryOnAeroCompat-1.21.1-1.1.1.jar"
   },
   {
    "path": "mods/chefsdelight-1.0.6.jar",
@@ -297,11 +290,11 @@
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0038_deeperdarker-neoforge-1.21.1-1.4.1.jar"
   },
   {
-   "path": "mods/diegesis-neoforge-1.21.1-1.0.0-beta.29.jar",
-   "size": 2214318,
-   "sha256": "040f17671a02a22099427f0fb2ca5b94d3a30d432fe59f66c2f334ae3b26e4ef",
-   "asset": "ads_0039_diegesis-neoforge-1.21.1-1.0.0-beta.29.jar",
-   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0039_diegesis-neoforge-1.21.1-1.0.0-beta.29.jar"
+   "path": "mods/diegesis-neoforge-1.21.1-1.0.0-beta.30.jar",
+   "size": 2222150,
+   "sha256": "5838e52613aab37645192c542129464a751de1f9adc574b7ed0fae49b787329d",
+   "asset": "ads_0160_diegesis-neoforge-1.21.1-1.0.0-beta.30.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0160_diegesis-neoforge-1.21.1-1.0.0-beta.30.jar"
   },
   {
    "path": "mods/dragonlib-3.1.1+mc1.21.1-neoforge.jar",
@@ -437,11 +430,11 @@
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0056_guardvillagers-2.4.14-1.21.1.jar"
   },
   {
-   "path": "mods/handson_delight-neoforge-1.21.1-1.10.2.jar",
-   "size": 2202468,
-   "sha256": "2de511cb5d487b620e3f04890e0bb6418b825ce463ddcd74eb388d407dbb61c7",
-   "asset": "ads_0057_handson_delight-neoforge-1.21.1-1.10.2.jar",
-   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0057_handson_delight-neoforge-1.21.1-1.10.2.jar"
+   "path": "mods/handson_delight-neoforge-1.21.1-1.11.0.jar",
+   "size": 2293298,
+   "sha256": "483bc256622b8a54c13ee615d7d63cc710b34fcbba6b631d2389cdd61626a1cb",
+   "asset": "ads_0161_handson_delight-neoforge-1.21.1-1.11.0.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0161_handson_delight-neoforge-1.21.1-1.11.0.jar"
   },
   {
    "path": "mods/handson_fishing-neoforge-1.21.1-1.2.0.jar",
@@ -458,18 +451,18 @@
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0059_handson_furniture-neoforge-1.21.1-1.4.0.jar"
   },
   {
-   "path": "mods/handson_letsdo-neoforge-1.21.1-1.3.5.jar",
-   "size": 1304778,
-   "sha256": "3e958f4026148a2e214105464926dd6379d70586d80f18618b9fce8af96ba908",
-   "asset": "ads_0060_handson_letsdo-neoforge-1.21.1-1.3.5.jar",
-   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0060_handson_letsdo-neoforge-1.21.1-1.3.5.jar"
+   "path": "mods/handson_letsdo-neoforge-1.21.1-1.4.0.jar",
+   "size": 1370883,
+   "sha256": "5b248445d8597387a76723f1e8bf23121dc99b765baf9dc9692e1aeade469588",
+   "asset": "ads_0162_handson_letsdo-neoforge-1.21.1-1.4.0.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0162_handson_letsdo-neoforge-1.21.1-1.4.0.jar"
   },
   {
-   "path": "mods/handson_vanilla-neoforge-1.21.1-1.5.1.jar",
-   "size": 951484,
-   "sha256": "e2a6a3d96dc3e2dd4fab66f0de32fe748c35273267ce24ae13106f1f0ae72441",
-   "asset": "ads_0061_handson_vanilla-neoforge-1.21.1-1.5.1.jar",
-   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0061_handson_vanilla-neoforge-1.21.1-1.5.1.jar"
+   "path": "mods/handson_vanilla-neoforge-1.21.1-1.6.0.jar",
+   "size": 1070248,
+   "sha256": "72686ce4b616aa25c81a9c2704028e37f40c742b3d5cc700d12b7167c139711c",
+   "asset": "ads_0163_handson_vanilla-neoforge-1.21.1-1.6.0.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0163_handson_vanilla-neoforge-1.21.1-1.6.0.jar"
   },
   {
    "path": "mods/IllagerInvasion-v21.1.6-1.21.1-NeoForge.jar",

@@ -80,7 +80,7 @@ CATEGORIES: dict[str, list[str]] = {
         "xaeros-minimap", "xaeros-world-map",
         "xaeros-minimap-world-map-waystones-compatibility-forge", "waystones",
         "sophisticated-backpacks", "corpse", "comforts", "carry-on",
-        "carryon-aeronautics-compat", "sodium", "sodium-extra", "ferrite-core",
+        "sodium", "sodium-extra", "ferrite-core",
         "modernfix", "immediatelyfast", "entityculling", "clumps",
         "lithium", "noisium", "dynamic-fps", "moreculling",
         "structure-layout-optimizer", "badoptimizations",

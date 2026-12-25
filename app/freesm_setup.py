@@ -304,8 +304,9 @@ def ensure_default_options(game_dir: Path) -> bool:
 
     - Nouvelle installation : copie `defaultoptions/options.txt`.
     - Installation v1.0.0 : migration unique du profil v1 vers v2 (ajoute les clés manquantes,
-      abaisse renderDistance 12→10 et simulationDistance 10→8 seulement si elles ont encore les
-      anciennes valeurs par défaut ; tout réglage personnalisé est conservé).
+      remplace les anciennes valeurs par défaut de la v1.0.0 — renderDistance 12→10,
+      simulationDistance 10→8, entityDistanceScaling 1.0→0.75, particles 0→1 — et conserve
+      tout réglage personnalisé).
     - Ensuite : ne touche plus à options.txt (sauf ajout de `lang:fr_fr` s'il manque).
     """
     game_dir = Path(game_dir)
@@ -338,7 +339,12 @@ def ensure_default_options(game_dir: Path) -> bool:
     try:
         lines, kv = _read_options_kv(target)
         _, tpl = _read_options_kv(template)
-        old_defaults = {"renderDistance": "12", "simulationDistance": "10"}
+        old_defaults = {
+            "renderDistance": "12",
+            "simulationDistance": "10",
+            "entityDistanceScaling": "1.0",
+            "particles": "0",
+        }
         keys_present = set(kv.keys())
         out: list[str] = []
         seen: set[str] = set()
