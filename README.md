@@ -34,6 +34,7 @@ L'installateur s'occupe de tout :
 - **Java 21** : réutilise un Java 21 déjà présent sur le PC (JAVA_HOME, PATH, Adoptium, Oracle, Zulu, Microsoft, etc.) ou installe un JRE Temurin 21 portable dans `%LOCALAPPDATA%\AtelierDesSaisons\Java` ;
 - **Freesm Launcher 3.0.0** portable dans `%LOCALAPPDATA%\AtelierDesSaisons\Launcher`, avec l'instance **Atelier-des-Saisons** (NeoForge 21.1.268) ;
 - **le pack complet** : 200 mods vérifiés SHA-256 + configurations, Parcours Questlog (9 chapitres, 58 quêtes), soif modérée, bateaux, shaderpacks, resource packs et datapack de compatibilité ;
+- **le serveur préchargé** : `game.verycloud.fr:25577` est automatiquement ajouté dans `servers.dat` (onglet Multijoueur) à l'installation et à la mise à jour ;
 - **un compte hors-ligne** (aucun mot de passe demandé) ; un compte **Ely.by** peut être ajouté ensuite dans Freesm (optionnel, pour les skins) ;
 - les **raccourcis** Bureau / Menu Démarrer.
 

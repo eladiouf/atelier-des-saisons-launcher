@@ -1,7 +1,7 @@
 """Constantes de distribution (dépôt GitHub, Java 21, Freesm, NeoForge)."""
 
 APP_NAME = "Atelier des Saisons"
-APP_VERSION = "1.4.0"
+APP_VERSION = "1.4.1"
 PACK_VERSION = "1.4.0"
 PACK_MC = "1.21.1"
 PACK_NEOFORGE = "21.1.268"
@@ -49,6 +49,6 @@ MAX_MEM_MB = 6144  # 6 Go par défaut (7 Go conseillés sur un PC 16 Go)
 TARGET_MOD_COUNT = 200
 
 # Serveurs préchargés dans servers.dat (visibles directement dans Multiplayer).
-# Aucun serveur 1.21.1 n'est encore défini : ajouter ici {"ip": "...", "name": "..."}
-# quand le nouveau serveur NeoForge sera prêt.
-DEFAULT_SERVERS: list[dict] = []
+DEFAULT_SERVERS: list[dict] = [
+    {"ip": "game.verycloud.fr:25577", "name": "Atelier des Saisons"},
+]

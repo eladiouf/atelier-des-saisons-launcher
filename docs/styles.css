@@ -661,6 +661,8 @@ h1, h2, h3 {
   min-width: 0;
 }
 .checksum-row .label { font-size: 0.75rem; font-weight: 700; color: var(--ink); flex-shrink: 0; }
+.server-ip-row { background: var(--green-soft); }
+.server-ip-row code { color: #0e5a2b !important; font-weight: 700; font-size: 0.85rem !important; }
 .checksum-row code {
   background: none; border: 0; padding: 0;
   font-size: 0.73rem; color: var(--muted);

@@ -97,7 +97,10 @@
     btn.addEventListener('click', () => {
       const id = btn.getAttribute('data-copy-target');
       const el = id ? document.getElementById(id) : null;
-      if (el) copyText(el.textContent.trim(), 'SHA-256 copié');
+      if (el) {
+        const msg = id === 'js-server-ip' ? 'Adresse du serveur copiée !' : 'SHA-256 copié';
+        copyText(el.textContent.trim(), msg);
+      }
     });
   });
 
