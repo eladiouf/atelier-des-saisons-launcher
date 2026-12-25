@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Construit le pack serveur Atelier des Saisons (NeoForge 1.21.1).
 
-Produit dist/AtelierDesSaisons-Server-v1.2.0.zip contenant :
+Produit dist/AtelierDesSaisons-Server-v1.3.0.zip contenant :
   - mods/ (mods serveur uniquement ; Athena et Simply Tooltips sont conservés car requis par Chipped / Simply Swords ; ServerCore et Chunky sont ajoutés depuis pack_stage/server_only)
-  - config/ (configs générées lors du test serveur + datapack atelier_compat + Serene Seasons + Simple Voice Chat)
+  - config/ (configs générées lors du test serveur + datapack atelier_compat + Serene Seasons + Thirst Was Reclaimed + Questlog « Parcours » + Simple Voice Chat)
   - server.properties, eula.txt, README-SERVEUR.md
 """
 from __future__ import annotations
@@ -18,18 +18,18 @@ ROOT = Path(__file__).resolve().parent.parent
 STAGE = ROOT / "build" / "server_pack"
 SERVER_TEST = ROOT / "build" / "server_test"
 DIST = ROOT / "dist"
-NAME = "AtelierDesSaisons-Server-v1.2.0.zip"
+NAME = "AtelierDesSaisons-Server-v1.3.0.zip"
 KEEP_ALWAYS = {
     "athena-neoforge-1.21.1-4.0.6.jar",
     "SimplyTooltips-neoforge-0.1.5.jar",
 }
 
-README_SERVEUR = """# Atelier des Saisons — Pack serveur (NeoForge 1.21.1)
+README_SERVEUR = """# Atelier des Saisons v1.3.0 — Pack serveur (NeoForge 1.21.1)
 
-Ce pack contient tout ce qu'il faut pour héberger **Atelier des Saisons** sur un serveur dédié (VeryCloud ou autre) :
+Ce pack contient tout ce qu'il faut pour héberger **Atelier des Saisons v1.3.0** sur un serveur dédié (VeryCloud ou autre) :
 
-- `mods/` : mods côté serveur (les mods purement client — Iris, Sodium, EMF/ETF, animations, MoreCulling, BadOptimizations, Dynamic FPS, etc. — sont exclus ; Athena et Simply Tooltips sont conservés car requis par Chipped et Simply Swords ; Xaero's Minimap / World Map restent inclus mais n'ont aucun effet côté serveur ; ServerCore et Chunky sont ajoutés en plus pour la performance et la pré-génération) ;
-- `config/` : configurations serveur, dont le datapack `config/paxi/datapacks/atelier_compat`, `config/sereneseasons/seasons.toml` (saisons de 15 jours) et `config/voicechat/voicechat-server.properties` (Simple Voice Chat, port UDP 24454) ;
+- `mods/` : mods côté serveur (les mods purement client — Iris, Sodium, EMF/ETF, animations, Traveler's Titles, Better Advancements, MoreCulling, BadOptimizations, Dynamic FPS, etc. — sont exclus ; Athena et Simply Tooltips sont conservés car requis par Chipped et Simply Swords ; Xaero's Minimap / World Map restent inclus mais n'ont aucun effet côté serveur ; ServerCore et Chunky sont ajoutés en plus pour la performance et la pré-génération) ;
+- `config/` : configurations serveur, dont le datapack `config/paxi/datapacks/atelier_compat`, `config/sereneseasons/seasons.toml` (saisons de 15 jours), `config/thirst/common.toml` (soif modérée compatible Create), `config/questlog/` (Parcours de l'Atelier : 8 chapitres, 50 quêtes en français) et `config/voicechat/voicechat-server.properties` (Simple Voice Chat, port UDP 24454) ;
 - `server.properties` : exemple préconfiguré (comptes hors-ligne / Ely.by, `allow-flight=true` pour Create Aeronautics) ;
 - `eula.txt` : `eula=true` (à accepter) ;
 - `README-SERVEUR.md` : ce fichier.
@@ -93,6 +93,9 @@ Ce pack contient tout ce qu'il faut pour héberger **Atelier des Saisons** sur u
 
 - `/season get` : saison actuelle (Serene Seasons) ;
 - `/season set spring` (admin) : changer la saison ;
+- `/questlog reload` (admin) : recharger le Parcours ;
+- `/questlog open` : ouvrir le journal de quêtes ;
+- `/thirst query <joueur>` (admin) : consulter la soif ;
 - `/voicechat` : commandes Simple Voice Chat (groupes, test micro avec `/voicechat test <joueur>`) ;
 - `/datapack list` : vérifier `atelier_compat`.
 
@@ -100,8 +103,11 @@ Ce pack contient tout ce qu'il faut pour héberger **Atelier des Saisons** sur u
 
 - **Create Aeronautics / Sable** nécessitent le mod côté serveur ET côté client (physics engine) : le pack serveur contient Sable, Create Aeronautics, Steam 'n' Rails, Create, etc.
 - **Saisons** : `config/sereneseasons/seasons.toml` est réglé sur 5 jours par sous-saison, soit **15 jours par saison** (60 jours par an). Modifiable si besoin.
+- **Soif & Create (v1.3.0)** : `Thirst Was Reclaimed` + `Thirst Canteen` sont réglés en mode **modéré** (`config/thirst/common.toml` : `thirstDepletionModifier = 0.85`, Nether ×2, boire à la main autorisé). Compatibilité Create active : Filtre à sable (pompe mécanique dessus/dessous), thé des bâtisseurs, brassage Brewin' & Chewin', et les deux recettes Create 6 (`terracotta_water_bowl`, `cactus`) corrigées dans `atelier_compat`.
+- **Magie & Cuisine (v1.3.0)** : Iron's Spells 'n Spellbooks (+ Curios, Iron's Lib) ainsi que 9 addons/mods culinaires (Cultural/Rustic/Ube's/My Nether's/Ender's/Expanded/More Delight, Brewin' and Chewin', Cooking for Blockheads) sont inclus côté serveur et client.
+- **Parcours (v1.3.0)** : Questlog charge `config/questlog/` (8 chapitres, 50 quêtes en français : Premiers pas, Eau pure & gourde, Saveurs de saison, Ferme & saisons, Compagnons, L'engrenage Create, Apprenti sorcier, Au-delà).
 - **Crops / météo / saisons** : les cultures Farmer's Delight et Let's Do poussent selon les tags fournis par les mods ; les tags `atelier_compat` ajoutent les ponts d'ingrédients.
-- Le pack serveur a été testé : démarrage OK, datapack `atelier_compat` chargé, `/reload` OK, recettes et advancements chargés sans erreur de tag.
+- Le pack serveur a été testé : démarrage OK, datapack `atelier_compat` chargé, `/reload` OK, `/questlog reload` OK, recettes et advancements chargés sans erreur de tag.
 - **Monde** : Terralith + Tectonic (version compatible Terralith incluse) + Oh The Biomes We've Gone + Geophilic + Terralith: ReStoned + Incendium (Nether) + Nullscape (End) + structures YUNG's (dont Nether Fortresses, Ocean Monuments, Jungle Temples, Witch Huts), Towns and Towers, Structory, Explorify.
 - **Animaux** : Naturalist (47 animaux + 66 variantes), Critters and Companions, Let's Do WilderNature, Hybrid Birds, Doggy Talents Next (loups/chiens) et Cozy's Improved Cats (chats). Les mods de faune sont requis côté serveur ET côté client : garde la même version du pack des deux côtés.
 """
@@ -132,17 +138,23 @@ def main() -> None:
         shutil.copytree(src_cfg, STAGE / "config")
     else:
         (STAGE / "config").mkdir(parents=True)
-    for sub in ("paxi/datapacks/atelier_compat", "sereneseasons"):
+    for sub in ("paxi/datapacks/atelier_compat", "sereneseasons", "questlog"):
         dst = STAGE / "config" / sub
         if dst.exists():
             shutil.rmtree(dst)
     shutil.copytree(ROOT / "pack_overrides" / "config" / "paxi" / "datapacks" / "atelier_compat",
                     STAGE / "config" / "paxi" / "datapacks" / "atelier_compat")
+    shutil.copytree(ROOT / "pack_overrides" / "config" / "questlog",
+                    STAGE / "config" / "questlog")
     (STAGE / "config" / "sereneseasons").mkdir(parents=True, exist_ok=True)
     for fn in ("seasons.toml", "fertility.toml"):
         p = ROOT / "pack_overrides" / "config" / "sereneseasons" / fn
         if p.is_file():
             shutil.copy2(p, STAGE / "config" / "sereneseasons" / fn)
+    (STAGE / "config" / "thirst").mkdir(parents=True, exist_ok=True)
+    p_thirst = ROOT / "pack_overrides" / "config" / "thirst" / "common.toml"
+    if p_thirst.is_file():
+        shutil.copy2(p_thirst, STAGE / "config" / "thirst" / "common.toml")
     # retire d'éventuels restes inutiles côté serveur
     for junk in ("paxi/resourcepacks", "paxi/resourcepack_load_order.json"):
         p = STAGE / "config" / junk

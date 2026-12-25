@@ -35,6 +35,7 @@ CATEGORIES: dict[str, list[str]] = {
         "create-central-kitchen", "create-dragons-plus", "create-integrated-farming",
     ],
     "Saisons": ["serene-seasons"],
+    "Soif & survie": ["thirst-was-reclaimed", "thirst-canteen"],
     "Hands-On & immersion": [
         "handson-vanilla", "handson-delight", "handson-furniture", "handson-letsdo",
         "sound-physics-remastered", "ambientsounds", "pf-neoforge",
@@ -45,6 +46,11 @@ CATEGORIES: dict[str, list[str]] = {
         "lets-do-candlelight-farmcharm-compat", "lets-do-herbalbrews",
         "lets-do-bakery-farmcharm-compat", "lets-do-furniture",
     ],
+    "Cuisine & gastronomie": [
+        "cultural-delights", "rustic-delight", "ubes-delight", "my-nethers-delight",
+        "enders-delight", "expanded-delight", "more-delight", "brewin-and-chewin",
+        "cooking-for-blockheads",
+    ],
     "Exploration & monde": [
         "terralith", "tectonic", "oh-the-biomes-weve-gone", "geophilic",
         "terralith-restoned", "incendium", "nullscape",
@@ -53,6 +59,7 @@ CATEGORIES: dict[str, list[str]] = {
         "yungs-better-desert-temples", "yungs-better-nether-fortresses",
         "yungs-better-ocean-monuments", "yungs-better-jungle-temples",
         "yungs-better-witch-huts", "natures-compass", "explorers-compass",
+        "travelers-titles",
     ],
     "Animaux & faune": [
         "naturalist", "critters-and-companions", "lets-do-wildernature",
@@ -63,6 +70,7 @@ CATEGORIES: dict[str, list[str]] = {
         "mowzies-mobs", "deeperdarker", "friends-and-foes-forge", "aquamirae",
     ],
     "Gear & combat": ["simply-swords", "better-combat", "immersive-armors", "advanced-netherite"],
+    "Magie": ["irons-spells-n-spellbooks"],
     "Mining": ["veinminer", "veinminer-client", "create-ore-excavation", "spelunkery"],
     "Building & déco": [
         "macaws-bridges", "macaws-doors", "macaws-roofs", "macaws-windows",
@@ -73,6 +81,7 @@ CATEGORIES: dict[str, list[str]] = {
         "guard-villagers", "villagersplus", "villager-names-serilum",
         "village-taverns", "bountiful", "chefs-delight",
     ],
+    "Parcours & quêtes": ["questlog"],
     "Visuel & voix": [
         "simple-voice-chat", "iris", "colorwheel", "aeronautics-hot-air-fix",
         "entity-model-features", "entitytexturefeatures", "3dskinlayers",
@@ -80,7 +89,7 @@ CATEGORIES: dict[str, list[str]] = {
         "wakes-reforged", "paxi",
     ],
     "Confort & performance": [
-        "jei", "jade", "jade-addons-forge", "appleskin", "mouse-tweaks",
+        "jei", "jade", "jade-addons-forge", "appleskin", "mouse-tweaks", "better-advancements",
         "xaeros-minimap", "xaeros-world-map",
         "xaeros-minimap-world-map-waystones-compatibility-forge", "waystones",
         "sophisticated-backpacks", "corpse", "comforts", "carry-on",
@@ -118,6 +127,25 @@ VERSION_OVERRIDES: dict[str, str] = {
     "cozys-improved-cats": "2.3.0-NeoForge-1.21.1",
     "yacl": "3.8.2+1.21.1-neoforge",
     "hybrid-api": "mc1.21.1-1.2.1-neoforge",
+    # Magie, soif, cuisine, parcours & bonus (v1.3.0)
+    "irons-spells-n-spellbooks": "1.21.1-3.16.5",
+    "curios": "9.6.1+1.21.1",
+    "irons-lib": "1.21.1-2.5.0",
+    "thirst-was-reclaimed": "1.21.1-3.1.0",
+    "thirst-canteen": "1.21.1-3.7",
+    "cultural-delights": "0.19.9-1.21.1",
+    "rustic-delight": "1.7.1",
+    "ubes-delight": "neoforge-1.21.1-0.4.16",
+    "my-nethers-delight": "1.10.4.1",
+    "enders-delight": "1.3.1",
+    "expanded-delight": "0.1.4-neoforge",  # dernière bêta (pas de release)
+    "more-delight": "26.05.20a-1.21-neoforge",
+    "delight-lib": "26.05.18-1.21-neoforge",
+    "brewin-and-chewin": "4.5.0+1.21.1-neoforge",
+    "cooking-for-blockheads": "21.1.26+neoforge-1.21.1",
+    "questlog": "3.6.0-1.21.1-neoforge",
+    "travelers-titles": "1.21.1-NeoForge-5.1.3",
+    "better-advancements": "0.4.3.21",  # dernière bêta (pas de release)
 }
 
 # Mods CurseForge uniquement (pas présents sur Modrinth)

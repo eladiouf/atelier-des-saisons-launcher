@@ -163,6 +163,41 @@ def build_compat_datapack() -> None:
     # Recette de marmite Let's Do : pain perdu / plat Ferme & Charme avec riz FD
     # (les tags ci-dessus suffisent déjà pour les autres recettes)
 
+    # ------------------------------------------------------------------ Thirst Was Reclaimed × Create 6.0.10
+    # TWR 3.1.0 embarque deux recettes Create au format 1.20/Create 0.5 qui échouent au parsing en 1.21.1 / Create 6.
+    write_json(f"{base}/data/thirst/recipe/compat/create/terracotta_water_bowl.json", {
+        "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "create"}],
+        "type": "create:filling",
+        "ingredients": [
+            {"item": "thirst:terracotta_bowl"},
+            {"type": "neoforge:single", "amount": 250, "fluid": "minecraft:water"},
+        ],
+        "results": [
+            {"id": "thirst:terracotta_water_bowl"},
+        ],
+    })
+    write_json(f"{base}/data/thirst/recipe/compat/create/cactus.json", {
+        "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "create"}],
+        "type": "create:compacting",
+        "ingredients": [
+            {"item": "minecraft:cactus"},
+        ],
+        "results": [
+            {"id": "minecraft:water", "amount": 250, "components": {"thirst:purity": 3}},
+            {"id": "minecraft:green_dye"},
+        ],
+    })
+    # Correctif Ender's Delight 1.3.1 × Farmer's Delight 1.3.4 (format result/tool sur planche à découper)
+    write_json(f"{base}/data/endersdelight/recipe/chorus_pie_slice.json", {
+        "type": "farmersdelight:cutting",
+        "ingredients": [{"item": "endersdelight:chorus_pie"}],
+        "tool": [
+            {"type": "farmersdelight:item_ability", "action": "knife_dig"},
+            {"tag": "c:tools/knife"},
+        ],
+        "result": [{"item": {"id": "endersdelight:chorus_pie_slice", "count": 4}}],
+    })
+
 
 def build_french_pack() -> None:
     base = "config/paxi/resourcepacks/AtelierFrancais"
@@ -213,6 +248,334 @@ def build_french_pack() -> None:
     write_json(f"{base}/assets/sereneseasons/lang/fr_fr.json", fr)
 
     build_handson_fr(base)
+    build_thirst_canteen_fr(base)
+    build_questlog_fr(base)
+
+
+def build_thirst_canteen_fr(base: str) -> None:
+    """Traduction française de Thirst Canteen + légère retouche de Thirst Was Reclaimed."""
+    write_json(f"{base}/assets/thirstcanteen/lang/fr_fr.json", {
+        "itemGroup.thirstcanteen": "Gourdes de soif",
+        "item.thirstcanteen.dragon_bottle": "Gourde du dragon",
+        "item.thirstcanteen.dragon_bottle_full": "Gourde du dragon (eau)",
+        "item.thirstcanteen.military_bottle": "Gourde militaire",
+        "item.thirstcanteen.military_bottle_full": "Gourde militaire (eau)",
+        "item.thirstcanteen.leather_canteen": "Gourde en cuir",
+        "item.thirstcanteen.leather_canteen_full": "Gourde en cuir (eau)",
+        "tooltips.drinkable": "Eau : %1$s/%2$s",
+    })
+    write_json(f"{base}/assets/thirst/lang/fr_fr.json", {
+        "death.attack.dehydrate": "%1$s est mort(e) de déshydratation",
+        "death.attack.dehydrate.player": "%1$s est mort(e) de déshydratation en combattant %2$s",
+        "item.thirst.wooden_water_bowl": "Bol d'eau en bois",
+        "item.thirst.terracotta_water_bowl": "Bol d'eau en terre cuite",
+        "item.thirst.terracotta_bowl": "Bol en terre cuite",
+        "item.thirst.clay_bowl": "Bol en argile",
+        "itemGroup.thirst": "Soif & purification",
+        "thirst.purity.dirty": "Sale",
+        "thirst.purity.slightly_dirty": "Un peu sale",
+        "thirst.purity.acceptable": "Buvable",
+        "thirst.purity.purified": "Purifiée",
+        "block.thirst.sand_filter": "Filtre à sable",
+        "thirst.ponder.sand_filter.header": "Purifier de l'eau avec un Filtre à sable",
+        "thirst.ponder.sand_filter.text_1": "Un Filtre à sable purifie d'un cran l'eau qui le traverse",
+        "thirst.ponder.sand_filter.text_2": "L'eau sale doit être pompée dans le filtre par le dessus...",
+        "thirst.ponder.sand_filter.text_3": "et l'eau purifiée peut être pompée par le dessous",
+        "command.thirst.query": "Soif actuelle : %1$s, désaltération : %2$s",
+        "command.thirst.set": "Soif définie à %1$s, désaltération à %2$s",
+        "command.thirst.enable": "Soif activée pour %1$s",
+        "command.thirst.disable": "Soif désactivée pour %1$s",
+        "effect.thirst.quenchness": "Désaltération",
+        "effect.thirst.dehydration": "Déshydratation",
+    })
+
+
+def build_questlog_fr(base: str) -> None:
+    """Traduction française complète de l'interface Questlog."""
+    ql = {
+        "key.questlog.open": "Ouvrir le journal de quêtes",
+        "key.questlog.category": "Parcours (Questlog)",
+
+        "questlog.button.read": "Lu",
+
+        "questlog.toast.quest_completed": "Quête terminée !",
+        "questlog.toast.quest_added": "Nouvelle quête !",
+        "questlog.quest.completed": "Terminée",
+        "questlog.quest.failed": "Échouée",
+        "questlog.quest.uncollected": "Récupérer",
+        "questlog.objective.completed": "Terminé",
+        "questlog.objective.in_progress_singular": "En cours",
+        "questlog.objective.in_progress": "%s/%s",
+        "questlog.reward.collect": "Récupérer",
+        "questlog.reward.collected": "Récupérée",
+        "questlog.reward.uncollected": "À récupérer",
+        "questlog.reward.reset": "Réinitialiser la quête",
+        "questlog.gui.open": "Ouvrir le Parcours",
+        "questlog.gui.open_notification": "Ouvrir le Parcours (%s)",
+        "questlog.no_quests": "Aucune quête disponible",
+
+        "questlog.info.objectives": "Objectifs",
+        "questlog.info.details": "Détails",
+        "questlog.info.rewards": "Récompenses",
+
+        "command.questlog.argument.quest.unknown": "Quête inconnue",
+        "command.questlog.argument.quest.invalid": "Identifiant de quête invalide",
+        "command.questlog.argument.trigger.invalid": "Index de déclencheur invalide",
+        "command.questlog.argument.objective.invalid": "Index d'objectif invalide",
+        "command.questlog.argument.reward.invalid": "Index de récompense invalide",
+        "command.questlog.reset.success": "Quête %s réinitialisée",
+        "command.questlog.objective.reset_all": "Tous les objectifs réinitialisés",
+        "command.questlog.objective.set_all": "Tous les objectifs validés",
+        "command.questlog.objective.reset": "Objectif %s réinitialisé",
+        "command.questlog.objective.set": "Objectif %s défini sur %s",
+        "command.questlog.trigger.reset_all": "Tous les déclencheurs réinitialisés",
+        "command.questlog.trigger.set_all": "Tous les déclencheurs validés",
+        "command.questlog.trigger.reset": "Déclencheur %s réinitialisé",
+        "command.questlog.trigger.set": "Déclencheur %s défini sur %s",
+        "command.questlog.reward.uncollect_all": "Toutes les récompenses remises à récupérer",
+        "command.questlog.reward.collect_all": "Toutes les récompenses récupérées",
+        "command.questlog.reward.uncollect": "Récompense %s remise à récupérer",
+        "command.questlog.reward.success": "Récompense %s récupérée",
+        "command.questlog.reward.already_collected": "La récompense %s a déjà été récupérée",
+
+        "questlog.objective.default": "Objectif",
+        "questlog.objective.default.item_obtain": "Obtenir %s",
+        "questlog.objective.default.item_craft": "Fabriquer %s",
+        "questlog.objective.default.item_use": "Utiliser %s",
+        "questlog.objective.default.item_equip": "Équiper %s",
+        "questlog.objective.default.item_drop": "Jeter %s",
+
+        "questlog.objective.default.block_mine": "Miner %s",
+        "questlog.objective.default.block_place": "Poser %s",
+        "questlog.objective.default.block_interact": "Interagir avec %s",
+
+        "questlog.objective.default.entity_kill": "Éliminer %s",
+        "questlog.objective.default.entity_tame": "Apprivoiser %s",
+        "questlog.objective.default.entity_breed": "Élever %s",
+        "questlog.objective.default.entity_approach": "Approcher %s",
+        "questlog.objective.default.entity_death": "Succomber à %s",
+
+        "questlog.objective.default.questlog.visit_biome": "Visiter un biome",
+        "questlog.objective.default.questlog.visit_dimension": "Visiter une dimension",
+        "questlog.objective.default.questlog.visit_structure": "Visiter une structure",
+        "questlog.objective.default.questlog.visit_position": "Atteindre un lieu",
+        "questlog.objective.default.questlog.advancement": "Accomplir un progrès",
+        "questlog.objective.default.questlog.stat": "Améliorer une statistique",
+        "questlog.objective.default.questlog.read": "Lire la note",
+        "questlog.objective.default.questlog.and": "Tout accomplir",
+        "questlog.objective.default.questlog.or": "Accomplir un choix",
+        "questlog.objective.default.questlog.not": "Non accompli",
+        "questlog.objective.default.questlog.trample": "Piétiner %s",
+        "questlog.objective.default.questlog.enchant": "Enchanter %s",
+        "questlog.objective.default.questlog.effect_added": "Obtenir l'effet : %s",
+        "questlog.objective.default.questlog.quest_complete": "Terminer la quête : %s",
+
+        "questlog.reward.default": "Récompense",
+        "questlog.reward.default.experience": "Expérience",
+        "questlog.reward.default.experience.points": "%s pts d'expérience",
+        "questlog.reward.default.experience.levels": "%s niveaux d'expérience",
+        "questlog.reward.default.questlog.command": "Commande",
+        "questlog.reward.default.item": "Objet",
+        "questlog.reward.default.questlog.loot_table": "Butin",
+        "questlog.reward.default.questlog.choice.pick": "Choisir %s :",
+        "questlog.reward.default.questlog.random": "Récompense aléatoire",
+        "questlog.reward.default.questlog.random.rolls": "%s récompenses aléatoires",
+        "questlog.reward.make_choices": "Choisir",
+
+        "questlog.chapter.questlog.main": "Premiers pas",
+
+        "text.autoconfig.questlog-client.title": "Configuration client Questlog",
+
+        "text.autoconfig.questlog-client.category.button": "Bouton d'inventaire",
+        "text.autoconfig.questlog-client.option.button.enabled": "Afficher le bouton",
+        "text.autoconfig.questlog-client.option.button.enabled.@Tooltip": "Affiche le bouton du journal de quêtes dans l'inventaire",
+        "text.autoconfig.questlog-client.option.button.relativeToInventory": "Relatif à l'inventaire",
+        "text.autoconfig.questlog-client.option.button.relativeToInventory.@Tooltip": "Positionne le bouton par rapport à l'écran d'inventaire",
+        "text.autoconfig.questlog-client.option.button.x": "Position X du bouton",
+        "text.autoconfig.questlog-client.option.button.x.@Tooltip": "Position horizontale du bouton",
+        "text.autoconfig.questlog-client.option.button.y": "Position Y du bouton",
+        "text.autoconfig.questlog-client.option.button.y.@Tooltip": "Position verticale du bouton",
+        "text.autoconfig.questlog-client.option.button.badgeX": "Décalage X du badge",
+        "text.autoconfig.questlog-client.option.button.badgeX.@Tooltip": "Décalage horizontal du badge de notification",
+        "text.autoconfig.questlog-client.option.button.badgeY": "Décalage Y du badge",
+        "text.autoconfig.questlog-client.option.button.badgeY.@Tooltip": "Décalage vertical du badge de notification",
+        "text.autoconfig.questlog-client.option.button.showBadge": "Afficher le badge",
+        "text.autoconfig.questlog-client.option.button.showBadge.@Tooltip": "Affiche un badge lorsqu'une nouvelle quête ou récompense est disponible.",
+        "text.autoconfig.questlog-client.option.button.bobbingBadge": "Badge animé",
+        "text.autoconfig.questlog-client.option.button.bobbingBadge.@Tooltip": "Fait légèrement rebondir le badge de notification.",
+
+        "text.autoconfig.questlog-client.category.gui": "Positions de l'interface",
+        "text.autoconfig.questlog-client.option.gui.mainPanelX": "Décalage X panneau principal",
+        "text.autoconfig.questlog-client.option.gui.mainPanelX.@Tooltip": "Décalage horizontal de la liste des quêtes",
+        "text.autoconfig.questlog-client.option.gui.mainPanelY": "Décalage Y panneau principal",
+        "text.autoconfig.questlog-client.option.gui.mainPanelY.@Tooltip": "Décalage vertical de la liste des quêtes",
+        "text.autoconfig.questlog-client.option.gui.searchBarX": "Décalage X barre de recherche",
+        "text.autoconfig.questlog-client.option.gui.searchBarX.@Tooltip": "Décalage horizontal de la barre de recherche",
+        "text.autoconfig.questlog-client.option.gui.searchBarY": "Décalage Y barre de recherche",
+        "text.autoconfig.questlog-client.option.gui.searchBarY.@Tooltip": "Décalage vertical de la barre de recherche",
+        "text.autoconfig.questlog-client.option.gui.chapterButtonsX": "Décalage X onglets",
+        "text.autoconfig.questlog-client.option.gui.chapterButtonsX.@Tooltip": "Décalage horizontal des onglets de chapitres",
+        "text.autoconfig.questlog-client.option.gui.chapterButtonsY": "Décalage Y onglets",
+        "text.autoconfig.questlog-client.option.gui.chapterButtonsY.@Tooltip": "Décalage vertical des onglets de chapitres",
+
+        "text.autoconfig.questlog-client.category.colors": "Couleurs",
+        "text.autoconfig.questlog-client.option.colors.textColor": "Couleur du texte",
+        "text.autoconfig.questlog-client.option.colors.titleColor": "Couleur des titres",
+        "text.autoconfig.questlog-client.option.colors.completedTextColor": "Couleur terminée",
+        "text.autoconfig.questlog-client.option.colors.failedTextColor": "Couleur échouée",
+        "text.autoconfig.questlog-client.option.colors.uncollectedTextColor": "Couleur à récupérer",
+        "text.autoconfig.questlog-client.option.colors.progressTextColor": "Couleur de progression",
+        "text.autoconfig.questlog-client.option.colors.hoveredTextColor": "Couleur au survol",
+        "text.autoconfig.questlog-client.option.colors.searchTextColor": "Couleur de recherche",
+        "text.autoconfig.questlog-client.option.colors.noQuestsColor": "Couleur vide",
+        "text.autoconfig.questlog-client.option.colors.hoverFillColor": "Fond au survol",
+        "text.autoconfig.questlog-client.option.colors.toastTitleColor": "Titre des notifications",
+        "text.autoconfig.questlog-client.option.colors.toastDescriptionColor": "Texte des notifications",
+
+        "text.autoconfig.questlog-client.category.preferences": "Préférences",
+        "text.autoconfig.questlog-client.option.preferences.hideCompleted": "Masquer les quêtes terminées",
+        "text.autoconfig.questlog-client.option.preferences.hideCompleted.@Tooltip": "Cache les quêtes déjà terminées dans le journal",
+        "text.autoconfig.questlog-client.option.preferences.descriptionsCondensed": "Vue condensée",
+        "text.autoconfig.questlog-client.option.preferences.descriptionsCondensed.@Tooltip": "Affiche des entrées plus compactes dans le journal",
+        "text.autoconfig.questlog-client.option.preferences.completedQuestsLast": "Terminées en bas",
+        "text.autoconfig.questlog-client.option.preferences.completedQuestsLast.@Tooltip": "Place toujours les quêtes terminées après les quêtes actives",
+        "text.autoconfig.questlog-client.option.preferences.uncollectedQuestsFirst": "À récupérer en haut",
+        "text.autoconfig.questlog-client.option.preferences.uncollectedQuestsFirst.@Tooltip": "Place les quêtes avec récompenses non récupérées en premier",
+
+        "questlog.editor.title": "Éditeur Questlog",
+        "questlog.editor.back": "Retour au journal",
+        "questlog.editor.active": "Mode édition Questlog actif",
+        "questlog.editor.add_quest": "Nouvelle quête",
+        "questlog.editor.add_quest_short": "Quête +",
+        "questlog.editor.edit_chapter": "Modifier chapitre",
+        "questlog.editor.edit_chapter_short": "Édit. chap.",
+        "questlog.editor.add_chapter": "Nouveau chapitre",
+        "questlog.editor.add_chapter_short": "Chap. +",
+        "questlog.editor.save": "Enregistrer",
+        "questlog.editor.save_chapter": "Enregistrer chapitre",
+        "questlog.editor.cancel": "Annuler",
+        "questlog.editor.delete": "Supprimer la quête",
+        "questlog.editor.duplicate": "Dupliquer",
+        "questlog.editor.duplicate_trigger": "Dupliquer",
+        "questlog.editor.delete_chapter": "Supprimer le chapitre",
+        "questlog.menu.edit": "Modifier la quête",
+        "questlog.menu.duplicate": "Dupliquer la quête",
+        "questlog.menu.copy": "Copier la quête",
+        "questlog.menu.paste": "Coller la quête",
+        "questlog.menu.delete": "Supprimer la quête",
+        "questlog.menu.add_quest": "Ajouter une quête",
+        "questlog.menu.delete.confirm.title": "Confirmer la suppression",
+        "questlog.menu.delete.confirm.message": "Supprimer « %s » ?",
+        "questlog.menu.edit_chapter": "Modifier le chapitre",
+        "questlog.menu.delete_chapter": "Supprimer le chapitre",
+        "questlog.menu.add_chapter": "Ajouter un chapitre",
+        "questlog.menu.edit_entry": "Modifier l'entrée",
+        "questlog.menu.duplicate_entry": "Dupliquer l'entrée",
+        "questlog.menu.delete_entry": "Supprimer l'entrée",
+        "questlog.menu.delete_chapter.confirm.title": "Confirmer la suppression",
+        "questlog.menu.delete_chapter.confirm.message": "Supprimer le chapitre « %s » ? Ses quêtes iront dans le chapitre principal.",
+        "questlog.editor.id": "ID quête :",
+        "questlog.editor.chapter_id": "ID chapitre :",
+        "questlog.editor.title_label": "Titre :",
+        "questlog.editor.description_label": "Description :",
+        "questlog.editor.icon_label": "Icône (ID d'objet) :",
+        "questlog.editor.chapter_label": "Chapitre :",
+        "questlog.editor.order_label": "Ordre :",
+        "questlog.editor.hidden": "Masquée",
+        "questlog.editor.include_in_main": "Inclure dans principal",
+        "questlog.editor.details_default": "Détails ouverts par défaut",
+        "questlog.editor.details_disabled": "Désactiver le bouton Détails",
+        "questlog.editor.objectives": "Objectifs",
+        "questlog.editor.prerequisites": "Prérequis",
+        "questlog.editor.rewards": "Récompenses",
+        "questlog.editor.settings": "Paramètres",
+        "questlog.editor.tooltip.id": "Identifiant unique de la quête (ex. questlog:ma_quete).",
+        "questlog.editor.tooltip.title": "Titre affiché dans le journal.",
+        "questlog.editor.tooltip.description": "Description ou instructions de la quête.",
+        "questlog.editor.tooltip.icon": "Identifiant de l'objet utilisé comme icône.",
+        "questlog.editor.tooltip.chapter": "Identifiant du chapitre auquel la quête appartient.",
+        "questlog.editor.tooltip.order": "Indice de tri (les plus petites valeurs apparaissent en premier).",
+        "questlog.editor.tooltip.hidden": "Masque totalement la quête.",
+        "questlog.editor.tooltip.hide_when_completed": "Masque la quête une fois terminée et ses récompenses récupérées.",
+        "questlog.editor.tooltip.include_in_main": "Affiche aussi la quête dans le chapitre principal.",
+        "questlog.editor.tooltip.details_default": "Ouvre les détails de cette quête par défaut.",
+        "questlog.editor.tooltip.details_disabled": "Empêche d'ouvrir la page de détails.",
+        "questlog.editor.tooltip.repeatable": "Permet de refaire la quête à l'infini.",
+        "questlog.editor.tooltip.global": "Valide la quête pour tous les joueurs du serveur.",
+        "questlog.editor.tooltip.entry_name": "Nom affiché personnalisé (optionnel).",
+        "questlog.editor.tooltip.entry_icon": "Icône personnalisée (optionnel).",
+        "questlog.editor.tooltip.entry_target": "Cible (ID ou tag).",
+        "questlog.editor.tooltip.entry_target.bounds": "Coordonnées ou zone cible.",
+        "questlog.editor.tooltip.entry_amount": "Quantité requise ou points d'expérience.",
+        "questlog.editor.tooltip.entry_range": "Rayon d'approche en blocs.",
+        "questlog.editor.tooltip.entry_slot": "Emplacement : mainhand, offhand, head, chest, legs, feet.",
+        "questlog.editor.auto_claim": "Auto-récupération : %s",
+        "questlog.editor.tooltip.auto_claim": "Donne automatiquement la récompense à la fin de la quête.",
+        "questlog.editor.tooltip.levels": "Compte en niveaux plutôt qu'en points d'expérience.",
+        "questlog.editor.advanced.left_panel_width": "Largeur panneau gauche :",
+        "questlog.editor.advanced.right_panel_width": "Largeur panneau droit :",
+        "questlog.editor.advanced.panel_height": "Hauteur du panneau :",
+        "questlog.editor.advanced.left_panel_x_offset": "Décalage X gauche :",
+        "questlog.editor.advanced.left_panel_y_offset": "Décalage Y gauche :",
+        "questlog.editor.advanced.right_panel_x_offset": "Décalage X droit :",
+        "questlog.editor.advanced.right_panel_y_offset": "Décalage Y droit :",
+        "questlog.editor.advanced.background_texture": "Texture de fond :",
+        "questlog.editor.advanced.right_panel_texture": "Texture panneau droit :",
+        "questlog.editor.advanced.peripheral_texture": "Texture périphérique :",
+        "questlog.editor.advanced.overlay": "Texture superposée :",
+        "questlog.editor.advanced.overlay_width": "Largeur overlay :",
+        "questlog.editor.advanced.overlay_height": "Hauteur overlay :",
+        "questlog.editor.advanced.overlay_x_offset": "Décalage X overlay :",
+        "questlog.editor.advanced.overlay_y_offset": "Décalage Y overlay :",
+        "questlog.editor.advanced.completed_sound": "Son de réussite :",
+        "questlog.editor.advanced.triggered_sound": "Son de déblocage :",
+        "questlog.editor.advanced.text_color": "Couleur texte :",
+        "questlog.editor.advanced.completed_text_color": "Couleur terminé :",
+        "questlog.editor.advanced.hovered_text_color": "Couleur survol :",
+        "questlog.editor.advanced.title_color": "Couleur titre :",
+        "questlog.editor.advanced.progress_text_color": "Couleur progression :",
+        "questlog.editor.advanced.back_button_text": "Texte Retour :",
+        "questlog.editor.advanced.collect_button_text": "Texte Récupérer :",
+        "questlog.editor.advanced.uncollected_text": "Texte À récupérer :",
+        "questlog.editor.advanced.collected_text": "Texte Récupérée :",
+        "questlog.editor.advanced.description_completed": "Description (terminée) :",
+        "questlog.editor.advanced.description_failed": "Description (échouée) :",
+        "questlog.editor.tooltip.advanced.translatable": "Traite les textes comme des clés de traduction.",
+        "questlog.editor.tooltip.advanced.toast_on_unlock": "Affiche une notification au déblocage.",
+        "questlog.editor.tooltip.advanced.toast_on_complete": "Affiche une notification à la réussite.",
+        "questlog.editor.tooltip.advanced.show_popup_on_unlock": "Affiche une fenêtre au déblocage.",
+        "questlog.editor.tooltip.advanced.panel_size": "Taille en pixels de la texture de fond.",
+        "questlog.editor.tooltip.advanced.panel_offset": "Décale le contenu du panneau.",
+        "questlog.editor.tooltip.advanced.background_texture": "Texture du panneau gauche.",
+        "questlog.editor.tooltip.advanced.right_panel_texture": "Texture du panneau droit.",
+        "questlog.editor.tooltip.advanced.peripheral_texture": "Texture des onglets et boutons.",
+        "questlog.editor.tooltip.advanced.overlay": "Texture décorative superposée.",
+        "questlog.editor.tooltip.advanced.overlay_size": "Laisser vide pour garder la taille du panneau.",
+        "questlog.editor.tooltip.advanced.sound": "Identifiant de son (ex. minecraft:entity.player.levelup).",
+        "questlog.editor.tooltip.advanced.color": "Code couleur hexadécimal (ex. FFFFFF).",
+        "questlog.editor.tooltip.advanced.button_text": "Remplace le texte par défaut.",
+        "questlog.editor.tooltip.advanced.description_variant": "Remplace la description dans cet état.",
+        "questlog.editor.tooltip.chapter_id": "Identifiant unique du chapitre.",
+        "questlog.editor.tooltip.chapter_title": "Nom affiché sur l'onglet du chapitre.",
+        "questlog.editor.tooltip.chapter_icon": "ID d'objet pour l'icône de l'onglet.",
+        "questlog.editor.tooltip.chapter_order": "Indice de tri des onglets.",
+        "questlog.editor.tooltip.chapter_default": "Sélectionne ce chapitre par défaut.",
+        "questlog.editor.tooltip.chapter_hidden": "Masque l'onglet du chapitre.",
+        "questlog.editor.chapter_hide_when_empty": "Masquer si vide : %s",
+        "questlog.editor.tooltip.chapter_hide_when_empty": "Masque l'onglet tant qu'il ne contient aucune quête.",
+        "questlog.editor.tooltip.duplicate_quest": "Duplique cette quête.",
+        "questlog.editor.tooltip.delete_quest": "Supprime définitivement cette quête.",
+        "questlog.editor.tooltip.delete_chapter": "Supprime définitivement ce chapitre.",
+        "questlog.editor.tooltip.edit_entry": "Modifie cette entrée.",
+        "questlog.editor.tooltip.duplicate_entry": "Duplique cette entrée.",
+        "questlog.editor.tooltip.delete_entry": "Supprime cette entrée.",
+        "questlog.editor.tooltip.add_entry": "Ajoute une nouvelle entrée.",
+        "questlog.editor.tooltip.presets_entry": "Ajoute un modèle prédéfini.",
+        "questlog.menu.add_quest_preset": "Ajouter depuis un modèle",
+        "questlog.menu.back": "< Retour",
+        "questlog.editor.presets": "Modèles de quêtes...",
+    }
+    write_json(f"{base}/assets/questlog/lang/fr_fr.json", ql)
 
 
 def build_handson_fr(base: str) -> None:
@@ -397,6 +760,98 @@ def build_configs() -> None:
         "",
     ]))
 
+    # Thirst Was Reclaimed : soif modérée, compatible Create (Sand Filter + Builder's Tea)
+    write("config/thirst/common.toml", "\n".join([
+        "[General]",
+        "\t#How much faster is hydration depletion relative to hunger (1 means they will deplete at the same speed)",
+        "\tthirstDepletionModifier = 0.85",
+        "\t#Whether hydration depletion in peaceful mode",
+        "\tthirstDepletionInPeace = false",
+        "\t#How much is hydration depletion in nether faster than overworld",
+        "\t# Default: 3.0",
+        "\t# Range: 1.0 ~ 5.0",
+        "\tnetherThirstDeletionModifier = 2.0",
+        "\t#How much faster is hydration depletion when players with fire resistance(Range 0 to 100, 0 means not to depletion,100 means depletion like normal)",
+        "\t# Default: 0",
+        "\t# Range: 0 ~ 100",
+        "\tfireResistanceDehydration = 0",
+        "\t#Thirst depletes when player is nausea",
+        "\tdepletesWhenNausea = true",
+        "\t#Whether players won't be able to sprint if their thirst bar is 3 droplets or less",
+        "\tmoveSlowWhenThirsty = true",
+        "\t#Whether players can drink rain water",
+        "\tDrinkRainWater = true",
+        "\t#Whether or not drink loot will be added to vanilla loot tables",
+        "\tEnableLoot = true",
+        "",
+        '["Drinking Mechanics"]',
+        "\t#Stack size for water bottles",
+        "\twaterBottleStacksize = 16",
+        "\t#Whether the player can't regenerate as fast when hydration isn't full (like hunger)",
+        "\tdehydrationHaltsHealthRegen = true",
+        "\t#Whether hydration depletes when the player's health is regenerating (like hunger)",
+        "\thealthRegenDepletesHydration = true",
+        "\t#Whether dehydration from regenerating health (if enabled above) should take into account temperature and humidity",
+        "\thealthRegenDehydrationIsBiomeDependent = true",
+        "\t#Whether players can drink by shift-right-clicking water with an empty hand",
+        "\tcanDrinkByHand = true",
+        "\t#How much the player is hydrated when drinking by hand",
+        "\thandDrinkingHydration = 3",
+        "\t#How much the player thirst is quenched when drinking by hand",
+        "\thandDrinkingQuenched = 2",
+        "\t#Cooldown in ticks between drinking by hand attempts",
+        "\thandDrinkingCooldown = 20",
+        "\t#Whether extra hydration will convert to quenched",
+        "\tExtraHydrationConvertToQuenched = true",
+        "",
+        "[World]",
+        "\t#Y level above which water has 1 more level of purification by default (i.e Mountains)",
+        "\tmountainsY = 100",
+        "\t#Y level below which water has 1 more level of purification by default (i.e Caves) (for aquatic biomes, this number will be decreased by 32)",
+        "\tcavesY = 48",
+        "\t#How many levels of purification does running water have compared to still water",
+        "\trunningWaterPurificationAmount = 1",
+        "",
+        '["Purity-related Effects"]',
+        "\t#Whether water purity mechanics, display, propagation, and purity-related effects are enabled",
+        "\tenablePurity = true",
+        "\t#Whether player should gain hydration even if they recieved a purity-related debuff",
+        "\tquenchThirstWhenDebuffed = true",
+        "\t#% of getting poisoned after drinking dirty water",
+        "\tdirtyPoisonPercentage = 20",
+        "\t#% of getting sick (hunger and nausea) after drinking dirty water",
+        "\tdirtyNauseaPercentage = 75",
+        "\t#% of getting poisoned after drinking slightly dirty water",
+        "\tslightlyDirtyPoisonPercentage = 5",
+        "\t#% of getting sick (hunger and nausea) after drinking slightly dirty water",
+        "\tslightlyDirtyNauseaPercentage = 30",
+        "\t#% of getting poisoned after drinking acceptable water",
+        "\tacceptablePoisonPercentage = 0",
+        "\t#% of getting sick (hunger and nausea) after drinking acceptable water",
+        "\tacceptableNauseaPercentage = 0",
+        "\t#% of getting poisoned after drinking purified water",
+        "\tpurifiedPoisonPercentage = 0",
+        "\t#% of getting sick (hunger and nausea) after drinking purified water",
+        "\tpurifiedNauseaPercentage = 0",
+        "",
+        '["Purification levels"]',
+        "\t#How many levels of purification are added after boiling in a kettle",
+        "\tkettlePurificationLevels = 2",
+        "",
+        '["Fermentation levels"]',
+        "\t#Purification level below which fermented liquids will grow bacteria and get less purified",
+        "\tfermentationMoldingThreshold = 3",
+        "\t#Decrement of purification levels if water isn't purified enough when fermenting",
+        "\tfermentationMoldingHarshness = 2",
+        "",
+        '["Create compatibility"]',
+        "\t#Purification levels gained by filtering water through a Sand Filter",
+        "\tsandFilterFiltrationAmount = 1",
+        "\t#Millibuckets of water filtered per game tick with a Sand Filter",
+        "\tsandFilterMbPerTick = 10",
+        "",
+    ]))
+
     # Options par défaut optimisées (appliquées aux nouvelles installations et migrées une fois
     # sur les installations v1.0.0 ; les réglages personnalisés ensuite sont préservés).
     write("defaultoptions/options.txt", "\n".join([
@@ -424,16 +879,358 @@ def build_configs() -> None:
     ]))
 
 
+def build_questlog() -> None:
+    """Génère « Le Parcours de l'Atelier » : 8 chapitres et 50 quêtes en français."""
+    chapters = [
+        ("main", "Premiers pas", "minecraft:crafting_table", 0, True),
+        ("eau_pure", "Eau pure & gourde", "thirst:sand_filter", 1, False),
+        ("cuisine", "Saveurs de saison", "farmersdelight:cooking_pot", 2, False),
+        ("ferme_saisons", "Ferme & saisons", "sereneseasons:calendar", 3, False),
+        ("compagnons", "Compagnons", "doggytalents:training_treat", 4, False),
+        ("create", "L'engrenage Create", "create:cogwheel", 5, False),
+        ("magie", "Apprenti sorcier", "irons_spellbooks:copper_spell_book", 6, False),
+        ("au_dela", "Au-delà", "minecraft:ender_eye", 7, False),
+    ]
+    for cid, name, icon, order, is_default in chapters:
+        write_json(f"config/questlog/chapters/{cid}.json", {
+            "name": name,
+            "translatable": False,
+            "icon": {"item": icon},
+            "order": order,
+            "default_chapter": is_default,
+            "hidden": False,
+        })
+
+    def obj_obtain(item: str, label: str, count: int = 1) -> dict:
+        return {
+            "type": "questlog:item_obtain",
+            "item": item,
+            "required_amount": count,
+            "display": {"name": label, "icon": {"item": item}, "translatable": False},
+        }
+
+    def obj_craft(item: str, label: str, count: int = 1) -> dict:
+        return {
+            "type": "questlog:item_craft",
+            "item": item,
+            "required_amount": count,
+            "display": {"name": label, "icon": {"item": item}, "translatable": False},
+        }
+
+    def obj_place(block: str, label: str, count: int = 1) -> dict:
+        return {
+            "type": "questlog:block_place",
+            "block": block,
+            "required_amount": count,
+            "display": {"name": label, "icon": {"item": block}, "translatable": False},
+        }
+
+    def obj_use(item: str, label: str, count: int = 1) -> dict:
+        return {
+            "type": "questlog:item_use",
+            "item": item,
+            "required_amount": count,
+            "display": {"name": label, "icon": {"item": item}, "translatable": False},
+        }
+
+    def obj_tame(entity: str, label: str, icon: str) -> dict:
+        return {
+            "type": "questlog:entity_tame",
+            "entity": entity,
+            "required_amount": 1,
+            "display": {"name": label, "icon": {"item": icon}, "translatable": False},
+        }
+
+    def obj_breed(entity: str, label: str, icon: str, count: int = 1) -> dict:
+        return {
+            "type": "questlog:entity_breed",
+            "entity": entity,
+            "required_amount": count,
+            "display": {"name": label, "icon": {"item": icon}, "translatable": False},
+        }
+
+    def obj_dim(dim: str, label: str, icon: str) -> dict:
+        return {
+            "type": "questlog:visit_dimension",
+            "dimension": dim,
+            "required_amount": 1,
+            "display": {"name": label, "icon": {"item": icon}, "translatable": False},
+        }
+
+    def obj_read(label: str, icon: str = "minecraft:book") -> dict:
+        return {
+            "type": "questlog:read",
+            "display": {"name": label, "icon": {"item": icon}, "translatable": False},
+        }
+
+    def req_quest(qid: str) -> dict:
+        return {"type": "questlog:quest_complete", "quest": f"questlog:{qid}"}
+
+    def rew_xp(amount: int) -> dict:
+        return {"type": "questlog:experience", "experience": amount}
+
+    def rew_item(item: str, count: int = 1) -> dict:
+        return {"type": "questlog:item", "item": item, "count": count}
+
+    def quest(qid: str, chapter: str, order: int, title: str, icon: str, desc: str,
+              objectives: list[dict], rewards: list[dict], reqs: list[dict] | None = None) -> None:
+        data: dict = {
+            "title": title,
+            "description": desc,
+            "chapter": f"questlog:{chapter}",
+            "sort_order": order,
+            "icon": {"item": icon},
+            "translatable": False,
+            "toast_on_unlock": order == 1,
+            "toast_on_complete": True,
+            "objectives": objectives,
+            "rewards": rewards,
+        }
+        if reqs:
+            data["requirements"] = reqs
+        write_json(f"config/questlog/quests/{qid}.json", data)
+
+    # ---------------------------------------------------------------- Chapitre 1 : Premiers pas (7)
+    quest("p01_bienvenue", "main", 1, "Bienvenue à l'Atelier !", "minecraft:oak_sapling",
+          "Bienvenue dans Atelier des Saisons ! Ce journal regroupe votre parcours : survie, eau pure, cuisine de saison, mécanismes Create, faune et magie. Chaque saison dure 15 jours, la soif est réglée sur modérée et le chat vocal de proximité (Simple Voice Chat) est déjà actif. Cliquez sur « Lu » pour débuter !",
+          [obj_read("Lire la note de bienvenue", "minecraft:oak_sapling")],
+          [rew_xp(15), rew_item("minecraft:bread", 4)])
+    quest("p02_bois", "main", 2, "Du bois pour bâtir", "minecraft:oak_log",
+          "Coupez vos premières bûches pour démarrer votre campement.",
+          [obj_obtain("minecraft:oak_log", "Récolter des bûches de chêne", 8)],
+          [rew_xp(15)], [req_quest("p01_bienvenue")])
+    quest("p03_etabli", "main", 3, "L'établi de l'artisan", "minecraft:crafting_table",
+          "Fabriquez un établi pour débloquer vos outils et meubles.",
+          [obj_craft("minecraft:crafting_table", "Fabriquer un établi")],
+          [rew_xp(20), rew_item("minecraft:torch", 8)], [req_quest("p02_bois")])
+    quest("p04_abri", "main", 4, "Un lit pour la nuit", "minecraft:white_bed",
+          "Les nuits sont plus dangereuses qu'en vanilla : fabriquez un lit rapidement.",
+          [obj_craft("minecraft:white_bed", "Fabriquer un lit blanc")],
+          [rew_xp(25), rew_item("minecraft:lantern", 2)], [req_quest("p03_etabli")])
+    quest("p05_four", "main", 5, "La forge du début", "minecraft:furnace",
+          "Construisez un four pour cuire vos aliments, faire fondre du fer et même purifier votre eau.",
+          [obj_craft("minecraft:furnace", "Fabriquer un four")],
+          [rew_xp(20), rew_item("minecraft:coal", 8)], [req_quest("p03_etabli")])
+    quest("p06_sac", "main", 6, "Voyager léger", "sophisticatedbackpacks:backpack",
+          "Avec autant d'ingrédients, de sorts et d'outils, un sac à dos devient vite indispensable.",
+          [obj_craft("sophisticatedbackpacks:backpack", "Fabriquer un sac à dos")],
+          [rew_xp(35)], [req_quest("p05_four")])
+    quest("p07_waystone", "main", 7, "Relier vos bases", "waystones:waystone",
+          "Les pierres de téléportation (Waystones) permettent de rejoindre rapidement vos amis et vos fermes.",
+          [obj_obtain("waystones:waystone", "Obtenir une Waystone")],
+          [rew_xp(50), rew_item("minecraft:emerald", 4)], [req_quest("p06_sac")])
+
+    # ---------------------------------------------------------------- Chapitre 2 : Eau pure & gourde (6)
+    quest("e01_soif", "eau_pure", 1, "Une gorge sèche", "minecraft:glass_bottle",
+          "La soif est active (réglage modéré) ! Accroupissez-vous et faites clic droit sur l'eau à mains nues pour boire en urgence, mais attention à la pureté : l'eau stagnante est sale. L'eau courante, en montagne ou en grotte est déjà plus propre.",
+          [obj_read("Comprendre la soif et la pureté", "minecraft:glass_bottle")],
+          [rew_xp(15), rew_item("minecraft:glass_bottle", 4)])
+    quest("e02_bol_argile", "eau_pure", 2, "Façonner la terre cuite", "thirst:clay_bowl",
+          "Façonnez un bol en argile puis cuisez-le pour obtenir un bol en terre cuite résistant.",
+          [obj_craft("thirst:clay_bowl", "Fabriquer un bol en argile")],
+          [rew_xp(15)], [req_quest("e01_soif")])
+    quest("e03_bol_eau", "eau_pure", 3, "Bol en terre cuite", "thirst:terracotta_bowl",
+          "Faites cuire un bol en argile pour obtenir un bol en terre cuite réutilisable (ou remplissez-le via un Bec verseur Create !).",
+          [obj_obtain("thirst:terracotta_bowl", "Obtenir un bol en terre cuite")],
+          [rew_xp(25), rew_item("minecraft:campfire", 1)], [req_quest("e02_bol_argile")])
+    quest("e04_gourde", "eau_pure", 4, "La gourde du voyageur", "thirstcanteen:leather_canteen",
+          "Fabriquez une gourde en cuir pour emporter plusieurs gorgées d'eau partout avec vous.",
+          [obj_craft("thirstcanteen:leather_canteen", "Fabriquer une gourde en cuir")],
+          [rew_xp(30), rew_item("minecraft:leather", 2)], [req_quest("e01_soif")])
+    quest("e05_gourde_militaire", "eau_pure", 5, "Équipement d'expédition", "thirstcanteen:military_bottle",
+          "Passez à la gourde militaire pour vos longues explorations et vos voyages dans le Nether.",
+          [obj_craft("thirstcanteen:military_bottle", "Fabriquer une gourde militaire")],
+          [rew_xp(45)], [req_quest("e04_gourde")])
+    quest("e06_filtre_sable", "eau_pure", 6, "Purification industrielle", "thirst:sand_filter",
+          "Le Filtre à sable relie Thirst Was Reclaimed à Create ! Pompez de l'eau par le dessus avec une pompe mécanique et récupérez une eau purifiée d'un cran par le dessous. Vous pouvez même en empiler plusieurs !",
+          [obj_craft("thirst:sand_filter", "Fabriquer un Filtre à sable")],
+          [rew_xp(60), rew_item("create:builders_tea", 2)], [req_quest("e03_bol_eau")])
+
+    # ---------------------------------------------------------------- Chapitre 3 : Saveurs de saison (8)
+    quest("c01_couteau", "cuisine", 1, "Les outils du chef", "farmersdelight:flint_knife",
+          "Fabriquez votre premier couteau Farmer's Delight pour préparer vos ingrédients sur la planche à découper.",
+          [obj_craft("farmersdelight:flint_knife", "Fabriquer un couteau en silex")],
+          [rew_xp(15)])
+    quest("c02_planche", "cuisine", 2, "Sur la planche", "farmersdelight:cutting_board",
+          "La planche à découper sert aussi bien à Farmer's Delight qu'aux ponts Let's Do (laitue, poulet, bûches de cerisier noir).",
+          [obj_craft("farmersdelight:cutting_board", "Fabriquer une planche à découper")],
+          [rew_xp(20), rew_item("farmersdelight:tomato", 4)], [req_quest("c01_couteau")])
+    quest("c03_marmite", "cuisine", 3, "À feu doux", "farmersdelight:cooking_pot",
+          "Posez une marmite au-dessus d'une source de chaleur (feu de camp ou cuisinière) pour mitonner des centaines de plats !",
+          [obj_craft("farmersdelight:cooking_pot", "Fabriquer une marmite")],
+          [rew_xp(30), rew_item("farmersdelight:onion", 4)], [req_quest("c02_planche")])
+    quest("c04_cuisine_equipee", "cuisine", 4, "Cuisine aménagée", "cookingforblockheads:cooking_table",
+          "La table de cuisson de Cooking for Blockheads rassemble tous les coffres, frigos et éviers adjacents pour cuisiner sans chercher !",
+          [obj_craft("cookingforblockheads:cooking_table", "Fabriquer une table de cuisson")],
+          [rew_xp(40), rew_item("cookingforblockheads:sink", 1)], [req_quest("c03_marmite")])
+    quest("c05_cuisine_monde", "cuisine", 5, "Cuisines du monde", "culturaldelights:avocado_toast",
+          "Les addons culinaires ajoutent près de 1000 recettes : tacos, toasts à l'avocat, café, pancakes, ube, burgers et plus encore ! Goûtez ou préparez un toast à l'avocat.",
+          [obj_craft("culturaldelights:avocado_toast", "Préparer un toast à l'avocat")],
+          [rew_xp(35), rew_item("culturaldelights:avocado", 2)], [req_quest("c03_marmite")])
+    quest("c06_cafe_matin", "cuisine", 6, "Pause café & pancakes", "rusticdelight:pancakes",
+          "Préparez une pile de pancakes de Rustic Delight pour bien démarrer la journée.",
+          [obj_craft("rusticdelight:pancakes", "Préparer des pancakes")],
+          [rew_xp(35)], [req_quest("c03_marmite")])
+    quest("c07_tonneau", "cuisine", 7, "Fermentation & cave", "brewinandchewin:keg",
+          "Le tonneau (Keg) de Brewin' and Chewin' permet de brasser bières, hydromels, vins de riz et fromages. Attention : utilisez de l'eau purifiée pour éviter la moisissure !",
+          [obj_craft("brewinandchewin:keg", "Fabriquer un tonneau de brassage")],
+          [rew_xp(45), rew_item("brewinandchewin:tankard", 2)], [req_quest("c03_marmite")])
+    quest("c08_pizza", "cuisine", 8, "Soirée pizza", "brewinandchewin:pizza",
+          "Préparez une pizza entière à partager avec vos amis à l'Atelier !",
+          [obj_craft("brewinandchewin:pizza", "Préparer une pizza")],
+          [rew_xp(55), rew_item("brewinandchewin:flaxen_cheese_wedge", 4)], [req_quest("c07_tonneau")])
+
+    # ---------------------------------------------------------------- Chapitre 4 : Ferme & saisons (5)
+    quest("f01_calendrier", "ferme_saisons", 1, "Lire les saisons", "sereneseasons:calendar",
+          "Chaque saison dure 15 jours (60 jours par an). Fabriquez un calendrier pour vérifier la saison actuelle et planifier vos cultures.",
+          [obj_craft("sereneseasons:calendar", "Fabriquer un calendrier")],
+          [rew_xp(25), rew_item("minecraft:wheat_seeds", 8)])
+    quest("f02_premiere_recolte", "ferme_saisons", 2, "Les quatre plantes", "farmersdelight:cabbage",
+          "Réunissez les cultures de base de Farmer's Delight pour alimenter votre cuisine toute l'année.",
+          [
+              obj_obtain("farmersdelight:tomato", "Obtenir des tomates", 4),
+              obj_obtain("farmersdelight:onion", "Obtenir des oignons", 4),
+              obj_obtain("farmersdelight:cabbage", "Obtenir du chou", 4),
+          ],
+          [rew_xp(35), rew_item("farmersdelight:rice", 8)], [req_quest("f01_calendrier")])
+    quest("f03_ferme_charme", "ferme_saisons", 3, "Ferme & Charme", "farm_and_charm:stove",
+          "Installez une cuisinière Let's Do pour profiter des recettes croisées avec Farmer's Delight.",
+          [obj_craft("farm_and_charm:stove", "Fabriquer une cuisinière Farm & Charm")],
+          [rew_xp(35), rew_item("farm_and_charm:strawberry", 4)], [req_quest("f01_calendrier")])
+    quest("f04_sol_riche", "ferme_saisons", 4, "La terre fertile", "farmersdelight:rich_soil",
+          "Compostez de la terre organique pour créer du sol riche qui accélère la pousse de vos cultures.",
+          [obj_obtain("farmersdelight:rich_soil", "Obtenir du sol riche", 4)],
+          [rew_xp(40)], [req_quest("f02_premiere_recolte")])
+    quest("f05_capteur", "ferme_saisons", 5, "Automatiser les saisons", "sereneseasons:season_sensor",
+          "Un capteur de saison émet un signal redstone selon la saison en cours : parfait pour piloter une serre Create !",
+          [obj_craft("sereneseasons:season_sensor", "Fabriquer un capteur de saison")],
+          [rew_xp(45)], [req_quest("f04_sol_riche")])
+
+    # ---------------------------------------------------------------- Chapitre 5 : Compagnons (5)
+    quest("a01_guide_faune", "compagnons", 1, "Naturaliste en herbe", "wildernature:field_guide",
+          "Le monde est peuplé par Naturalist, Critters & Companions, WilderNature et Hybrid Birds. Fabriquez un filet de capture pour observer les petites bêtes.",
+          [obj_craft("naturalist:capture_net", "Fabriquer un filet de capture")],
+          [rew_xp(25)])
+    quest("a02_chien", "compagnons", 2, "Un ami fidèle", "doggytalents:training_treat",
+          "Apprivoisez un loup ! Avec Doggy Talents Next, vous pourrez l'entraîner, lui fabriquer un panier et lui apprendre des tours.",
+          [obj_tame("minecraft:wolf", "Apprivoiser un loup", "minecraft:bone")],
+          [rew_xp(35), rew_item("doggytalents:training_treat", 4)])
+    quest("a03_panier", "compagnons", 3, "Niche douillette", "doggytalents:dog_bed",
+          "Fabriquez un panier à chien pour que votre compagnon puisse se reposer et récupérer.",
+          [obj_craft("doggytalents:dog_bed", "Fabriquer un panier pour chien")],
+          [rew_xp(30)], [req_quest("a02_chien")])
+    quest("a04_chat", "compagnons", 4, "Ronronnements à l'Atelier", "cozys-improved-cats:cat_bed",
+          "Apprivoisez un chat ! Cozy's Improved Cats ajoute des paniers, jouets, gamelles et friandises.",
+          [obj_tame("minecraft:cat", "Apprivoiser un chat", "minecraft:cod")],
+          [rew_xp(35), rew_item("cozys-improved-cats:cat_bed", 1)])
+    quest("a05_elevage", "compagnons", 5, "La basse-cour", "minecraft:wheat",
+          "Lancez votre élevage en faisant se reproduire deux animaux de la ferme.",
+          [obj_breed("minecraft:cow", "Élever des vaches", "minecraft:wheat", 2)],
+          [rew_xp(30), rew_item("minecraft:lead", 2)])
+
+    # ---------------------------------------------------------------- Chapitre 6 : L'engrenage Create (7)
+    quest("cr01_andesite", "create", 1, "Alliage d'andésite", "create:andesite_alloy",
+          "Tout commence par l'alliage d'andésite : le cœur de toutes vos machines Create.",
+          [obj_craft("create:andesite_alloy", "Fabriquer des alliages d'andésite", 16)],
+          [rew_xp(25), rew_item("create:wrench", 1)])
+    quest("cr02_roue_eau", "create", 2, "Énergie hydraulique", "create:water_wheel",
+          "Placez une roue à eau dans un courant pour générer vos premières unités de rotation (SU).",
+          [obj_craft("create:water_wheel", "Fabriquer une roue à eau")],
+          [rew_xp(30), rew_item("create:cogwheel", 8)], [req_quest("cr01_andesite")])
+    quest("cr03_presse", "create", 3, "Plier le métal", "create:mechanical_press",
+          "La presse mécanique transforme vos lingots en plaques indispensables pour la suite.",
+          [obj_craft("create:mechanical_press", "Fabriquer une presse mécanique")],
+          [rew_xp(35)], [req_quest("cr02_roue_eau")])
+    quest("cr04_melangeur", "create", 4, "Mélangeur & bassin", "create:mechanical_mixer",
+          "Associez un mélangeur mécanique et un bassin pour préparer du thé des bâtisseurs, du laiton et des recettes centralisées.",
+          [
+              obj_craft("create:mechanical_mixer", "Fabriquer un mélangeur mécanique"),
+              obj_craft("create:basin", "Fabriquer un bassin"),
+          ],
+          [rew_xp(40), rew_item("create:builders_tea", 2)], [req_quest("cr03_presse")])
+    quest("cr05_fluides", "create", 5, "La plomberie Create", "create:mechanical_pump",
+          "Fabriquez des tuyaux, un réservoir et une pompe mécanique pour déplacer liquides et eau purifiée à travers le Filtre à sable.",
+          [
+              obj_craft("create:mechanical_pump", "Fabriquer une pompe mécanique"),
+              obj_craft("create:fluid_tank", "Fabriquer un réservoir de fluide"),
+          ],
+          [rew_xp(45), rew_item("create:fluid_pipe", 8)], [req_quest("cr04_melangeur")])
+    quest("cr06_laiton", "create", 6, "L'âge du laiton", "create:brass_ingot",
+          "Utilisez un brûleur de Blaze sous le bassin pour fondre du cuivre et du zinc en laiton.",
+          [obj_obtain("create:brass_ingot", "Obtenir des lingots de laiton", 8)],
+          [rew_xp(50)], [req_quest("cr04_melangeur")])
+    quest("cr07_train", "create", 7, "En voiture !", "create:railway_casing",
+          "Posez des rails et assemblez un train pour relier les villes, les gares et les fermes de l'Atelier (Steam 'n' Rails inclus !).",
+          [
+              obj_craft("create:railway_casing", "Fabriquer des boîtiers ferroviaires", 2),
+              obj_obtain("create:track", "Obtenir des rails Create", 16),
+          ],
+          [rew_xp(65), rew_item("create:controls", 1)], [req_quest("cr06_laiton")])
+
+    # ---------------------------------------------------------------- Chapitre 7 : Apprenti sorcier (6)
+    quest("m01_essence", "magie", 1, "Premières étincelles", "irons_spellbooks:arcane_essence",
+          "Iron's Spells 'n Spellbooks ajoute sorts, écoles de magie et grimoires. Récupérez de l'essence arcanique dans les coffres de structures ou sur les mages ennemis.",
+          [obj_obtain("irons_spellbooks:arcane_essence", "Obtenir de l'essence arcanique", 4)],
+          [rew_xp(30), rew_item("irons_spellbooks:common_ink", 2)])
+    quest("m02_grimoire", "magie", 2, "Votre premier grimoire", "irons_spellbooks:copper_spell_book",
+          "Fabriquez un grimoire en cuivre et équipez-le dans l'emplacement Curios dédié aux livres de sorts.",
+          [obj_craft("irons_spellbooks:copper_spell_book", "Fabriquer un grimoire en cuivre")],
+          [rew_xp(35)], [req_quest("m01_essence")])
+    quest("m03_inscription", "magie", 3, "Table d'inscription", "irons_spellbooks:inscription_table",
+          "La table d'inscription permet d'ajouter ou de retirer vos parchemins de sorts dans votre grimoire.",
+          [obj_craft("irons_spellbooks:inscription_table", "Fabriquer une table d'inscription")],
+          [rew_xp(40), rew_item("irons_spellbooks:casters_tea", 1)], [req_quest("m02_grimoire")])
+    quest("m04_forge_sorts", "magie", 4, "Forge à parchemins", "irons_spellbooks:scroll_forge",
+          "Assemblez une forge à parchemins pour créer vos propres sorts à partir d'encres et de catalyseurs.",
+          [obj_craft("irons_spellbooks:scroll_forge", "Fabriquer une forge à parchemins")],
+          [rew_xp(45), rew_item("irons_spellbooks:blank_rune", 1)], [req_quest("m03_inscription")])
+    quest("m05_enclume_arcanique", "magie", 5, "Enclume arcanique", "irons_spellbooks:arcane_anvil",
+          "Fusionnez deux parchemins identiques pour augmenter le niveau d'un sort ou améliorez votre équipement magique.",
+          [obj_craft("irons_spellbooks:arcane_anvil", "Fabriquer une enclume arcanique")],
+          [rew_xp(55)], [req_quest("m04_forge_sorts")])
+    quest("m06_grimoire_fer", "magie", 6, "Mage confirmé", "irons_spellbooks:iron_spell_book",
+          "Passez au grimoire en fer et forgez un lingot arcanique pour débloquer des sorts plus puissants.",
+          [obj_obtain("irons_spellbooks:arcane_ingot", "Obtenir des lingots arcaniques", 4)],
+          [rew_xp(70), rew_item("irons_spellbooks:epic_ink", 1)], [req_quest("m05_enclume_arcanique")])
+
+    # ---------------------------------------------------------------- Chapitre 8 : Au-delà (6)
+    quest("x01_diamants", "au_dela", 1, "Les profondeurs", "minecraft:diamond",
+          "Avec les grottes enrichies et les nouveaux minerais, préparez-vous bien avant de descendre chercher vos premiers diamants.",
+          [obj_obtain("minecraft:diamond", "Obtenir des diamants", 3)],
+          [rew_xp(35)])
+    quest("x02_nether", "au_dela", 2, "Pénétrer dans le Nether", "minecraft:netherrack",
+          "Attention : dans le Nether (Incendium), la soif descend deux fois plus vite ! La potion de Résistance au feu stoppe totalement la déshydratation.",
+          [obj_dim("minecraft:the_nether", "Entrer dans le Nether", "minecraft:obsidian")],
+          [rew_xp(50), rew_item("thirstcanteen:military_bottle", 1)], [req_quest("x01_diamants")])
+    quest("x03_cuisine_nether", "au_dela", 3, "Gastronomie infernale", "mynethersdelight:blackstone_cooking_pot",
+          "My Nether's Delight introduit une marmite en pierre noire et des recettes épicées parfaites pour résister au Nether.",
+          [obj_craft("mynethersdelight:blackstone_cooking_pot", "Fabriquer une marmite en pierre noire")],
+          [rew_xp(50)], [req_quest("x02_nether")])
+    quest("x04_blaze", "au_dela", 4, "Bâtons de Blaze", "minecraft:blaze_rod",
+          "Explorez une forteresse YUNG's pour obtenir des bâtons de Blaze indispensables aux alambics et aux brûleurs Create.",
+          [obj_obtain("minecraft:blaze_rod", "Obtenir des bâtons de Blaze", 4)],
+          [rew_xp(60)], [req_quest("x02_nether")])
+    quest("x05_end", "au_dela", 5, "Vers l'End (Nullscape)", "minecraft:ender_eye",
+          "Atteignez l'End sublimé par Nullscape et découvrez les nouvelles spécialités d'Ender's Delight.",
+          [obj_dim("minecraft:the_end", "Entrer dans l'End", "minecraft:ender_eye")],
+          [rew_xp(80), rew_item("thirstcanteen:dragon_bottle", 1)], [req_quest("x04_blaze")])
+    quest("x06_cuisine_end", "au_dela", 6, "Le festin de l'Ender", "endersdelight:chorus_pie",
+          "Célébrez votre arrivée dans l'End en préparant une tarte de chorus d'Ender's Delight !",
+          [obj_craft("endersdelight:chorus_pie", "Préparer une tarte de chorus")],
+          [rew_xp(90), rew_item("minecraft:golden_apple", 2)], [req_quest("x05_end")])
+
+
 def main() -> None:
     # Nettoie uniquement ce que ce script génère (pas les shaderpacks / Fresh Animations)
     for rel in ["config/paxi/datapacks/atelier_compat", "config/paxi/resourcepacks/AtelierFrancais",
-                "config/sereneseasons", "defaultoptions"]:
+                "config/sereneseasons", "config/thirst", "config/questlog", "defaultoptions"]:
         p = OV / rel
         if p.exists():
             shutil.rmtree(p)
     build_compat_datapack()
     build_french_pack()
     build_configs()
+    build_questlog()
     files = sorted(str(p.relative_to(OV)).replace("\\", "/") for p in OV.rglob("*") if p.is_file())
     print(f"Overrides générés: {len(files)} fichiers")
     for f in files:
