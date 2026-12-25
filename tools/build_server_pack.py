@@ -28,7 +28,7 @@ README_SERVEUR = """# Atelier des Saisons — Pack serveur (NeoForge 1.21.1)
 
 Ce pack contient tout ce qu'il faut pour héberger **Atelier des Saisons** sur un serveur dédié (VeryCloud ou autre) :
 
-- `mods/` : mods côté serveur (les mods purement client — Iris, Sodium, EMF/ETF, Xaero's, animations, MoreCulling, BadOptimizations, Dynamic FPS, etc. — sont exclus ; Athena et Simply Tooltips sont conservés car requis par Chipped et Simply Swords ; ServerCore et Chunky sont ajoutés en plus pour la performance et la pré-génération) ;
+- `mods/` : mods côté serveur (les mods purement client — Iris, Sodium, EMF/ETF, animations, MoreCulling, BadOptimizations, Dynamic FPS, etc. — sont exclus ; Athena et Simply Tooltips sont conservés car requis par Chipped et Simply Swords ; Xaero's Minimap / World Map restent inclus mais n'ont aucun effet côté serveur ; ServerCore et Chunky sont ajoutés en plus pour la performance et la pré-génération) ;
 - `config/` : configurations serveur, dont le datapack `config/paxi/datapacks/atelier_compat`, `config/sereneseasons/seasons.toml` (saisons de 15 jours) et `config/voicechat/voicechat-server.properties` (Simple Voice Chat, port UDP 24454) ;
 - `server.properties` : exemple préconfiguré (comptes hors-ligne / Ely.by, `allow-flight=true` pour Create Aeronautics) ;
 - `eula.txt` : `eula=true` (à accepter) ;
