@@ -300,26 +300,25 @@ def _read_options_kv(path: Path) -> tuple[list[str], dict[str, str]]:
 
 
 def ensure_default_options(game_dir: Path) -> bool:
-    """Applique les options par défaut optimisées (profil v2) sans écraser les choix du joueur.
+    """Applique les options par défaut très optimisées PC modestes (profil v3) sans écraser les choix persos.
 
     - Nouvelle installation : copie `defaultoptions/options.txt`.
-    - Installation v1.0.0 : migration unique du profil v1 vers v2 (ajoute les clés manquantes,
-      remplace les anciennes valeurs par défaut de la v1.0.0 — renderDistance 12→10,
-      simulationDistance 10→8, entityDistanceScaling 1.0→0.75, particles 0→1 — et conserve
+    - Installation v1.0.0–v1.5.0 : migration unique vers le profil v3 (ajoute les clés manquantes,
+      remplace uniquement les anciennes valeurs par défaut connues des v1.0–v1.5.0 et préserve
       tout réglage personnalisé).
     - Ensuite : ne touche plus à options.txt (sauf ajout de `lang:fr_fr` s'il manque).
     """
     game_dir = Path(game_dir)
     target = game_dir / "options.txt"
     template = game_dir / "defaultoptions" / "options.txt"
-    marker = game_dir / "defaultoptions" / ".profile_v2"
+    marker = game_dir / "defaultoptions" / ".profile_v3"
     if not target.is_file():
         if template.is_file():
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(template, target)
             try:
                 marker.parent.mkdir(parents=True, exist_ok=True)
-                marker.write_text("2\n", encoding="utf-8")
+                marker.write_text("3\n", encoding="utf-8")
             except OSError:
                 pass
             return True
@@ -340,12 +339,16 @@ def ensure_default_options(game_dir: Path) -> bool:
         lines, kv = _read_options_kv(target)
         _, tpl = _read_options_kv(template)
         old_defaults = {
-            "renderDistance": "12",
-            "simulationDistance": "10",
-            "entityDistanceScaling": "1.0",
-            "particles": "0",
+            "renderDistance": {"12", "10"},
+            "simulationDistance": {"10", "8"},
+            "entityDistanceScaling": {"1.0", "0.75"},
+            "entityShadows": {"true"},
+            "particles": {"0"},
+            "graphicsMode": {"1"},
+            "mipmapLevels": {"4"},
+            "biomeBlendRadius": {"2"},
+            "renderClouds": {"true", '"true"'},
         }
-        keys_present = set(kv.keys())
         out: list[str] = []
         seen: set[str] = set()
         for line in lines:
@@ -353,7 +356,7 @@ def ensure_default_options(game_dir: Path) -> bool:
                 k, v = line.split(":", 1)
                 k = k.strip()
                 if k in tpl and k != "lang":
-                    if k in old_defaults and v.strip() == old_defaults[k]:
+                    if k in old_defaults and v.strip() in old_defaults[k]:
                         line = f"{k}:{tpl[k]}"
                 seen.add(k)
             out.append(line)
@@ -364,7 +367,7 @@ def ensure_default_options(game_dir: Path) -> bool:
         target.write_text("\n".join(out).rstrip("\n") + "\n", encoding="utf-8")
         try:
             marker.parent.mkdir(parents=True, exist_ok=True)
-            marker.write_text("2\n", encoding="utf-8")
+            marker.write_text("3\n", encoding="utf-8")
         except OSError:
             pass
         return True

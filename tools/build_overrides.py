@@ -935,16 +935,290 @@ def build_handson_fr(base: str) -> None:
 
 
 def build_configs() -> None:
-    # Iris : shaderpack par défaut activé (I Like Vanilla reste dispo dans le menu Shaders)
+    # Iris : shaders DÉSACTIVÉS par défaut pour les PC modestes.
+    # Le shader léger I Like Vanilla reste pré-sélectionné (touche K pour activer, O pour choisir Complementary).
     write("config/iris.properties", "\n".join([
-        "# Configuration Iris — Atelier des Saisons",
-        "shaderPack=ComplementaryReimagined_r5.10.1.zip",
-        "enableShaders=true",
+        "# Configuration Iris — Atelier des Saisons (profil PC modeste)",
+        "shaderPack=I Like Vanilla v1.5.0b.zip",
+        "enableShaders=false",
         "allowUnknownShaders=true",
         "enableDebugOptions=false",
         "disableUpdateMessage=true",
-        "maxShadowRenderDistance=24",
+        "maxShadowRenderDistance=12",
         "colorSpace=SRGB",
+        "",
+    ]))
+
+    # Sodium : profil rapide (pluie/feuilles rapides, vignette coupée, render ahead limité)
+    write_json("config/sodium-options.json", {
+        "quality": {
+            "weather_quality": "FAST",
+            "leaves_quality": "FAST",
+            "enable_vignette": False,
+            "use_closest_point_entity_sort": False,
+        },
+        "advanced": {
+            "enable_memory_tracing": False,
+            "use_advanced_staging_buffers": True,
+            "cpu_render_ahead_limit": 2,
+        },
+        "performance": {
+            "chunk_builder_threads": 0,
+            "chunk_build_defer_mode": "ALWAYS",
+            "animate_only_visible_textures": True,
+            "use_entity_culling": True,
+            "use_fog_occlusion": True,
+            "use_block_face_culling": True,
+            "use_no_error_g_l_context": True,
+            "quad_splitting_mode": "SAFE",
+        },
+        "notifications": {
+            "has_cleared_donation_button": False,
+            "has_seen_donation_prompt": False,
+        },
+        "debug": {
+            "terrain_sorting_enabled": True,
+        },
+    })
+
+    # Sodium Extra : nuages rapprochés, éclaboussures pluie coupées, HUD debug stable
+    write_json("config/sodium-extra-options.json", {
+        "animation_settings": {
+            "animation": True,
+            "water": True,
+            "lava": True,
+            "fire": True,
+            "portal": True,
+            "block_animations": True,
+            "sculk_sensor": True,
+        },
+        "particle_settings": {
+            "particles": True,
+            "rain_splash": False,
+            "block_break": True,
+            "block_breaking": True,
+            "other": {},
+        },
+        "detail_settings": {
+            "sky": True,
+            "sun": True,
+            "moon": True,
+            "stars": True,
+            "rain_snow": True,
+            "biome_colors": True,
+            "sky_colors": True,
+        },
+        "render_settings": {
+            "fog_settings": {
+                "advanced": False,
+                "multi_dimension_fog_control": False,
+                "atmospheric": {
+                    "distance_chunks": 0,
+                    "start_percent": 100,
+                    "shape_mode": "VANILLA",
+                    "cloud_fog_percent": 100,
+                },
+                "dimension_overrides": {},
+                "protected_gameplay": {
+                    "enabled_when_allowed": False,
+                    "blindness_distance_blocks": 0,
+                    "darkness_distance_blocks": 0,
+                    "lava_distance_blocks": 0,
+                    "powder_snow_distance_blocks": 0,
+                    "water_distance_blocks": 0,
+                },
+            },
+            "light_updates": True,
+            "item_frame": True,
+            "armor_stand": True,
+            "painting": True,
+            "piston": True,
+            "beacon_beam": True,
+            "limit_beacon_beam_height": False,
+            "enchanting_table_book": True,
+            "item_frame_name_tag": True,
+            "player_name_tag": True,
+        },
+        "extra_settings": {
+            "overlay_corner": "TOP_LEFT",
+            "text_contrast": "NONE",
+            "show_fps": False,
+            "show_f_p_s_extended": True,
+            "show_coords": False,
+            "reduce_resolution_on_mac": False,
+            "wayland_fullscreen_resolution": False,
+            "wayland_fullscreen_resolution_recovery_pending": False,
+            "use_adaptive_sync": False,
+            "cloud_height_override": False,
+            "cloud_height": 192,
+            "cloud_distance": 64,
+            "toasts": True,
+            "advancement_toast": True,
+            "recipe_toast": True,
+            "system_toast": True,
+            "tutorial_toast": True,
+            "instant_sneak": False,
+            "prevent_shaders": False,
+            "panini_projection": False,
+            "panini_projection_strength": 25,
+            "panini_projection_quality": 150,
+            "steady_debug_hud": True,
+            "steady_debug_hud_refresh_interval": 1,
+        },
+    })
+
+    # MoreCulling : culling agressif des feuilles (énorme gain avec Tree Giant & Pam's HC2 Trees)
+    write("config/moreculling.toml", "\n".join([
+        "version = 1",
+        "enableSodiumMenu = true",
+        "cloudCulling = true",
+        "signTextCulling = true",
+        "rainCulling = true",
+        "dontCull = []",
+        "useBlockStateCulling = true",
+        "useCustomItemFrameRenderer = true",
+        "itemFrameMapCulling = true",
+        "useItemFrameLOD = true",
+        "itemFrameLODRange = 12",
+        "useItemFrame3FaceCulling = true",
+        "itemFrame3FaceCullingRange = 2.0",
+        "paintingCulling = true",
+        'leavesCullingMode = "DEPTH"',
+        "leavesCullingAmount = 2",
+        "includeMangroveRoots = false",
+        "endGatewayCulling = false",
+        "beaconBeamCulling = true",
+        "useOnModdedBlocksByDefault = true",
+        "",
+        "[modCompatibility]",
+        "minecraft = true",
+        "",
+    ]))
+
+    # Particle Rain : réduit nettement le nombre de particules de pluie/neige sur PC modestes
+    write_json("config/particlerain/config.json", {
+        "configVersion": 8,
+        "perf": {
+            "particleAmount": 400,
+            "particleStormDensity": 1.0,
+            "particleDistance": 12,
+            "surfaceRange": 64,
+        },
+        "sound": {
+            "rainVolume": 0.2,
+            "snowVolume": 0.1,
+            "windVolume": 0.1,
+        },
+        "wind": {
+            "strength": 0.03,
+            "gustFrequency": 0.15,
+            "modulationSpeed": 0.1,
+            "yLevelAdjustment": True,
+        },
+        "compat": {
+            "renderDefaultRain": False,
+            "renderDefaultSnow": False,
+            "doDefaultSplashing": False,
+            "waterTint": True,
+            "tintMix": 0.6,
+            "dontTintWithShaders": True,
+            "crossBiomeBorder": False,
+            "useHeightmapTemp": True,
+            "weatherIgnoreBlocks": {
+                "entries": ["#minecraft:fences", "#minecraft:all_signs", "minecraft:barrier"],
+                "isWhitelist": True,
+            },
+            "doSpawnHeightLimit": False,
+            "spawnHeightLimit": 0,
+            "rippleRes": 8,
+            "rippleUsePackRes": True,
+        },
+    })
+
+    # Falling Leaves Plus : moins de feuilles qui tombent, durée réduite, pas de collision visuelle lourde
+    write("config/fallingleavesplus-client.toml", "\n".join([
+        "[vanilla]",
+        "\tswirl_around = true",
+        "\twind_strength = 10.0",
+        "\tflow_away = false",
+        "\tleaf_size = 2.0",
+        "\tinitial_falling_speed = 0.021",
+        "\tgravity_multiplier = 0.07",
+        "",
+        "[additional]",
+        "\tlifetime_in_seconds = 8",
+        "\twind_direction = 0.0",
+        "\tthunderstorm_amplifier = 1.5",
+        "\tcollide_with_visual_shapes = false",
+        "\train_amplifier = 1.0",
+        '\tdecay_on_ground_mode = "IMMEDIATE"',
+        "",
+        "[general]",
+        "\tleaf_particle_chance = 0.004",
+        "\tspawn_snowflakes = true",
+        '\tsnow_flakes_spawning_blocks = ["minecraft:snow"]',
+        "\tblock_particles = false",
+        '\tdefault_leaves_blocks = ["#minecraft:leaves"]',
+        "",
+    ]))
+
+    # Wakes : sillages d'eau plus légers (résolution 8, pas de particules extra, simulation allégée)
+    write("config/wakes-client.toml", "\n".join([
+        "disableMod = false",
+        "pickBoat = true",
+        'fluidWhitelist = ["minecraft:water", "minecraft:flowing_water", "tfc:salt_water", "tfc:spring_water", "tfc:river_water"]',
+        "mobBlacklist = []",
+        'wakeResolution = "EIGHT"',
+        "wakeOpacity = 1.0",
+        "blendStrength = 0.5",
+        "firstPersonSplashPlane = false",
+        "spawnParticles = false",
+        "shaderLightPassthrough = 0.5",
+        "shaderWaterHeightOffset = 0.0",
+        "wakeColorIntervals = [0.05, 0.15, 0.2, 0.35, 0.52, 0.6, 0.7, 0.9]",
+        'wakeColors = ["#00000000", "#289399a6", "#649ea5b0", "#b4c4cad1", "#00000000", "#b4c4cad1", "#ffffffff", "#b4c4cad1", "#649ea5b0"]',
+        "debugColors = false",
+        "drawDebugBoxes = false",
+        "showDebugInfo = false",
+        "floodFillDistance = 1",
+        "floodFillTickDelay = 3",
+        'renderType = "AUTO"',
+        "",
+        "[spawningRules]",
+        '\tboatSpawning = "SIMULATION_AND_PLANES"',
+        '\tplayerSpawning = "ONLY_SIMULATION"',
+        '\totherPlayersSpawning = "ONLY_SIMULATION"',
+        '\tmobSpawning = "ONLY_SIMULATION"',
+        '\titemSpawning = "ONLY_SIMULATION"',
+        '\tfishingBobberSpawning = "ONLY_SIMULATION"',
+        "",
+        "[wakeBehavior]",
+        "\twavePropagationFactor = 0.95",
+        "\twaveDecayFactor = 0.5",
+        "\tinitialStrength = 20",
+        "\tpaddleStrength = 100",
+        "\tsplashStrength = 100",
+        "",
+        "[splashPlane]",
+        "\tsplashPlaneWidth = 2.0",
+        "\tsplashPlaneHeight = 1.5",
+        "\tsplashPlaneDepth = 3.0",
+        "\tsplashPlaneOffset = 0.0",
+        "\tsplashPlaneGap = 1.0",
+        "\tsplashPlaneResolution = 5",
+        "\tmaxSplashPlaneVelocity = 0.5",
+        "\tsplashPlaneScale = 0.8",
+        "",
+    ]))
+
+    # Flywheel (Create) : éclairage trilinéaire plus léger que SMOOTH sans shaders
+    write("config/flywheel-client.toml", "\n".join([
+        'backend = "DEFAULT"',
+        "limitUpdates = true",
+        "workerThreads = -1",
+        "",
+        "[flw_backends]",
+        '\tlightSmoothness = "TRI_LINEAR"',
         "",
     ]))
 
@@ -1116,20 +1390,22 @@ def build_configs() -> None:
         "",
     ]))
 
-    # Options par défaut optimisées (appliquées aux nouvelles installations et migrées une fois
-    # sur les installations v1.0.0 ; les réglages personnalisés ensuite sont préservés).
+    # Options par défaut très optimisées pour PC modestes (profil v3 : appliquées aux nouvelles
+    # installations et migrées une fois sur v1.0–v1.5.0 ; les réglages personnalisés ensuite restent intacts).
     write("defaultoptions/options.txt", "\n".join([
         "lang:fr_fr",
-        "renderDistance:10",
-        "simulationDistance:8",
-        "entityDistanceScaling:0.75",
+        "renderDistance:8",
+        "simulationDistance:6",
+        "entityDistanceScaling:0.5",
+        "entityShadows:false",
         "particles:1",
-        "graphicsMode:1",
+        "graphicsMode:0",
         "maxFps:120",
         "enableVsync:true",
-        "mipmapLevels:4",
-        "biomeBlendRadius:2",
-        "renderClouds:true",
+        "mipmapLevels:2",
+        "biomeBlendRadius:0",
+        'renderClouds:"fast"',
+        "ao:true",
         "fullscreen:false",
         "pauseOnLostFocus:false",
         "autoJump:false",
@@ -1552,7 +1828,7 @@ def build_questlog() -> None:
 def main() -> None:
     # Nettoie uniquement ce que ce script génère (pas les shaderpacks / Fresh Animations)
     for rel in ["config/paxi/datapacks/atelier_compat", "config/paxi/resourcepacks/AtelierFrancais",
-                "config/sereneseasons", "config/thirst", "config/questlog", "defaultoptions"]:
+                "config/sereneseasons", "config/thirst", "config/questlog", "config/particlerain", "defaultoptions"]:
         p = OV / rel
         if p.exists():
             shutil.rmtree(p)

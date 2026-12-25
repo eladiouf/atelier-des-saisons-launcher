@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Version du pack** | 1.5.0 |
+| **Version du pack** | 1.5.1 |
 | **Minecraft** | 1.21.1 |
 | **Loader** | NeoForge 21.1.268 |
 | **Java** | Java 21 (64 bits) |
@@ -40,10 +40,16 @@ L'installateur s'occupe de tout :
 
 ### Tu as déjà installé Atelier des Saisons ?
 
-- **Depuis v1.0.0–v1.4.1** : relance simplement le **nouveau Setup v1.5.0** : il met à jour l'application et le pack (**3 nouveaux mods : TreeChop, Tree Giant, Pam's HC2 Trees**, **203 mods** au total) et **conserve ton compte, tes sauvegardes, tes réglages, Java et Freesm**.
+- **Depuis v1.0.0–v1.5.0** : relance simplement le **nouveau Setup v1.5.1** : il met à jour l'application et le pack (profil graphique très optimisé pour PC modestes, **shaders désactivés par défaut**) et **conserve ton compte, tes sauvegardes, tes réglages personnalisés, Java et Freesm**.
 - **Ensuite** : le raccourci **Atelier des Saisons** lance l'application qui vérifie et applique automatiquement les mises à jour du pack (delta : seuls les fichiers manquants ou modifiés sont téléchargés), puis lance le jeu.
 
 ---
+
+## Nouveautés v1.5.1 — Profil graphique PC modestes
+
+- **Shaders désactivés par défaut** (`config/iris.properties` : `enableShaders=false`, `shaderPack=I Like Vanilla v1.5.0b.zip`, `maxShadowRenderDistance=12`) ; les joueurs avec un bon PC peuvent les activer en jeu avec **K** (ou choisir *Complementary Reimagined* avec **O**).
+- **Options par défaut très optimisées (profil v3)** : distance de rendu **8**, simulation **6**, entités **0,5**, ombres d'entités coupées, graphismes **Rapides**, nuages **Rapides**, mipmaps **2**, flou de biome **0** (migration unique automatique depuis v1.0–v1.5.0).
+- **Configs mods allégées** : **Sodium** (`FAST` pluie/feuilles, vignette coupée, `cpu_render_ahead_limit: 2`), **Sodium Extra** (`rain_splash: false`, `cloud_distance: 64`), **MoreCulling** (`leavesCullingMode = "DEPTH"`), **Particle Rain** (`400` particules au lieu de `1500`), **Falling Leaves Plus** (taux réduit, disparition immédiate au sol), **Wakes** (résolution `EIGHT`, sans particules), **Flywheel** (`TRI_LINEAR`).
 
 ## Nouveautés v1.5.0 — Forêts & Vergers
 
