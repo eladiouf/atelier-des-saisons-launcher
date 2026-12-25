@@ -250,6 +250,57 @@ def build_french_pack() -> None:
     build_handson_fr(base)
     build_thirst_canteen_fr(base)
     build_questlog_fr(base)
+    build_v14_fr(base)
+
+
+def build_v14_fr(base: str) -> None:
+    """Traductions françaises complètes des nouveaux mods v1.4.0 sans fr_fr (Fish 'N' Ships, Visual Workbench)."""
+    woods = {
+        "acacia": "en acacia",
+        "birch": "en bouleau",
+        "cherry": "en cerisier",
+        "dark_oak": "en chêne noir",
+        "jungle": "en acajou",
+        "mangrove": "en palétuvier",
+        "oak": "en chêne",
+        "spruce": "en sapin",
+        "bamboo": "en bambou",
+        "driftwood": "en bois flotté",
+        "crimson": "carmin",
+        "warped": "biscornu",
+    }
+    kinds = {
+        "boat": "Bateau",
+        "boat_with_chest": "Bateau de stockage",
+        "canoe": "Canoë",
+        "canoe_with_chest": "Canoë avec coffre",
+        "canoe_with_double_chest": "Canoë avec double coffre",
+        "dinghy": "Canot",
+        "dinghy_with_chest": "Canot avec coffre",
+        "raft": "Radeau",
+        "sailboat": "Voilier",
+        "sailboat_with_chest": "Voilier avec coffre",
+        "supply_raft": "Radeau de ravitaillement",
+        "ship": "Navire de pêche",
+    }
+    fns: dict[str, str] = {
+        "itemGroup.fish_n_ships.main": "Navigation & pêche (Fish 'N' Ships)",
+        "item.fish_n_ships.icebreaker": "Brise-glace",
+        "item.fish_n_ships.ship": "Navire de pêche",
+        "item.fish_n_ships.trawling_net": "Filet de chalut",
+    }
+    for k, label in kinds.items():
+        fns[f"entity.fish_n_ships.{k}"] = label
+        fns[f"item.fish_n_ships.{k}_spawn_egg"] = f"Œuf de {label.lower()}"
+    for w, wlabel in woods.items():
+        for k, label in kinds.items():
+            if k == "ship":
+                continue
+            fns[f"item.fish_n_ships.{w}_{k}"] = f"{label} {wlabel}"
+    write_json(f"{base}/assets/fish_n_ships/lang/fr_fr.json", fns)
+    write_json(f"{base}/assets/visualworkbench/lang/fr_fr.json", {
+        "tag.block.visualworkbench.unaltered_workbenches": "Établis non modifiés",
+    })
 
 
 def build_thirst_canteen_fr(base: str) -> None:
@@ -875,6 +926,24 @@ def build_configs() -> None:
         "advancedItemTooltips:false",
         "skipMultiplayerWarning:true",
         "joinedFirstServer:false",
+        # Raccourcis par défaut sans conflit (appliqués aux nouvelles installations)
+        "key_key.sophisticatedbackpacks.open_backpack:key.keyboard.b",
+        "key_key.deeperdarker.boost:key.keyboard.unknown",
+        "key_key.deeperdarker.transmit:key.keyboard.unknown",
+        "key_gui.xaero_open_map:key.keyboard.m",
+        "key_gui.xaero_new_waypoint:key.keyboard.j",
+        "key_key.voice_chat:key.keyboard.v",
+        "key_key.mute_microphone:key.keyboard.n",
+        "key_key.disable_voice_chat:key.keyboard.unknown",
+        "key_key.veinminer_client.hold:key.keyboard.grave.accent",
+        "key_key.veinminer_client.config:key.keyboard.unknown",
+        "key_iris.keybind.shaderPackSelection:key.keyboard.o",
+        "key_iris.keybind.reload:key.keyboard.f8",
+        "key_key.createrailwaysnavigator.route_overlay_options:key.keyboard.unknown",
+        "key_key.saveToolbarActivator:key.keyboard.unknown",
+        "key_supplementaries.keybind.quiver:key.keyboard.unknown",
+        "key_key.simplytooltips.cycle_tab:key.keyboard.unknown",
+        "key_key.simplytooltips.capture_gif:key.keyboard.unknown",
         "",
     ]))
 
@@ -890,6 +959,7 @@ def build_questlog() -> None:
         ("create", "L'engrenage Create", "create:cogwheel", 5, False),
         ("magie", "Apprenti sorcier", "irons_spellbooks:copper_spell_book", 6, False),
         ("au_dela", "Au-delà", "minecraft:ender_eye", 7, False),
+        ("navigation", "Navigation & stockage", "smallships:oak_cog", 8, False),
     ]
     for cid, name, icon, order, is_default in chapters:
         write_json(f"config/questlog/chapters/{cid}.json", {
@@ -1218,6 +1288,43 @@ def build_questlog() -> None:
           "Célébrez votre arrivée dans l'End en préparant une tarte de chorus d'Ender's Delight !",
           [obj_craft("endersdelight:chorus_pie", "Préparer une tarte de chorus")],
           [rew_xp(90), rew_item("minecraft:golden_apple", 2)], [req_quest("x05_end")])
+
+    # ---------------------------------------------------------------- Chapitre 9 : Navigation & stockage (8)
+    quest("n01_canoe", "navigation", 1, "Première embarcation", "fish_n_ships:oak_canoe",
+          "Fish 'N' Ships enrichit les rivières et océans avec des canoës, radeaux, voiliers et navires de pêche. Fabriquez un canoë pour longer les côtes !",
+          [obj_craft("fish_n_ships:oak_canoe", "Fabriquer un canoë en chêne")],
+          [rew_xp(20), rew_item("fish_n_ships:trawling_net", 1)])
+    quest("n02_voilier", "navigation", 2, "Hisser la grand-voile", "fish_n_ships:oak_sailboat",
+          "Passez au voilier pour traverser plus rapidement les grands océans avec un ami.",
+          [obj_craft("fish_n_ships:oak_sailboat", "Fabriquer un voilier en chêne")],
+          [rew_xp(35)], [req_quest("n01_canoe")])
+    quest("n03_coggue", "navigation", 3, "Cap sur le large", "smallships:oak_cog",
+          "Small Ships ajoute de vrais navires vanilla+ avec voiles orientables, cales et canons ! Construisez votre première coggue.",
+          [obj_craft("smallships:oak_cog", "Fabriquer une coggue en chêne")],
+          [rew_xp(50), rew_item("smallships:cannon_ball", 8)], [req_quest("n02_voilier")])
+    quest("n04_drakkar", "navigation", 4, "Flotte d'expédition", "smallships:oak_drakkar",
+          "Assemblez un drakkar rapide (ou équipez un canon !) pour vos raids côtiers et vos grandes traversées.",
+          [obj_craft("smallships:oak_drakkar", "Fabriquer un drakkar en chêne")],
+          [rew_xp(65), rew_item("smallships:cotton_sails", 1)], [req_quest("n03_coggue")])
+    quest("n05_coffres", "navigation", 5, "Stockage évolutif", "sophisticatedstorage:barrel",
+          "Sophisticated Storage permet d'améliorer vos coffres et tonneaux (fer, or, diamant) et d'y ajouter des modules comme dans vos sacs à dos.",
+          [obj_craft("sophisticatedstorage:barrel", "Fabriquer un tonneau évolutif")],
+          [rew_xp(25), rew_item("sophisticatedstorage:basic_to_iron_tier_upgrade", 1)])
+    quest("n06_terminal", "navigation", 6, "Terminal de l'Atelier", "toms_storage:storage_terminal",
+          "Reliez tous vos coffres adjacents avec un connecteur d'inventaire et posez un terminal Tom's Simple Storage pour retrouver n'importe quel ingrédient en une seconde !",
+          [
+              obj_craft("toms_storage:inventory_connector", "Fabriquer un connecteur d'inventaire"),
+              obj_craft("toms_storage:storage_terminal", "Fabriquer un terminal de stockage"),
+          ],
+          [rew_xp(45)], [req_quest("n05_coffres")])
+    quest("n07_enchants", "navigation", 7, "Usine à enchantements", "create_enchantment_industry:blaze_enchanter",
+          "Create: Enchantment Industry automatise l'XP liquide, les livres enchantés et la copie d'enchantements : idéal avec Iron's Spells !",
+          [obj_craft("create_enchantment_industry:blaze_enchanter", "Fabriquer un enchanteur Blaze")],
+          [rew_xp(60)])
+    quest("n08_decoupe", "navigation", 8, "Chef automatisé", "sliceanddice:slicer",
+          "Associez le trancheur (Slicer) de Create: Slice & Dice à votre chaîne Farmer's Delight pour préparer vos ingrédients automatiquement.",
+          [obj_craft("sliceanddice:slicer", "Fabriquer un trancheur Create")],
+          [rew_xp(45)])
 
 
 def main() -> None:

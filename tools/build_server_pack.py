@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Construit le pack serveur Atelier des Saisons (NeoForge 1.21.1).
 
-Produit dist/AtelierDesSaisons-Server-v1.3.0.zip contenant :
+Produit dist/AtelierDesSaisons-Server-v1.4.0.zip contenant :
   - mods/ (mods serveur uniquement ; Athena et Simply Tooltips sont conservés car requis par Chipped / Simply Swords ; ServerCore et Chunky sont ajoutés depuis pack_stage/server_only)
   - config/ (configs générées lors du test serveur + datapack atelier_compat + Serene Seasons + Thirst Was Reclaimed + Questlog « Parcours » + Simple Voice Chat)
   - server.properties, eula.txt, README-SERVEUR.md
@@ -18,17 +18,17 @@ ROOT = Path(__file__).resolve().parent.parent
 STAGE = ROOT / "build" / "server_pack"
 SERVER_TEST = ROOT / "build" / "server_test"
 DIST = ROOT / "dist"
-NAME = "AtelierDesSaisons-Server-v1.3.0.zip"
+NAME = "AtelierDesSaisons-Server-v1.4.0.zip"
 KEEP_ALWAYS = {
     "athena-neoforge-1.21.1-4.0.6.jar",
     "SimplyTooltips-neoforge-0.1.5.jar",
 }
 
-README_SERVEUR = """# Atelier des Saisons v1.3.0 — Pack serveur (NeoForge 1.21.1)
+README_SERVEUR = """# Atelier des Saisons v1.4.0 — Pack serveur (NeoForge 1.21.1)
 
-Ce pack contient tout ce qu'il faut pour héberger **Atelier des Saisons v1.3.0** sur un serveur dédié (VeryCloud ou autre) :
+Ce pack contient tout ce qu'il faut pour héberger **Atelier des Saisons v1.4.0** sur un serveur dédié (VeryCloud ou autre) :
 
-- `mods/` : mods côté serveur (les mods purement client — Iris, Sodium, EMF/ETF, animations, Traveler's Titles, Better Advancements, MoreCulling, BadOptimizations, Dynamic FPS, etc. — sont exclus ; Athena et Simply Tooltips sont conservés car requis par Chipped et Simply Swords ; Xaero's Minimap / World Map restent inclus mais n'ont aucun effet côté serveur ; ServerCore et Chunky sont ajoutés en plus pour la performance et la pré-génération) ;
+- `mods/` : mods côté serveur (les mods purement client — Iris, Sodium, EMF/ETF, animations, Traveler's Titles, Better Advancements, Controlling, Searchables, JEED, Chat Heads, MoreCulling, BadOptimizations, Dynamic FPS, etc. — sont exclus ; Athena et Simply Tooltips sont conservés car requis par Chipped et Simply Swords ; Xaero's Minimap / World Map restent inclus mais n'ont aucun effet côté serveur ; ServerCore et Chunky sont ajoutés en plus pour la performance et la pré-génération) ;
 - `config/` : configurations serveur, dont le datapack `config/paxi/datapacks/atelier_compat`, `config/sereneseasons/seasons.toml` (saisons de 15 jours), `config/thirst/common.toml` (soif modérée compatible Create), `config/questlog/` (Parcours de l'Atelier : 8 chapitres, 50 quêtes en français) et `config/voicechat/voicechat-server.properties` (Simple Voice Chat, port UDP 24454) ;
 - `server.properties` : exemple préconfiguré (comptes hors-ligne / Ely.by, `allow-flight=true` pour Create Aeronautics) ;
 - `eula.txt` : `eula=true` (à accepter) ;
@@ -72,7 +72,7 @@ Ce pack contient tout ce qu'il faut pour héberger **Atelier des Saisons v1.3.0*
    force_voice_chat=false
    ```
    - Laisse `voice_host` **vide** sauf si l'hébergeur impose une adresse/port différents ;
-   - La version du mod Simple Voice Chat doit être **2.6.22** côté serveur (celle fournie dans `mods/`) et côté joueurs (celle du pack client) ;
+   - La version du mod Simple Voice Chat doit être **2.6.28** côté serveur (celle fournie dans `mods/`) et côté joueurs (celle du pack client) ;
    - Aucun réglage vocal spécifique n'est nécessaire côté client : il se connecte automatiquement au serveur vocal.
 5. **Redémarre le serveur** (pas seulement `/reload`).
 6. Vérifie dans les logs du serveur :
@@ -105,7 +105,8 @@ Ce pack contient tout ce qu'il faut pour héberger **Atelier des Saisons v1.3.0*
 - **Saisons** : `config/sereneseasons/seasons.toml` est réglé sur 5 jours par sous-saison, soit **15 jours par saison** (60 jours par an). Modifiable si besoin.
 - **Soif & Create (v1.3.0)** : `Thirst Was Reclaimed` + `Thirst Canteen` sont réglés en mode **modéré** (`config/thirst/common.toml` : `thirstDepletionModifier = 0.85`, Nether ×2, boire à la main autorisé). Compatibilité Create active : Filtre à sable (pompe mécanique dessus/dessous), thé des bâtisseurs, brassage Brewin' & Chewin', et les deux recettes Create 6 (`terracotta_water_bowl`, `cactus`) corrigées dans `atelier_compat`.
 - **Magie & Cuisine (v1.3.0)** : Iron's Spells 'n Spellbooks (+ Curios, Iron's Lib) ainsi que 9 addons/mods culinaires (Cultural/Rustic/Ube's/My Nether's/Ender's/Expanded/More Delight, Brewin' and Chewin', Cooking for Blockheads) sont inclus côté serveur et client.
-- **Parcours (v1.3.0)** : Questlog charge `config/questlog/` (8 chapitres, 50 quêtes en français : Premiers pas, Eau pure & gourde, Saveurs de saison, Ferme & saisons, Compagnons, L'engrenage Create, Apprenti sorcier, Au-delà).
+- **Parcours (v1.4.0)** : Questlog charge `config/questlog/` (9 chapitres, 58 quêtes en français : Premiers pas, Eau pure & gourde, Saveurs de saison, Ferme & saisons, Compagnons, L'engrenage Create, Apprenti sorcier, Au-delà, Navigation & stockage).
+- **Finition, multijoueur & navigation (v1.4.0)** : **Polymorph** (conflits de recettes), **Lootr** (butin individuel par joueur), **Sophisticated Storage** + **Tom's Simple Storage**, **Open Parties and Claims** (équipes/claims intégrés à Xaero), **Leaves Be Gone**, **Cosmetic Armor Reworked Forked**, **Visual Workbench**, **Create: Slice & Dice**, **Create: Enchantment Industry**, **Artifacts**, **Small Ships** et **Fish 'N' Ships** (voiliers, canoës, radeaux, drakkars, navires de pêche). Simple Voice Chat mis à jour en **2.6.28**.
 - **Crops / météo / saisons** : les cultures Farmer's Delight et Let's Do poussent selon les tags fournis par les mods ; les tags `atelier_compat` ajoutent les ponts d'ingrédients.
 - Le pack serveur a été testé : démarrage OK, datapack `atelier_compat` chargé, `/reload` OK, `/questlog reload` OK, recettes et advancements chargés sans erreur de tag.
 - **Monde** : Terralith + Tectonic (version compatible Terralith incluse) + Oh The Biomes We've Gone + Geophilic + Terralith: ReStoned + Incendium (Nether) + Nullscape (End) + structures YUNG's (dont Nether Fortresses, Ocean Monuments, Jungle Temples, Witch Huts), Towns and Towers, Structory, Explorify.
@@ -167,7 +168,7 @@ def main() -> None:
     vc = STAGE / "config" / "voicechat" / "voicechat-server.properties"
     if not vc.is_file():
         vc.parent.mkdir(parents=True, exist_ok=True)
-        vc.write_text("# Généré par Simple Voice Chat 2.6.22\nport=24454\nbind_address=\nmax_voice_distance=48.0\nwhisper_distance=24.0\nenable_groups=true\nforce_voice_chat=false\n", encoding="utf-8")
+        vc.write_text("# Généré par Simple Voice Chat 2.6.28\nport=24454\nbind_address=\nmax_voice_distance=48.0\nwhisper_distance=24.0\nenable_groups=true\nforce_voice_chat=false\n", encoding="utf-8")
     else:
         txt = vc.read_text(encoding="utf-8")
         lines = []

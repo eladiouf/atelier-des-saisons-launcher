@@ -1,19 +1,19 @@
 {
  "schema": 1,
  "name": "Atelier des Saisons",
- "pack_version": "1.3.0",
+ "pack_version": "1.4.0",
  "minecraft": "1.21.1",
  "loader": "neoforge-21.1.268",
- "generated_at": "2026-12-25T11:40:04+00:00",
+ "generated_at": "2026-12-25T12:16:02+00:00",
  "repo": "eladiouf/atelier-des-saisons-launcher",
  "release": "pack-v1",
  "bundle": {
   "path": "overrides",
-  "asset": "ads_overrides_ec7f8880bcfb.zip",
-  "size": 1451389,
-  "sha256": "ec7f8880bcfb5f22b6979ec7a6a3403a86485488cb66a5bc1232e1ba4b69f3e9",
-  "files": 104,
-  "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_overrides_ec7f8880bcfb.zip"
+  "asset": "ads_overrides_5a553c6cbabe.zip",
+  "size": 1458003,
+  "sha256": "5a553c6cbabeeae37cca327473badeeb3503ba8d226f7f07bfe3ada3f1b4c660",
+  "files": 115,
+  "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_overrides_5a553c6cbabe.zip"
  },
  "files": [
   {
@@ -64,6 +64,13 @@
    "sha256": "aa558d884c9d35399bf5471e042d6be30c32e4a1cf0a5d06a4480ad49dba3ac0",
    "asset": "ads_0007_architectury-13.0.12-neoforge.jar",
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0007_architectury-13.0.12-neoforge.jar"
+  },
+  {
+   "path": "mods/artifacts-neoforge-13.2.5.jar",
+   "size": 1086922,
+   "sha256": "e36a929420a0a616abdb28f5bbbdb866a426aa3bb78d1b39bc1183927c101ce6",
+   "asset": "ads_0190_artifacts-neoforge-13.2.5.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0190_artifacts-neoforge-13.2.5.jar"
   },
   {
    "path": "mods/athena-neoforge-1.21.1-4.0.6.jar",
@@ -129,6 +136,13 @@
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0013_carryon-neoforge-1.21.1-2.2.8.jar"
   },
   {
+   "path": "mods/chat_heads-0.15.7-neoforge-1.21.jar",
+   "size": 91948,
+   "sha256": "02e10437ceeed34e14e0efe206204658e4b8aa8ee7df10f2a9e28ac20f1b0391",
+   "asset": "ads_0191_chat_heads-0.15.7-neoforge-1.21.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0191_chat_heads-0.15.7-neoforge-1.21.jar"
+  },
+  {
    "path": "mods/chefsdelight-1.0.6.jar",
    "size": 98747,
    "sha256": "e89ccae883669019178c4c157489dff68382e6f9001b8067f1cee06b5b8b4ba2",
@@ -185,6 +199,13 @@
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0022_constructionwand-kots-1.21.1-2.16.13.jar"
   },
   {
+   "path": "mods/Controlling-neoforge-1.21.1-19.0.7.jar",
+   "size": 77540,
+   "sha256": "369bbadd4b389884dcbe84f3d9fb0133167af9bc9b37d6912f44d35c9bb62aef",
+   "asset": "ads_0192_Controlling-neoforge-1.21.1-19.0.7.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0192_Controlling-neoforge-1.21.1-19.0.7.jar"
+  },
+  {
    "path": "mods/cookingforblockheads-neoforge-1.21.1-21.1.26.jar",
    "size": 1270630,
    "sha256": "f2be023cfc4e05d743047789a2c865a55c4b0651f01537babf0f4fb279936064",
@@ -213,6 +234,13 @@
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0024_corpse-neoforge-1.21.1-1.1.22.jar"
   },
   {
+   "path": "mods/cosmeticarmorreworkedforked-neoforge-1.21.1-0.0.4.jar",
+   "size": 99299,
+   "sha256": "770752f39e4e67d8c116b389e60db5b1a496107f9be8386e5eb83d05a817e207",
+   "asset": "ads_0193_cosmeticarmorreworkedforked-neoforge-1.21.1-0.0.4.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0193_cosmeticarmorreworkedforked-neoforge-1.21.1-0.0.4.jar"
+  },
+  {
    "path": "mods/cozys-improved-cats-2.3-neoforge-1.21.1.jar",
    "size": 2223442,
    "sha256": "af01cec1eae55b0a4cd7afe2b9886bc77eb94c0a93e9cec5bc441ce212c7947e",
@@ -239,6 +267,13 @@
    "sha256": "5b9ad4df5b53a6c2450f52dfacd58ad51d77ca5ca562547aeec7601c9f9ec192",
    "asset": "ads_0027_create-central-kitchen-2.6.2b.jar",
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0027_create-central-kitchen-2.6.2b.jar"
+  },
+  {
+   "path": "mods/create-enchantment-industry-2.4.2.jar",
+   "size": 1283517,
+   "sha256": "81f192bb53888e01f87a82eaac2f261c93715f2221dbcf5d8a8d414f912f75ef",
+   "asset": "ads_0194_create-enchantment-industry-2.4.2.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0194_create-enchantment-industry-2.4.2.jar"
   },
   {
    "path": "mods/create-integrated-farming-1.4.5.jar",
@@ -444,6 +479,13 @@
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0048_ferritecore-7.0.3-neoforge.jar"
   },
   {
+   "path": "mods/fish_n_ships-neoforge-1.21.1-1.1.2.jar",
+   "size": 1399606,
+   "sha256": "b4c043edbdb8b07a2dfae2f40198f3615a6ccc3bc390a66e40bbdc91ee35a4ec",
+   "asset": "ads_0195_fish_n_ships-neoforge-1.21.1-1.1.2.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0195_fish_n_ships-neoforge-1.21.1-1.1.2.jar"
+  },
+  {
    "path": "mods/fragmentum-5.4.0+1.21.1-neoforge.jar",
    "size": 7815344,
    "sha256": "fb7e1b28d54fda52c62df2a7c050e772030d7c75663d1679371deb0a860d3c1f",
@@ -619,6 +661,13 @@
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0067_JadeAddons-1.21.1-NeoForge-6.1.2.jar"
   },
   {
+   "path": "mods/jeed-1.21-2.3.6-neoforge.jar",
+   "size": 166848,
+   "sha256": "5b31eaada6fd284455243897f9e6a679a760986b53c34afe1d8b48d3a53a3293",
+   "asset": "ads_0196_jeed-1.21-2.3.6-neoforge.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0196_jeed-1.21-2.3.6-neoforge.jar"
+  },
+  {
    "path": "mods/jei-1.21.1-neoforge-19.76.1.484.jar",
    "size": 7104181,
    "sha256": "792672a26e6f301916d2e234ca90311a3d9bc4ca2681fb2e4b967b07a97f0554",
@@ -645,6 +694,13 @@
    "sha256": "49f3e5e89f1ec0cfe8e7129df120a225ec09348f33192e4784997697bcb360a2",
    "asset": "ads_0071_KotlinLangForge-2.22.0-k2.5.0-3.0_neoforge.jar",
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0071_KotlinLangForge-2.22.0-k2.5.0-3.0_neoforge.jar"
+  },
+  {
+   "path": "mods/LeavesBeGone-v21.1.1-1.21.1-NeoForge.jar",
+   "size": 55937,
+   "sha256": "ea85ad07672f7c2199c28fe58a80c354ef2f2c60bfb0315e3730c344068526e0",
+   "asset": "ads_0197_LeavesBeGone-v21.1.1-1.21.1-NeoForge.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0197_LeavesBeGone-v21.1.1-1.21.1-NeoForge.jar"
   },
   {
    "path": "mods/letsdo-bakery-neoforge-2.1.12.jar",
@@ -715,6 +771,13 @@
    "sha256": "e0da669fa5facc61a09b9b7bae21b322993de1fcd1eb05787adffb7309598cca",
    "asset": "ads_0079_lithostitched-1.8.1-neoforge-21.1.jar",
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0079_lithostitched-1.8.1-neoforge-21.1.jar"
+  },
+  {
+   "path": "mods/lootr-neoforge-1.21.1-1.11.38.128.jar",
+   "size": 1177461,
+   "sha256": "88d46dc29d9f269ece5d1887113ae82bf5612200627adc80c7d504c64dcc404d",
+   "asset": "ads_0198_lootr-neoforge-1.21.1-1.11.38.128.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0198_lootr-neoforge-1.21.1-1.11.38.128.jar"
   },
   {
    "path": "mods/mcw-bridges-3.1.2-mc1.21.1neoforge.jar",
@@ -878,6 +941,13 @@
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0151_Oh-The-Trees-Youll-Grow-neoforge-1.21.1-5.3.6.jar"
   },
   {
+   "path": "mods/open-parties-and-claims-neoforge-1.21.1-0.34.1.jar",
+   "size": 2051671,
+   "sha256": "55891dca028337ede5ac540aff8362ecf946c3e00ca39818485eed7636298f96",
+   "asset": "ads_0199_open-parties-and-claims-neoforge-1.21.1-0.34.1.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0199_open-parties-and-claims-neoforge-1.21.1-0.34.1.jar"
+  },
+  {
    "path": "mods/particlerain-4.0.5+1.21.1-neoforge.jar",
    "size": 626924,
    "sha256": "ca265f049e0ee3624c00afb7a2f7d673c2e2723c87f7751e0209512948e90b2a",
@@ -911,6 +981,13 @@
    "sha256": "dbe5de45f5cd60c0e5e47af14e6d564534a98456e973cf670cb881f6938eee92",
    "asset": "ads_0099_player-animation-lib-forge-2.0.4_1.21.1.jar",
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0099_player-animation-lib-forge-2.0.4_1.21.1.jar"
+  },
+  {
+   "path": "mods/polymorph-neoforge-1.1.0+1.21.1.jar",
+   "size": 174972,
+   "sha256": "bec8118978adeb052de9c4eaf9a595830621d82515a764f32f9c8a4dd52ab94b",
+   "asset": "ads_0200_polymorph-neoforge-1.1.0_1.21.1.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0200_polymorph-neoforge-1.1.0_1.21.1.jar"
   },
   {
    "path": "mods/PresenceFootsteps-1.21.1-1.12.0-beta.1-1.21NeoForge.jar",
@@ -976,6 +1053,13 @@
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0106_sable-neoforge-1.21.1-2.0.7.jar"
   },
   {
+   "path": "mods/Searchables-neoforge-1.21.1-1.0.2.jar",
+   "size": 77326,
+   "sha256": "ca193f0c69033d8f709f9e073a7c1ef4ea46714e5c2f94eb23ace12781c6aa68",
+   "asset": "ads_0201_Searchables-neoforge-1.21.1-1.0.2.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0201_Searchables-neoforge-1.21.1-1.0.2.jar"
+  },
+  {
    "path": "mods/SereneSeasons-neoforge-1.21.1-10.1.0.9.jar",
    "size": 163020,
    "sha256": "ce8cf6bd31f70b794fe97d88b4cd2beb45f83387fe20c8dcf39c92121ccaa723",
@@ -1004,6 +1088,20 @@
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0110_skinlayers3d-neoforge-1.12.0-mc1.21.1.jar"
   },
   {
+   "path": "mods/sliceanddice-4.3.4-neoforge.jar",
+   "size": 1356389,
+   "sha256": "b3982e89611761d7f1cdce90794cd88498a2c9e1447d8a1aba33ed831f3c9201",
+   "asset": "ads_0202_sliceanddice-4.3.4-neoforge.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0202_sliceanddice-4.3.4-neoforge.jar"
+  },
+  {
+   "path": "mods/smallships-neoforge-1.21.1-2.0.2.jar",
+   "size": 2815793,
+   "sha256": "aed11c65cd44a62309f52528727f83d05f74cced5cd93951692972273c340796",
+   "asset": "ads_0203_smallships-neoforge-1.21.1-2.0.2.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0203_smallships-neoforge-1.21.1-2.0.2.jar"
+  },
+  {
    "path": "mods/sodium-extra-neoforge-0.9.7+mc1.21.1.jar",
    "size": 483383,
    "sha256": "87813933edd3779fbce43784e855f464586ae876d3984290a106eb11dbdf41b8",
@@ -1030,6 +1128,13 @@
    "sha256": "08522c1ace45b8adaa87dabb0b7b98e921a213913d2ed689224bbf3cbcd2010f",
    "asset": "ads_0114_sophisticatedcore-1.21.1-1.5.52.2544.jar",
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0114_sophisticatedcore-1.21.1-1.5.52.2544.jar"
+  },
+  {
+   "path": "mods/sophisticatedstorage-1.21.1-1.6.31.2284.jar",
+   "size": 2120828,
+   "sha256": "5ceecedec6ba1c5f4890f3a24a84b883d1a47b08ea73cd63051948113a3f24ec",
+   "asset": "ads_0204_sophisticatedstorage-1.21.1-1.6.31.2284.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0204_sophisticatedstorage-1.21.1-1.6.31.2284.jar"
   },
   {
    "path": "mods/sound-physics-remastered-neoforge-1.21.1-1.5.5.jar",
@@ -1123,6 +1228,13 @@
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0187_ThirstWasReclaimed-1.21.1-3.1.0.jar"
   },
   {
+   "path": "mods/toms_storage-1.21-2.4.2.jar",
+   "size": 856803,
+   "sha256": "a703e28391b914298223a515238c8729007606f2f967a83b65b8d5cb39e0789d",
+   "asset": "ads_0205_toms_storage-1.21-2.4.2.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0205_toms_storage-1.21-2.4.2.jar"
+  },
+  {
    "path": "mods/TravelersTitles-1.21.1-NeoForge-5.1.3.jar",
    "size": 235345,
    "sha256": "f7d6811b58a432e4d7f0e80bfcc48210f7a8da251d1c3e528a73c26d0f2a56ed",
@@ -1186,11 +1298,18 @@
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0128_visuality-forge-3.0.0.jar"
   },
   {
-   "path": "mods/voicechat-neoforge-1.21.1-2.6.22.jar",
-   "size": 4918442,
-   "sha256": "63116a4d21bd57221482d971dd85822f7c723c210b60411670cdb0aa26873cac",
-   "asset": "ads_0129_voicechat-neoforge-1.21.1-2.6.22.jar",
-   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0129_voicechat-neoforge-1.21.1-2.6.22.jar"
+   "path": "mods/VisualWorkbench-v21.1.2-1.21.1-NeoForge.jar",
+   "size": 76670,
+   "sha256": "f9bea7865d57c0f32075fc1e8b760d048cf77513c8d93fa41c181ad190eb4449",
+   "asset": "ads_0206_VisualWorkbench-v21.1.2-1.21.1-NeoForge.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0206_VisualWorkbench-v21.1.2-1.21.1-NeoForge.jar"
+  },
+  {
+   "path": "mods/voicechat-neoforge-1.21.1-2.6.28.jar",
+   "size": 4936883,
+   "sha256": "319791595a51cc2d2b228cf7990532e563b364aae6536d8252399538924057ba",
+   "asset": "ads_0207_voicechat-neoforge-1.21.1-2.6.28.jar",
+   "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0207_voicechat-neoforge-1.21.1-2.6.28.jar"
   },
   {
    "path": "mods/wakes-1.21.1-NeoForge-1.4.2.jar",

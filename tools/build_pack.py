@@ -33,12 +33,14 @@ CATEGORIES: dict[str, list[str]] = {
         "create-railways-navigator", "create-aeronautics-transmission-linkage",
         "create-aeronautics-encased-fluid-pipes", "create-aeronautics-toolgun",
         "create-central-kitchen", "create-dragons-plus", "create-integrated-farming",
+        "slice-and-dice", "create-enchantment-industry",
     ],
+    "Navigation & bateaux": ["small-ships", "fish-n-ships"],
     "Saisons": ["serene-seasons"],
     "Soif & survie": ["thirst-was-reclaimed", "thirst-canteen"],
     "Hands-On & immersion": [
         "handson-vanilla", "handson-delight", "handson-furniture", "handson-letsdo",
-        "sound-physics-remastered", "ambientsounds", "pf-neoforge",
+        "visual-workbench", "sound-physics-remastered", "ambientsounds", "pf-neoforge",
         "presence-footsteps-x-sable", "falling-leaves-plus",
     ],
     "Agriculture & mobilier": [
@@ -59,7 +61,7 @@ CATEGORIES: dict[str, list[str]] = {
         "yungs-better-desert-temples", "yungs-better-nether-fortresses",
         "yungs-better-ocean-monuments", "yungs-better-jungle-temples",
         "yungs-better-witch-huts", "natures-compass", "explorers-compass",
-        "travelers-titles",
+        "travelers-titles", "artifacts",
     ],
     "Animaux & faune": [
         "naturalist", "critters-and-companions", "lets-do-wildernature",
@@ -69,7 +71,10 @@ CATEGORIES: dict[str, list[str]] = {
         "borninchaos", "mutant-monsters", "illager-invasion", "creeper-overhaul",
         "mowzies-mobs", "deeperdarker", "friends-and-foes-forge", "aquamirae",
     ],
-    "Gear & combat": ["simply-swords", "better-combat", "immersive-armors", "advanced-netherite"],
+    "Gear & combat": [
+        "simply-swords", "better-combat", "immersive-armors", "advanced-netherite",
+        "cosmetic-armor-reworked-forked",
+    ],
     "Magie": ["irons-spells-n-spellbooks"],
     "Mining": ["veinminer", "veinminer-client", "create-ore-excavation", "spelunkery"],
     "Building & déco": [
@@ -79,20 +84,22 @@ CATEGORIES: dict[str, list[str]] = {
     ],
     "Villages & quotidien": [
         "guard-villagers", "villagersplus", "villager-names-serilum",
-        "village-taverns", "bountiful", "chefs-delight",
+        "village-taverns", "bountiful", "chefs-delight", "open-parties-and-claims",
     ],
     "Parcours & quêtes": ["questlog"],
     "Visuel & voix": [
         "simple-voice-chat", "iris", "colorwheel", "aeronautics-hot-air-fix",
         "entity-model-features", "entitytexturefeatures", "3dskinlayers",
         "not-enough-animations", "particle-rain", "visuality-forge",
-        "wakes-reforged", "paxi",
+        "wakes-reforged", "paxi", "chat-heads",
     ],
     "Confort & performance": [
-        "jei", "jade", "jade-addons-forge", "appleskin", "mouse-tweaks", "better-advancements",
+        "jei", "jade", "jade-addons-forge", "just-enough-effect-descriptions-jeed",
+        "appleskin", "mouse-tweaks", "better-advancements", "polymorph", "controlling",
         "xaeros-minimap", "xaeros-world-map",
         "xaeros-minimap-world-map-waystones-compatibility-forge", "waystones",
-        "sophisticated-backpacks", "corpse", "comforts", "carry-on",
+        "sophisticated-backpacks", "sophisticated-storage", "toms-storage",
+        "lootr", "leaves-be-gone", "corpse", "comforts", "carry-on",
         "sodium", "sodium-extra", "ferrite-core",
         "modernfix", "immediatelyfast", "entityculling", "clumps",
         "lithium", "noisium", "dynamic-fps", "moreculling",
@@ -111,7 +118,7 @@ VERSION_OVERRIDES: dict[str, str] = {
     "create-steam-n-rails-1.21.1": "0.3.0-beta.2+neoforge-mc1.21.1",
     "create-railways-navigator": "0.10.1-beta+1.21.1-neoforge",
     "modernfix": "5.29.0+mc1.21.1",
-    "simple-voice-chat": "neoforge-1.21.1-2.6.22",
+    "simple-voice-chat": "neoforge-1.21.1-2.6.28",
     "iris": "1.8.14-beta.1+1.21.1-neoforge",
     "falling-leaves-plus": "21.1.2",
     "paxi": "1.21.1-NeoForge-5.1.3",
@@ -146,6 +153,24 @@ VERSION_OVERRIDES: dict[str, str] = {
     "questlog": "3.6.0-1.21.1-neoforge",
     "travelers-titles": "1.21.1-NeoForge-5.1.3",
     "better-advancements": "0.4.3.21",  # dernière bêta (pas de release)
+    # Finition, multijoueur & navigation (v1.4.0)
+    "polymorph": "1.1.0+1.21.1",
+    "lootr": "1.21.1-1.11.38.128",
+    "sophisticated-storage": "1.21.1-1.6.31.2284",
+    "toms-storage": "1.21-2.4.2",
+    "controlling": "19.0.7",
+    "searchables": "1.0.2",
+    "just-enough-effect-descriptions-jeed": "1.21-2.3.6",
+    "leaves-be-gone": "v21.1.1-1.21.1-NeoForge",
+    "chat-heads": "0.15.7",
+    "open-parties-and-claims": "neoforge-1.21.1-0.34.1",  # dernière bêta (pas de release)
+    "cosmetic-armor-reworked-forked": "1.21.1-0.0.4",
+    "slice-and-dice": "4.3.4",
+    "create-enchantment-industry": "2.4.2",
+    "artifacts": "13.2.5",
+    "visual-workbench": "21.1.2",
+    "small-ships": "2.0.2-neoforge-1.21.1",
+    "fish-n-ships": "mc1.21.1-1.1.2-neoforge",
 }
 
 # Mods CurseForge uniquement (pas présents sur Modrinth)
