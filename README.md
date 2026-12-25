@@ -18,7 +18,10 @@
 
 ## Télécharger et installer
 
-**Lien unique pour les amis :**
+**Site de présentation (à envoyer aux amis) :**
+https://eladiouf.github.io/atelier-des-saisons-launcher/
+
+**Lien direct de téléchargement :**
 https://github.com/eladiouf/atelier-des-saisons-launcher/releases/latest/download/AtelierDesSaisons-Setup.exe
 
 1. Télécharge `AtelierDesSaisons-Setup.exe`.
