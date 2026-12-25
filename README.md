@@ -6,11 +6,11 @@
 
 | | |
 |---|---|
-| **Version du pack** | 1.4.0 |
+| **Version du pack** | 1.5.0 |
 | **Minecraft** | 1.21.1 |
 | **Loader** | NeoForge 21.1.268 |
 | **Java** | Java 21 (64 bits) |
-| **Mods** | 200 mods : 161 contenus + 39 bibliothèques (~555 Mo de jars) |
+| **Mods** | 203 mods : 164 contenus + 39 bibliothèques (~558 Mo de jars) |
 | **RAM** | 6 Go alloués par défaut (7 Go conseillés sur un PC 16 Go) |
 | **Dépôt** | `eladiouf/atelier-des-saisons-launcher` |
 
@@ -33,19 +33,27 @@ L'installateur s'occupe de tout :
 
 - **Java 21** : réutilise un Java 21 déjà présent sur le PC (JAVA_HOME, PATH, Adoptium, Oracle, Zulu, Microsoft, etc.) ou installe un JRE Temurin 21 portable dans `%LOCALAPPDATA%\AtelierDesSaisons\Java` ;
 - **Freesm Launcher 3.0.0** portable dans `%LOCALAPPDATA%\AtelierDesSaisons\Launcher`, avec l'instance **Atelier-des-Saisons** (NeoForge 21.1.268) ;
-- **le pack complet** : 200 mods vérifiés SHA-256 + configurations, Parcours Questlog (9 chapitres, 58 quêtes), soif modérée, bateaux, shaderpacks, resource packs et datapack de compatibilité ;
+- **le pack complet** : 203 mods vérifiés SHA-256 + configurations, Parcours Questlog (9 chapitres, 60 quêtes), soif modérée, bateaux, arbres géants, vergers, shaderpacks, resource packs et datapack de compatibilité ;
 - **le serveur préchargé** : `game.verycloud.fr:25577` est automatiquement ajouté dans `servers.dat` (onglet Multijoueur) à l'installation et à la mise à jour ;
 - **un compte hors-ligne** (aucun mot de passe demandé) ; un compte **Ely.by** peut être ajouté ensuite dans Freesm (optionnel, pour les skins) ;
 - les **raccourcis** Bureau / Menu Démarrer.
 
 ### Tu as déjà installé Atelier des Saisons ?
 
-- **Depuis v1.0.0 / v1.1.0 / v1.2.0 / v1.3.0** : relance simplement le **nouveau Setup v1.4.0** : il met à jour l'application et le pack (17 nouveaux mods + Simple Voice Chat `2.6.28`, **200 mods** au total) et **conserve ton compte, tes sauvegardes, tes réglages, Java et Freesm**.
+- **Depuis v1.0.0–v1.4.1** : relance simplement le **nouveau Setup v1.5.0** : il met à jour l'application et le pack (**3 nouveaux mods : TreeChop, Tree Giant, Pam's HC2 Trees**, **203 mods** au total) et **conserve ton compte, tes sauvegardes, tes réglages, Java et Freesm**.
 - **Ensuite** : le raccourci **Atelier des Saisons** lance l'application qui vérifie et applique automatiquement les mises à jour du pack (delta : seuls les fichiers manquants ou modifiés sont téléchargés), puis lance le jeu.
 
 ---
 
-## Nouveautés v1.4.0 — Finition, Multijoueur & Navigation
+## Nouveautés v1.5.0 — Forêts & Vergers
+
+- **HT's TreeChop 0.19.3** (`Hands-On & immersion`, FR 100 % via `AtelierFrancais`) : abattage réaliste des arbres (entailles jusqu'à la chute complète, compatible avec les arbres moddés).
+- **Tree Giant 2.0.1** (`Exploration & monde`, FR 100 %) : arbres géants occasionnels adaptés à chaque biome.
+- **Pam's HarvestCraft 2 - Trees 1.0.4** (`Agriculture & mobilier`, FR 100 %) : **50 arbres fruitiers** (57 fruits/noix, 139 tags `c:` dont 31 `c:fruits/*`) + **34 fruits juteux ajoutés à Thirst Was Reclaimed** (`config/thirst/item_settings.toml`).
+- **Correctif Sable VeryCloud** : `config/sable-common.toml` désactive le canal UDP de Sable (`disable_udp_pipeline = true`, `attempt_udp_networking = false`) pour supprimer le spam UDP `Received an invalid packet ID: 254` derrière Docker / VeryCloud.
+- **Parcours Questlog** : 2 nouvelles quêtes (*Bûcheron de l'Atelier*, *Le verger aux 50 fruits* → **9 chapitres, 60 quêtes en français**).
+
+### Rappel v1.4.0 — Finition, Multijoueur & Navigation
 
 ### Navigation & bateaux (nouvelle catégorie)
 - **Small Ships 2.0.2** : coggues, bricks, galères, galions, caravelles et drakkars vanilla+ avec voiles orientables, cales et canons (FR intégré) ;
@@ -186,14 +194,14 @@ Le pack embarque un datapack maison **`atelier_compat`** chargé globalement par
 Le serveur VeryCloud de **Beyond Depth** est en Forge 1.20.1 : il ne peut pas héberger ce pack. Il faut un serveur **NeoForge 21.1.268 / Minecraft 1.21.1 / Java 21**.
 
 Un pack serveur prêt à l'emploi est publié avec la release applicative :
-**`AtelierDesSaisons-Server-v1.4.0.zip`** (406 Mo)
-https://github.com/eladiouf/atelier-des-saisons-launcher/releases/latest/download/AtelierDesSaisons-Server-v1.4.0.zip
+**`AtelierDesSaisons-Server-v1.5.0.zip`** (408 Mo)
+https://github.com/eladiouf/atelier-des-saisons-launcher/releases/latest/download/AtelierDesSaisons-Server-v1.5.0.zip
 
-- **SHA-256** : `92cc081afdd1f9980f42ad56105a72f27b556d886e960eb87673115276c2cf70`
+- **SHA-256** : `435de00a633d0c05fb259a04f57d231acb404b6e1016dee8603afdc24482ddfc`
 
 Il contient :
-- `mods/` : les **173 mods** nécessaires côté serveur (les mods purement client comme Iris, Sodium, EMF/ETF, animations, Traveler's Titles, Better Advancements, Controlling, Searchables, JEED, Chat Heads, MoreCulling, BadOptimizations, Dynamic FPS, Hands-On Vanilla, etc. sont exclus ; Athena et Simply Tooltips sont conservés car requis par Chipped et Simply Swords ; Xaero's Minimap / World Map restent inclus mais n'ont aucun effet côté serveur ; **ServerCore** et **Chunky** sont ajoutés pour la performance et la pré-génération) ;
-- `config/` : configurations serveur générées, dont `config/paxi/datapacks/atelier_compat`, `config/sereneseasons/seasons.toml`, `config/thirst/common.toml`, `config/questlog/` (9 chapitres, 58 quêtes) et `config/voicechat/voicechat-server.properties` (port UDP 24454) ;
+- `mods/` : les **176 mods** nécessaires côté serveur (les mods purement client comme Iris, Sodium, EMF/ETF, animations, Traveler's Titles, Better Advancements, Controlling, Searchables, JEED, Chat Heads, MoreCulling, BadOptimizations, Dynamic FPS, Hands-On Vanilla, etc. sont exclus ; Athena et Simply Tooltips sont conservés car requis par Chipped et Simply Swords ; Xaero's Minimap / World Map restent inclus mais n'ont aucun effet côté serveur ; **ServerCore** et **Chunky** sont ajoutés pour la performance et la pré-génération) ;
+- `config/` : configurations serveur générées, dont `config/paxi/datapacks/atelier_compat`, `config/sable-common.toml` (UDP désactivé pour VeryCloud), `config/sereneseasons/seasons.toml`, `config/thirst/{common,item_settings}.toml`, `config/questlog/` (9 chapitres, 60 quêtes) et `config/voicechat/voicechat-server.properties` (port UDP 24454) ;
 - `server.properties` (exemple : `online-mode=false`, `allow-flight=true`) et `eula.txt` ;
 - `README-SERVEUR.md` : procédure d'installation, commandes Chunky et vérifications.
 
@@ -256,10 +264,11 @@ pack/
   manifest.json      # manifeste du pack (200 mods + bundle overrides) utilisé par l'updater
 ```
 
-### Notes de test (v1.4.0)
-- **Client** : lancement en monde « Nouveau monde (2) » validé avec les **200 mods** (connexion en **84 s**, fermeture propre en **102 s** via `WM_CLOSE`), les 17 nouveaux mods + Simple Voice Chat `2.6.28` chargés, **Parcours Questlog** chargé (`Loaded 58 quests and 9 chapters from config.`), **0 crash, 0 erreur critique / mixin**.
-- **Serveur (zip exact `AtelierDesSaisons-Server-v1.4.0.zip`)** : extrait proprement et démarré avec **173 mods**, `Done (50.345s)`, **15 data packs** dont `atelier_compat`, **17 286 recettes**, **11 700 advancements**, `/questlog reload` OK (`58 quests and 9 chapters`), Simple Voice Chat **`2.6.28` `UP_TO_DATE`** sur UDP **24454**, **0 erreur critique**.
-- **Installation réelle** : `%LOCALAPPDATA%\AtelierDesSaisons` mis à jour en app/pack **1.4.0** via `--cli-install --username ElHadji` (`200` mods, `58` quêtes, `9` chapitres, `voicechat-neoforge-1.21.1-2.6.28.jar`, SHA-256 `1df672c9…`).
+### Notes de test (v1.5.0)
+- **Client** : lancement en monde « Nouveau monde (2) » validé avec les **203 mods** (connexion en **87 s**, fermeture propre en **107 s** via `WM_CLOSE`), **HT's TreeChop**, **Tree Giant**, **Pam's HarvestCraft 2 - Trees** et **Questlog** (`60 quests and 9 chapters`) chargés, **0 crash, 0 erreur critique / mixin**.
+- **Serveur (zip exact `AtelierDesSaisons-Server-v1.5.0.zip`)** : extrait proprement et démarré avec **176 mods**, `Done (19.675s)`, **17 363 recettes**, `/questlog reload` OK (`60 quests and 9 chapters`), **correctif Sable UDP actif** (`disable_udp_pipeline = true`, `0` ligne `SableUDP`), Simple Voice Chat sur UDP **24454**, **0 erreur critique**.
+- **Installation réelle** : `%LOCALAPPDATA%\AtelierDesSaisons` mis à jour en **1.5.0** (`203` mods, `60` quêtes, `sable-common.toml` corrigé, serveur `game.verycloud.fr:25577` préchargé dans `servers.dat`).
+- **Note bénigne (v1.5.0)** : 1 avertissement de loot table `pamhc2trees:blocks/pamavocado` (sans blocage).
 - **Notes bénignes connues (v1.4.0)** : 6 loot tables optionnelles Apotheosis dans `create_enchantment_industry` (Apotheosis absent), 3 avertissements `RuntimeDistCleaner` au scan serveur pour des mixins client optionnels (`openpartiesandclaims`, `smallships`), et erreur bénigne `smallships-server.toml` à l'arrêt du serveur (`ModConfigEvent$Unloading`).
 - **Ajustements de compatibilité** :
   - **v1.4.0** : `cosmetic-armor-reworked-forked` utilisé à la place de `cosmetic-armor` (donc pas de `corpse-x-cosmetic-armor-reworked-compat`) ; `leaves-be-gone` choisi plutôt que `fast-leaf-decay` (14 M téléchargements, Puzzles Lib déjà présent) ; **Open Parties and Claims** en bêta `0.34.1` (seule version NeoForge 1.21.1) ; **Simple Voice Chat** passé de `2.6.22` à `2.6.28` ;
