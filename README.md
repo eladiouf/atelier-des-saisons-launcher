@@ -6,11 +6,11 @@
 
 | | |
 |---|---|
-| **Version du pack** | 1.0.0 |
+| **Version du pack** | 1.1.0 |
 | **Minecraft** | 1.21.1 |
 | **Loader** | NeoForge 21.1.268 |
 | **Java** | Java 21 (64 bits) |
-| **Mods** | 139 mods : 109 contenus + 30 bibliothèques (~456 Mo de jars) |
+| **Mods** | 157 mods : 124 contenus + 33 bibliothèques (~486 Mo de jars) |
 | **RAM** | 6 Go alloués par défaut (7 Go conseillés sur un PC 16 Go) |
 | **Dépôt** | `eladiouf/atelier-des-saisons-launcher` |
 
@@ -30,13 +30,36 @@ L'installateur s'occupe de tout :
 
 - **Java 21** : réutilise un Java 21 déjà présent sur le PC (JAVA_HOME, PATH, Adoptium, Oracle, Zulu, Microsoft, etc.) ou installe un JRE Temurin 21 portable dans `%LOCALAPPDATA%\AtelierDesSaisons\Java` ;
 - **Freesm Launcher 3.0.0** portable dans `%LOCALAPPDATA%\AtelierDesSaisons\Launcher`, avec l'instance **Atelier-des-Saisons** (NeoForge 21.1.268) ;
-- **le pack complet** : 139 mods vérifiés SHA-256 + configurations, shaderpacks, resource packs et datapack de compatibilité ;
+- **le pack complet** : 157 mods vérifiés SHA-256 + configurations, shaderpacks, resource packs et datapack de compatibilité ;
 - **un compte hors-ligne** (aucun mot de passe demandé) ; un compte **Ely.by** peut être ajouté ensuite dans Freesm (optionnel, pour les skins) ;
 - les **raccourcis** Bureau / Menu Démarrer.
 
 ### Tu as déjà installé Atelier des Saisons ?
 
-**Ne réinstalle rien.** Le raccourci **Atelier des Saisons** lance l'application qui vérifie et applique automatiquement les mises à jour du pack (delta : seuls les fichiers manquants ou modifiés sont téléchargés), puis lance le jeu. Ton compte, tes réglages, Java et Freesm sont conservés.
+- **Depuis v1.0.0** : relance simplement le **nouveau Setup v1.1.0** : il met à jour l'application et le pack, migre une seule fois les réglages par défaut vers le profil optimisé (sans écraser tes réglages personnalisés) et **conserve ton compte, tes sauvegardes, Java et Freesm**.
+- **Ensuite** : le raccourci **Atelier des Saisons** lance l'application qui vérifie et applique automatiquement les mises à jour du pack (delta : seuls les fichiers manquants ou modifiés sont téléchargés), puis lance le jeu.
+
+---
+
+## Nouveautés v1.1.0
+
+### Génération de monde enrichie
+- **Tectonic 3.0.28** (version NeoForge incluant la compatibilité Terralith) : reliefs, montagnes, vallées et falaises spectaculaires ;
+- **Terralith 2.6.2** + **Terralith: ReStoned 1.3.1** : biomes et formations rocheuses supplémentaires ;
+- **Oh The Biomes We've Gone 2.6.4** (+ Oh The Trees You'll Grow, CorgiLib, TerraBlender) : nouveaux biomes, arbres et bois ;
+- **Geophilic 3.7** : amélioration des biomes vanilla ;
+- **Incendium 5.4.4** pour le Nether et **Nullscape 1.2.14** pour l'End ;
+- **YUNG's Better Nether Fortresses, Ocean Monuments, Jungle Temples et Witch Huts** en plus des structures déjà présentes (Towns and Towers, Structory, Explorify, YUNG's Dungeons / Mineshafts / Strongholds / Desert Temples).
+
+### Optimisation par défaut
+- **Nouveaux mods de performance** : Lithium, Noisium, MoreCulling, BadOptimizations, Dynamic FPS, Structure Layout Optimizer (en plus de Sodium, Sodium Extra, FerriteCore, ModernFix, ImmediatelyFast, Entity Culling, Clumps) ;
+- **Réglages par défaut optimisés** : distance de rendu **10**, distance de simulation **8**, distance des entités **0,75**, particules **réduites**, flou de biome **2**, mipmaps **4**, FPS max **120**, V-Sync activé, ombres shader limitées à **24** ;
+- **Migration unique** : sur une installation v1.0.0, les anciennes valeurs par défaut sont abaissées (12→10, 10→8, entités 1,0→0,75, particules 0→1) mais **tout réglage personnalisé est conservé** (par exemple une distance de rendu choisie manuellement ou des particules réglées autrement). Ensuite, l'application ne retouche plus à `options.txt`.
+- **Côté serveur** : **ServerCore** et **Chunky** sont inclus pour la performance et la pré-génération du monde.
+
+### Correctif de compatibilité important
+- **Retrait de Carry On + Create Aeronautics Compat 1.1.1** : son mixin ciblait `Vec3.distanceTo`, remplacé par `ServerPlayer.distanceToSqr` dans Carry On 2.2.6+, ce qui provoquait un **crash au clic droit sur un bloc** avec Carry On 2.2.8. **Carry On 2.2.8 est conservé** ; depuis Carry On 2.2.7, les blocs Create Aeronautics / Simulated sont blacklistés par défaut pour le portage, le mod de compatibilité n'est donc plus nécessaire.
+- **Hands-On** mis à jour (Vanilla 1.6.0, Delight 1.11.0, Let's Do 1.4.0, Furniture 1.4.0), **Diegesis 1.0.0-beta.30**.
 
 ---
 
@@ -54,8 +77,8 @@ Create 6.0.10, Sable 2.0.7, **Create Aeronautics 1.3.3** (airships, avions, voit
 ### Agriculture & mobilier (8 mods)
 **Farmer's Delight**, **Let's Do : Farm & Charm, Vinery, Candlelight, HerbalBrews, Bakery (Farm & Charm compat), Furniture**, **MrCrayfish's Furniture Mod : Refurbished** (avec Framework).
 
-### Exploration (10 mods)
-**Terralith**, Structory, **Towns and Towers**, Explorify, **YUNG's Better** Dungeons / Mineshafts / Strongholds / Desert Temples, Nature's Compass, Explorer's Compass.
+### Exploration & monde (20 mods)
+**Tectonic**, **Terralith**, **Terralith: ReStoned**, **Oh The Biomes We've Gone**, **Geophilic**, **Incendium**, **Nullscape**, **Structory**, **Towns and Towers**, **Explorify**, **YUNG's Better** Dungeons / Mineshafts / Strongholds / Desert Temples / Nether Fortresses / Ocean Monuments / Jungle Temples / Witch Huts, Nature's Compass, Explorer's Compass.
 
 ### Hostilité (8 mods)
 **Born in Chaos**, Mutant Monsters, Illager Invasion, Creeper Overhaul, **Mowzie's Mobs**, **Deeper and Darker**, Friends & Foes, **Aquamirae**.
@@ -70,13 +93,16 @@ Create 6.0.10, Sable 2.0.7, **Create Aeronautics 1.3.3** (airships, avions, voit
 **Macaw's** Bridges, Doors, Roofs, Windows, Trapdoors, Fences and Walls, Paths and Pavings ; **Chipped** (+ Athena) ; **Supplementaries** ; **FramedBlocks** ; **Construction Wand - KOTS**.
 
 ### Villages & quotidien (6 mods)
-**VillagersPlus** (+ VillagersTradingPlus), **Guard Villagers**, **Village Taverns**, **Villager Names**, **Bountiful** (bêta, testé au lancement), **Chef's Delight**.
+**VillagersPlus** (+ VillagersTradingPlus), **Guard Villagers**, **Village Taverns**, **Villager Names**, **Bountiful** (bêta, testé), **Chef's Delight**.
 
 ### Visuel & voix (12 mods)
-**Simple Voice Chat 2.6.22**, **Iris Shaders 1.8.14-beta.1**, **Sodium 0.8.15**, **Colorwheel 1.3.3** (Create/Flywheel + Iris + Sable), **Aeronautics Hot Air Fix**, **EMF** + **ETF** (Fresh Animations), **3D Skin Layers**, **Not Enough Animations**, **Particle Rain**, **Visuality: Reforged**, **Wakes Reforged**, **Paxi** (datapacks/resource packs globaux).
+**Simple Voice Chat 2.6.22**, **Iris Shaders 1.8.14-beta.1**, **Colorwheel 1.3.3** (Create/Flywheel + Iris + Sable), **Aeronautics Hot Air Fix**, **EMF** + **ETF** (Fresh Animations), **3D Skin Layers**, **Not Enough Animations**, **Particle Rain**, **Visuality: Reforged**, **Wakes Reforged**, **Paxi** (datapacks/resource packs globaux). *(Sodium 0.8.15 et Sodium Extra sont comptés dans Confort & performance.)*
 
-### Confort & performance (21 mods)
-JEI, Jade, Jade Addons, AppleSkin, Mouse Tweaks, Xaero's Minimap + World Map (+ compat Waystones), Waystones, Sophisticated Backpacks, Corpse, Comforts, Carry On (+ compat Aeronautics), Sodium Extra, FerriteCore, ModernFix, ImmediatelyFast, Entity Culling, Clumps.
+### Confort & performance (26 mods)
+JEI, Jade, Jade Addons, AppleSkin, Mouse Tweaks, Xaero's Minimap + World Map (+ compat Waystones), Waystones, Sophisticated Backpacks, Corpse, Comforts, Carry On, **Sodium 0.8.15**, Sodium Extra, FerriteCore, ModernFix, ImmediatelyFast, Entity Culling, Clumps, **Lithium**, **Noisium**, **Dynamic FPS**, **MoreCulling**, **Structure Layout Optimizer**, **BadOptimizations**.
+
+### Bibliothèques (33 mods)
+Architectury, Athena, Balm, Cloth Config, Collective, CorgiLib, CreativeCore, Cristel Lib, Diegesis, DragonLib, Fragmentum 5.4.0, Framework, Fzzy Config, GeckoLib, GlitchCore, Kambrik, Kotlin for Forge, KotlinLangForge, Foundation, Lithostitched, MezzConfig, Moonlight Lib, Oh The Trees You'll Grow, playerAnimator, Puzzles Lib, Resourceful Config, Resourceful Lib, Simply Tooltips, Sophisticated Core, Structure Pool API, TerraBlender, VillagersTradingPlus, YUNG's API.
 
 ### Compatibilité Farmer's Delight × Let's Do × Create
 Le pack embarque un datapack maison **`atelier_compat`** chargé globalement par **Paxi** (`config/paxi/datapacks/atelier_compat`) :
@@ -105,14 +131,23 @@ Le pack embarque un datapack maison **`atelier_compat`** chargé globalement par
 Le serveur VeryCloud de **Beyond Depth** est en Forge 1.20.1 : il ne peut pas héberger ce pack. Il faut un serveur **NeoForge 21.1.268 / Minecraft 1.21.1 / Java 21**.
 
 Un pack serveur prêt à l'emploi est publié avec la release applicative :
-**`AtelierDesSaisons-Server-v1.0.0.zip`**
-https://github.com/eladiouf/atelier-des-saisons-launcher/releases/latest/download/AtelierDesSaisons-Server-v1.0.0.zip
+**`AtelierDesSaisons-Server-v1.1.0.zip`** (343 Mo)
+https://github.com/eladiouf/atelier-des-saisons-launcher/releases/latest/download/AtelierDesSaisons-Server-v1.1.0.zip
+
+- **SHA-256** : `2820ddd07ff6854d3f80d0ec2b22ff8d56e373968153c493b0384d3256399121`
 
 Il contient :
-- `mods/` : les 119 mods nécessaires côté serveur (les mods purement client comme Iris, Sodium, EMF/ETF, Xaero's, etc. sont exclus) ;
+- `mods/` : les **136 mods** nécessaires côté serveur (les mods purement client comme Iris, Sodium, EMF/ETF, Xaero's, MoreCulling, BadOptimizations, Dynamic FPS, Hands-On Vanilla, etc. sont exclus ; Athena et Simply Tooltips sont conservés car requis par Chipped et Simply Swords ; **ServerCore** et **Chunky** sont ajoutés pour la performance et la pré-génération) ;
 - `config/` : configurations serveur générées, dont `config/paxi/datapacks/atelier_compat`, `config/sereneseasons/seasons.toml` et `config/voicechat/voicechat-server.properties` (port UDP 24454) ;
 - `server.properties` (exemple : `online-mode=false`, `allow-flight=true`) et `eula.txt` ;
-- `README-SERVEUR.md` : procédure d'installation et vérifications.
+- `README-SERVEUR.md` : procédure d'installation, commandes Chunky et vérifications.
+
+**Pré-génération conseillée** (console serveur, sans slash) pour éviter les ralentissements de génération avec Tectonic + Terralith + Oh The Biomes We've Gone :
+```
+chunky radius 2500
+chunky start
+chunky progress
+```
 
 Une fois le serveur créé, ajouter son adresse dans `app/sources.py` (`DEFAULT_SERVERS`), reconstruire l'application (`tools/build_exe.ps1`) et publier une nouvelle release : elle sera préchargée dans `servers.dat` chez les joueurs, comme pour Beyond Depth.
 
@@ -121,7 +156,7 @@ Une fois le serveur créé, ajouter son adresse dans `app/sources.py` (`DEFAULT_
 ## Développement / publication
 
 ```powershell
-# 1) Télécharger et vérifier les 139 mods + shaderpacks + Fresh Animations
+# 1) Télécharger et vérifier les 157 mods + shaderpacks + Fresh Animations
 python tools/build_pack.py
 
 # 2) Générer les configs, le datapack atelier_compat et les corrections FR
@@ -133,7 +168,10 @@ python tools/publish_pack.py --workers 6
 # 4) Construire l'application (installateur + hub + updater + lanceur)
 & tools/build_exe.ps1
 
-# 5) (re)générer les visuels si besoin
+# 5) Construire le pack serveur (après un test serveur dans build/server_test)
+python tools/build_server_pack.py
+
+# 6) (re)générer les visuels si besoin
 python tools/make_assets.py
 ```
 
@@ -155,25 +193,29 @@ tools/
   build_pack.py      # télécharge et vérifie tous les jars/packs (Modrinth + CurseForge)
   build_overrides.py # génère configs, datapack atelier_compat, ressource pack FR
   publish_pack.py    # upload des mods + overrides sur la release « pack-v1 » et manifeste
+  build_server_pack.py # construit dist/AtelierDesSaisons-Server-v1.1.0.zip
   add_mod.py         # ajout/retrait rapide d'un mod (assets stables ads_XXXX)
   make_assets.py     # icônes, logo, bannière
   build_exe.ps1      # PyInstaller onefile -> dist/AtelierDesSaisons.exe
 pack/
-  manifest.json      # manifeste du pack (139 mods + bundle overrides) utilisé par l'updater
+  manifest.json      # manifeste du pack (157 mods + bundle overrides) utilisé par l'updater
 ```
 
-### Notes de test (v1.0.0)
-- **Client** : lancement jusqu'au menu principal validé sur Java 21 / NeoForge 21.1.268 / 6 Go de RAM ; Iris charge bien `ComplementaryReimagined_r5.10.1.zip` ; Paxi charge `AtelierFrancais`, `FreshAnimations_v1.11.2_1.20+.zip`, `aeronauticshotairfix:hot_air_fix` ; `atelier_compat` est chargé comme datapack global.
-- **Serveur** : démarrage validé avec 119 mods, 13 data packs (dont `atelier_compat`), 13 629 recettes, 9 003 advancements, `/reload` OK.
-- **Ajustements de compatibilité effectués** :
+### Notes de test (v1.1.0)
+- **Client** : lancement jusqu'au menu principal validé (Java 21 / NeoForge 21.1.268 / 6 Go de RAM), **0 erreur fatale / mixin**. Iris charge `ComplementaryReimagined_r5.10.1.zip`, Paxi charge `AtelierFrancais`, `FreshAnimations_v1.11.2_1.20+.zip` et `aeronauticshotairfix:hot_air_fix`.
+- **En monde** : chargement du monde validé avec les 157 mods (14 905 recettes, 9 898 advancements), **Simple Voice Chat authentifié et connecté** en solo. Plus aucun crash au clic droit : le mixin fautif de Carry On + Aeronautics Compat a été retiré.
+- **Serveur** : test avec 136 mods, démarrage `Done (14.575s)`, **15 data packs** dont `atelier_compat`, `/reload` OK (14 904 recettes), Simple Voice Chat sur le port UDP 24454, **729 chunks générés avec Chunky** (46 s) sans erreur. Le **zip serveur exact** a aussi été extrait et démarré : `Done (23.812s)`, `atelier_compat` chargé, 0 erreur non bénigne.
+- **Installation réelle** : `%LOCALAPPDATA%\AtelierDesSaisons` en app/pack **1.1.0**, 157 mods, options migrées (`renderDistance 10`, `simulationDistance 8`, `entityDistanceScaling 0.75`, `particles 1`), sauvegardes conservées.
+- **Ajustements de compatibilité** :
+  - **v1.1.0** : retrait de **Carry On + Create Aeronautics Compat 1.1.1** (mixin cassé avec Carry On 2.2.8 → crash au clic droit) ; Carry On 2.2.8 conservé ;
   - retrait de **Quark** (crash d'initialisation avec Sable) et de **Create: Connected** (incompatibilité signalée) ;
   - retrait de **Structory: Towers 1.0.17** (`neoforge.mods.toml` sans `modLoader`, rejeté par NeoForge 21.1.268) ;
   - retrait de **Wakes x Sable Compat 1.0.0** (mixin cassé avec Wakes 1.4.x) ;
   - **Fragmentum épinglé 5.4.0** (Aquamirae 7.2.13 plante avec 5.5/5.6) ;
-  - **Create Railways Navigator 0.10.1-beta** et **ModernFix 5.29.0** épinglés (versions stables au moment de la construction) ;
+  - **Create Railways Navigator 0.10.1-beta** et **ModernFix 5.29.0** épinglés ;
   - **Bountiful + Kambrik 8.0.0-beta.2** conservés (démarrage OK).
-- **Bruit de logs bénin** : avertissements Spelunkery (génération dynamique d'overrides Create), erreurs de loot tables Railways pour des mods de compatibilité absents, quelques animations GeckoLib de créatures (Born in Chaos/Mowzie's) et modèles `born_in_chaos_v1`, avertissement Sable `copycats:copycat_catwalk`. Aucun n'empêche le lancement ni le jeu.
-- **Non inclus volontairement** : shaders Oculus/Embeddium (remplacés par Sodium + Iris + Colorwheel), Quark, Simple Voice Chat n'est plus exclu (il est obligatoire dans ce pack), Distant Horizons (lourd, compat Sable incertaine).
+- **Bruit de logs bénin** : avertissements Spelunkery (génération dynamique d'overrides Create), erreurs de loot tables Railways pour des mods de compatibilité absents, quelques animations GeckoLib (Born in Chaos/Mowzie's), `copycat_catwalk` Sable, ensembles de couleurs Moonlight `quark:*` (Quark absent), pools Bountiful `chef_rews`/`carpenter_objs` (Chef's Delight). Aucun n'empêche le lancement ni le jeu.
+- **Non inclus volontairement** : shaders Oculus/Embeddium (remplacés par Sodium + Iris + Colorwheel), Quark, Distant Horizons (lourd, compat Sable incertaine).
 
 ---
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Construit le pack serveur Atelier des Saisons (NeoForge 1.21.1).
 
-Produit dist/AtelierDesSaisons-Server-v1.0.0.zip contenant :
-  - mods/ (mods serveur uniquement ; Athena et Simply Tooltips sont conservés car requis par Chipped / Simply Swords)
+Produit dist/AtelierDesSaisons-Server-v1.1.0.zip contenant :
+  - mods/ (mods serveur uniquement ; Athena et Simply Tooltips sont conservés car requis par Chipped / Simply Swords ; ServerCore et Chunky sont ajoutés depuis pack_stage/server_only)
   - config/ (configs générées lors du test serveur + datapack atelier_compat + Serene Seasons + Simple Voice Chat)
   - server.properties, eula.txt, README-SERVEUR.md
 """
