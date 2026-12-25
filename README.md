@@ -6,11 +6,11 @@
 
 | | |
 |---|---|
-| **Version du pack** | 1.3.0 |
+| **Version du pack** | 1.4.0 |
 | **Minecraft** | 1.21.1 |
 | **Loader** | NeoForge 21.1.268 |
 | **Java** | Java 21 (64 bits) |
-| **Mods** | 183 mods : 145 contenus + 38 bibliothèques (~541 Mo de jars) |
+| **Mods** | 200 mods : 161 contenus + 39 bibliothèques (~555 Mo de jars) |
 | **RAM** | 6 Go alloués par défaut (7 Go conseillés sur un PC 16 Go) |
 | **Dépôt** | `eladiouf/atelier-des-saisons-launcher` |
 
@@ -30,18 +30,40 @@ L'installateur s'occupe de tout :
 
 - **Java 21** : réutilise un Java 21 déjà présent sur le PC (JAVA_HOME, PATH, Adoptium, Oracle, Zulu, Microsoft, etc.) ou installe un JRE Temurin 21 portable dans `%LOCALAPPDATA%\AtelierDesSaisons\Java` ;
 - **Freesm Launcher 3.0.0** portable dans `%LOCALAPPDATA%\AtelierDesSaisons\Launcher`, avec l'instance **Atelier-des-Saisons** (NeoForge 21.1.268) ;
-- **le pack complet** : 183 mods vérifiés SHA-256 + configurations, Parcours Questlog, soif modérée, shaderpacks, resource packs et datapack de compatibilité ;
+- **le pack complet** : 200 mods vérifiés SHA-256 + configurations, Parcours Questlog (9 chapitres, 58 quêtes), soif modérée, bateaux, shaderpacks, resource packs et datapack de compatibilité ;
 - **un compte hors-ligne** (aucun mot de passe demandé) ; un compte **Ely.by** peut être ajouté ensuite dans Freesm (optionnel, pour les skins) ;
 - les **raccourcis** Bureau / Menu Démarrer.
 
 ### Tu as déjà installé Atelier des Saisons ?
 
-- **Depuis v1.0.0 / v1.1.0 / v1.2.0** : relance simplement le **nouveau Setup v1.3.0** : il met à jour l'application et le pack (18 nouveaux mods : magie, soif compatible Create, cuisine, Parcours Questlog et bonus, 183 au total) et **conserve ton compte, tes sauvegardes, tes réglages, Java et Freesm**.
+- **Depuis v1.0.0 / v1.1.0 / v1.2.0 / v1.3.0** : relance simplement le **nouveau Setup v1.4.0** : il met à jour l'application et le pack (17 nouveaux mods + Simple Voice Chat `2.6.28`, **200 mods** au total) et **conserve ton compte, tes sauvegardes, tes réglages, Java et Freesm**.
 - **Ensuite** : le raccourci **Atelier des Saisons** lance l'application qui vérifie et applique automatiquement les mises à jour du pack (delta : seuls les fichiers manquants ou modifiés sont téléchargés), puis lance le jeu.
 
 ---
 
-## Nouveautés v1.3.0
+## Nouveautés v1.4.0 — Finition, Multijoueur & Navigation
+
+### Navigation & bateaux (nouvelle catégorie)
+- **Small Ships 2.0.2** : coggues, bricks, galères, galions, caravelles et drakkars vanilla+ avec voiles orientables, cales et canons (FR intégré) ;
+- **Fish 'N' Ships 1.1.2** : canoës, radeaux, canots, voiliers, brise-glace, navire de pêche et filet de chalut (traduction française complète `133/133` ajoutée dans `AtelierFrancais`).
+
+### Stockage, multijoueur & qualité de vie
+- **Polymorph 1.1.0** : résout les conflits de recettes (indispensable avec 17 285 recettes !).
+- **Lootr 1.11.38** : butin individuel par joueur dans chaque coffre de structure/donjon.
+- **Sophisticated Storage 1.6.31** : coffres et tonneaux améliorables (fer, or, diamant, modules) comme les sacs à dos.
+- **Tom's Simple Storage 2.4.2** : connecteur d'inventaire et terminal de craft relié aux coffres.
+- **Open Parties and Claims 0.34.1** *(bêta, seule version NeoForge 1.21.1)* : équipes et protection de zones intégrées à Xaero's Minimap / World Map.
+- **Controlling 19.0.7** (+ **Searchables 1.0.2**), **JEED 2.3.6** (descriptions d'effets dans JEI), **Leaves Be Gone 21.1.1**, **Chat Heads 0.15.7** (client), **Cosmetic Armor Reworked Forked 0.0.4**, **Visual Workbench 21.1.2** (FR ajouté).
+
+### Create, exploration & finitions
+- **Create: Slice & Dice 4.3.4** (trancheur et arroseurs automatiques compatibles Farmer's Delight) ;
+- **Create: Enchantment Industry 2.4.2** (XP liquide, enchanteur et forge Blaze, synergie avec Iron's Spells) ;
+- **Artifacts 13.2.5** (reliques à découvrir dans les donjons, compatibles Curios) ;
+- **Simple Voice Chat** mis à jour en **2.6.28** (icônes correctement masquées quand le HUD est caché) ;
+- **Parcours Questlog étendu** : nouveau **9e chapitre *Navigation & stockage*** (+8 quêtes → **58 quêtes en français**) ;
+- **Raccourcis par défaut sans conflit** dans `defaultoptions/options.txt` (pour les nouvelles installations).
+
+### Rappel v1.3.0
 
 ### Magie (nouvelle catégorie)
 - **Iron's Spells 'n Spellbooks 3.16.5** (+ **Curios API 9.6.1**, **Iron's Lib 2.5.0**) : sorts, écoles de magie, grimoires, table d'inscription, forge à parchemins, enclume arcanique et donjons/mages (traduction française intégrée à 95 %).
@@ -76,8 +98,11 @@ L'installateur s'occupe de tout :
 
 ## Ce que contient le pack
 
-### Create & technique (14 mods)
-Create 6.0.10, Sable 2.0.7, **Create Aeronautics 1.3.3** (airships, avions, voitures, physique des sous-niveaux), **Create: Pipes'n physics** (écoulement des fluides, pression, centrifugeuses), **Steam 'n' Rails Neoforge** (trains, rails, signaux), **Create Railways Navigator** (navigation et tableaux de trains), **Copycats+**, **Create Deco**, **Create: Central Kitchen**, **Create: Dragons Plus**, **Create: Integrated Farming**, et les addons Aeronautics **Transmission & Linkage**, **Encased Fluid Pipes**, **Toolgun**.
+### Create & technique (16 mods)
+Create 6.0.10, Sable 2.0.7, **Create Aeronautics 1.3.3** (airships, avions, voitures, physique des sous-niveaux), **Create: Pipes'n physics** (écoulement des fluides, pression, centrifugeuses), **Steam 'n' Rails Neoforge** (trains, rails, signaux), **Create Railways Navigator** (navigation et tableaux de trains), **Copycats+**, **Create Deco**, **Create: Central Kitchen**, **Create: Dragons Plus**, **Create: Integrated Farming**, **Create: Slice & Dice**, **Create: Enchantment Industry**, et les addons Aeronautics **Transmission & Linkage**, **Encased Fluid Pipes**, **Toolgun**.
+
+### Navigation & bateaux (2 mods)
+**Small Ships 2.0.2** (coggues, bricks, galères, galions, caravelles, drakkars, canons, cales), **Fish 'N' Ships 1.1.2** (canoës, radeaux, canots, voiliers, brise-glace, navire de pêche, filet de chalut).
 
 ### Saisons (1 mod)
 **Serene Seasons** 10.1.0.9 (+ GlitchCore) : saisons de **15 jours** (5 jours par sous-saison, cycle de 60 jours), configurées dans `config/sereneseasons/seasons.toml`.
@@ -85,8 +110,8 @@ Create 6.0.10, Sable 2.0.7, **Create Aeronautics 1.3.3** (airships, avions, voit
 ### Soif & survie (2 mods)
 **Thirst Was Reclaimed 3.1.0** (compatible Create : Filtre à sable, thé des bâtisseurs, brassage Brewin' & Chewin'), **Thirst Canteen 3.7** (FR via `AtelierFrancais`). Réglage modéré dans `config/thirst/common.toml`.
 
-### Hands-On & immersion (10 mods)
-**Hands-On Vanilla**, **Hands-On Delight**, **Hands-On Furniture**, **Hands-On Let's Do**, **Hands-On Fishing** (fabrication, cuisson, découpe, pêche à la main), Sound Physics Remastered, AmbientSounds, Presence Footsteps (+ compat Sable), **Falling Leaves Plus**. Les mods Hands-On disposent de traductions françaises dans le pack (`AtelierFrancais`).
+### Hands-On & immersion (11 mods)
+**Hands-On Vanilla**, **Hands-On Delight**, **Hands-On Furniture**, **Hands-On Let's Do**, **Hands-On Fishing**, **Visual Workbench**, Sound Physics Remastered, AmbientSounds, Presence Footsteps (+ compat Sable), **Falling Leaves Plus**. Les mods Hands-On disposent de traductions françaises dans le pack (`AtelierFrancais`).
 
 ### Agriculture & mobilier (8 mods)
 **Farmer's Delight**, **Let's Do : Farm & Charm, Vinery, Candlelight, HerbalBrews, Bakery (Farm & Charm compat), Furniture**, **MrCrayfish's Furniture Mod : Refurbished** (avec Framework).
@@ -94,8 +119,8 @@ Create 6.0.10, Sable 2.0.7, **Create Aeronautics 1.3.3** (airships, avions, voit
 ### Cuisine & gastronomie (9 mods)
 **Cultural Delights**, **Rustic Delight**, **Ube's Delight**, **My Nether's Delight**, **Ender's Delight**, **Expanded Delight**, **More Delight**, **Brewin' and Chewin'**, **Cooking for Blockheads**.
 
-### Exploration & monde (21 mods)
-**Tectonic**, **Terralith**, **Terralith: ReStoned**, **Oh The Biomes We've Gone**, **Geophilic**, **Incendium**, **Nullscape**, **Structory**, **Towns and Towers**, **Explorify**, **YUNG's Better** Dungeons / Mineshafts / Strongholds / Desert Temples / Nether Fortresses / Ocean Monuments / Jungle Temples / Witch Huts, Nature's Compass, Explorer's Compass, **Traveler's Titles** (client uniquement).
+### Exploration & monde (22 mods)
+**Tectonic**, **Terralith**, **Terralith: ReStoned**, **Oh The Biomes We've Gone**, **Geophilic**, **Incendium**, **Nullscape**, **Structory**, **Towns and Towers**, **Explorify**, **YUNG's Better** Dungeons / Mineshafts / Strongholds / Desert Temples / Nether Fortresses / Ocean Monuments / Jungle Temples / Witch Huts, Nature's Compass, Explorer's Compass, **Traveler's Titles** (client uniquement), **Artifacts**.
 
 ### Animaux & faune (6 mods)
 **Naturalist** (47 animaux + 66 variantes), **Critters and Companions**, **Let's Do: WilderNature**, **Hybrid Birds**, **Doggy Talents Next** (loups/chiens), **Cozy's Improved Cats** (chats).
@@ -103,8 +128,8 @@ Create 6.0.10, Sable 2.0.7, **Create Aeronautics 1.3.3** (airships, avions, voit
 ### Hostilité (8 mods)
 **Born in Chaos**, Mutant Monsters, Illager Invasion, Creeper Overhaul, **Mowzie's Mobs**, **Deeper and Darker**, Friends & Foes, **Aquamirae**.
 
-### Gear & combat (4 mods)
-**Simply Swords**, **Better Combat**, **Immersive Armors**, **Advanced Netherite**.
+### Gear & combat (5 mods)
+**Simply Swords**, **Better Combat**, **Immersive Armors**, **Advanced Netherite**, **Cosmetic Armor Reworked Forked**.
 
 ### Magie (1 mod)
 **Iron's Spells 'n Spellbooks 3.16.5** (sorts, écoles de magie, grimoires, donjons arcaniques — avec Curios API et Iron's Lib).
@@ -115,20 +140,20 @@ Create 6.0.10, Sable 2.0.7, **Create Aeronautics 1.3.3** (airships, avions, voit
 ### Building & déco (11 mods)
 **Macaw's** Bridges, Doors, Roofs, Windows, Trapdoors, Fences and Walls, Paths and Pavings ; **Chipped** (+ Athena) ; **Supplementaries** ; **FramedBlocks** ; **Construction Wand - KOTS**.
 
-### Villages & quotidien (6 mods)
-**VillagersPlus** (+ VillagersTradingPlus), **Guard Villagers**, **Village Taverns**, **Villager Names**, **Bountiful** (bêta, testé), **Chef's Delight**.
+### Villages & quotidien (7 mods)
+**VillagersPlus** (+ VillagersTradingPlus), **Guard Villagers**, **Village Taverns**, **Villager Names**, **Bountiful** (bêta, testé), **Chef's Delight**, **Open Parties and Claims** (équipes & protection de bases, intégré à Xaero).
 
 ### Parcours & quêtes (1 mod)
-**Questlog 3.6.0** avec « Le Parcours de l'Atelier » (8 chapitres, 50 quêtes en français dans `config/questlog/`).
+**Questlog 3.6.0** avec « Le Parcours de l'Atelier » (9 chapitres, 58 quêtes en français dans `config/questlog/`).
 
-### Visuel & voix (12 mods)
-**Simple Voice Chat 2.6.22**, **Iris Shaders 1.8.14-beta.1**, **Colorwheel 1.3.3** (Create/Flywheel + Iris + Sable), **Aeronautics Hot Air Fix**, **EMF** + **ETF** (Fresh Animations), **3D Skin Layers**, **Not Enough Animations**, **Particle Rain**, **Visuality: Reforged**, **Wakes Reforged**, **Paxi** (datapacks/resource packs globaux). *(Sodium 0.8.15 et Sodium Extra sont comptés dans Confort & performance.)*
+### Visuel & voix (13 mods)
+**Simple Voice Chat 2.6.28**, **Iris Shaders 1.8.14-beta.1**, **Colorwheel 1.3.3** (Create/Flywheel + Iris + Sable), **Aeronautics Hot Air Fix**, **EMF** + **ETF** (Fresh Animations), **3D Skin Layers**, **Not Enough Animations**, **Particle Rain**, **Visuality: Reforged**, **Wakes Reforged**, **Chat Heads** (client), **Paxi** (datapacks/resource packs globaux). *(Sodium 0.8.15 et Sodium Extra sont comptés dans Confort & performance.)*
 
-### Confort & performance (27 mods)
-JEI, Jade, Jade Addons, AppleSkin, Mouse Tweaks, Xaero's Minimap + World Map (+ compat Waystones), Waystones, Sophisticated Backpacks, Corpse, Comforts, Carry On, **Better Advancements** (client), **Sodium 0.8.15**, Sodium Extra, FerriteCore, ModernFix, ImmediatelyFast, Entity Culling, Clumps, **Lithium**, **Noisium**, **Dynamic FPS**, **MoreCulling**, **Structure Layout Optimizer**, **BadOptimizations**.
+### Confort & performance (34 mods)
+JEI, **JEED** (client), Jade, Jade Addons, AppleSkin, Mouse Tweaks, **Polymorph**, **Controlling** (client), **Better Advancements** (client), Xaero's Minimap + World Map (+ compat Waystones), Waystones, **Lootr**, Sophisticated Backpacks, **Sophisticated Storage**, **Tom's Simple Storage**, **Leaves Be Gone**, Corpse, Comforts, Carry On, **Sodium 0.8.15**, Sodium Extra, FerriteCore, ModernFix, ImmediatelyFast, Entity Culling, Clumps, **Lithium**, **Noisium**, **Dynamic FPS**, **MoreCulling**, **Structure Layout Optimizer**, **BadOptimizations**.
 
-### Bibliothèques (38 mods)
-Architectury, Athena, Balm, Cloth Config, Collective, CorgiLib, CreativeCore, Cristel Lib, **Curios API**, **Delight Lib**, Diegesis, DragonLib, Fragmentum 5.4.0, Framework, Fzzy Config, GeckoLib, GlitchCore, **Hybrid API**, **Iron's Lib**, Kambrik, Kotlin for Forge, KotlinLangForge, Foundation, Lithostitched, MezzConfig, Moonlight Lib, Oh The Trees You'll Grow, playerAnimator, Puzzles Lib, Resourceful Config, Resourceful Lib, Simply Tooltips, Sophisticated Core, Structure Pool API, TerraBlender, VillagersTradingPlus, **YACL (Yet Another Config Lib)**, YUNG's API.
+### Bibliothèques (39 mods)
+Architectury, Athena, Balm, Cloth Config, Collective, CorgiLib, CreativeCore, Cristel Lib, **Curios API**, **Delight Lib**, Diegesis, DragonLib, Fragmentum 5.4.0, Framework, Fzzy Config, GeckoLib, GlitchCore, **Hybrid API**, **Iron's Lib**, Kambrik, Kotlin for Forge, KotlinLangForge, Foundation, Lithostitched, MezzConfig, Moonlight Lib, Oh The Trees You'll Grow, playerAnimator, Puzzles Lib, Resourceful Config, Resourceful Lib, **Searchables**, Simply Tooltips, Sophisticated Core, Structure Pool API, TerraBlender, VillagersTradingPlus, **YACL (Yet Another Config Lib)**, YUNG's API.
 
 ### Compatibilité Farmer's Delight × Let's Do × Create
 Le pack embarque un datapack maison **`atelier_compat`** chargé globalement par **Paxi** (`config/paxi/datapacks/atelier_compat`) :
@@ -141,11 +166,11 @@ Le pack embarque un datapack maison **`atelier_compat`** chargé globalement par
 ### Visuel
 - **Shaders** : **Complementary Reimagined r5.10.1** est activé par défaut (`config/iris.properties`) ; **I Like Vanilla v1.5.0b** est fourni comme alternative légère dans le menu Shaders (Iris). Colorwheel assure la compatibilité Create/Flywheel + Sable, et Aeronautics Hot Air Fix corrige l'artefact d'overlay d'air chaud.
 - **Fresh Animations 1.11.2** + EMF + ETF : créatures animées.
-- **AtelierFrancais** : corrections et compléments français (Serene Seasons, Hands-On Vanilla/Delight/Furniture/Let's Do, Thirst Was Reclaimed, Thirst Canteen, Questlog à 100 %).
+- **AtelierFrancais** : corrections et compléments français (Serene Seasons, Hands-On Vanilla/Delight/Furniture/Let's Do, Thirst Was Reclaimed, Thirst Canteen, Questlog à 100 %, Fish 'N' Ships à 100 %, Visual Workbench).
 - En cas de PC modeste : désactiver les shaders ou passer sur **I Like Vanilla** ; 6 Go de RAM par défaut (7 Go si 16 Go disponibles).
 
 ### Simple Voice Chat
-- Version **2.6.22** identique client et serveur.
+- Version **2.6.28** identique client et serveur.
 - Le mod est déjà installé dans le pack. Au premier lancement : assistant micro/casque, puis **Push-to-Talk** (touche configurable).
 - **Comptes hors-ligne / Ely.by** : la voix fonctionne (le serveur doit être en `online-mode=false`, comme pour les comptes hors-ligne). L'erreur `Cannot contact authentication server` observée sur Beyond Depth venait du service de skins Ely.by (`skinsystem.ely.by` HTTP 500), pas de Simple Voice Chat.
 - **Serveur** : Simple Voice Chat doit être installé côté serveur, avec un **port UDP** ouvert (24454 par défaut). Voir le pack serveur.
@@ -157,14 +182,14 @@ Le pack embarque un datapack maison **`atelier_compat`** chargé globalement par
 Le serveur VeryCloud de **Beyond Depth** est en Forge 1.20.1 : il ne peut pas héberger ce pack. Il faut un serveur **NeoForge 21.1.268 / Minecraft 1.21.1 / Java 21**.
 
 Un pack serveur prêt à l'emploi est publié avec la release applicative :
-**`AtelierDesSaisons-Server-v1.3.0.zip`** (393 Mo)
-https://github.com/eladiouf/atelier-des-saisons-launcher/releases/latest/download/AtelierDesSaisons-Server-v1.3.0.zip
+**`AtelierDesSaisons-Server-v1.4.0.zip`** (406 Mo)
+https://github.com/eladiouf/atelier-des-saisons-launcher/releases/latest/download/AtelierDesSaisons-Server-v1.4.0.zip
 
-- **SHA-256** : `5b72314e31aea577a935042e9b442f583cf79d5cad87ef0a089f22d3edadca78`
+- **SHA-256** : `92cc081afdd1f9980f42ad56105a72f27b556d886e960eb87673115276c2cf70`
 
 Il contient :
-- `mods/` : les **160 mods** nécessaires côté serveur (les mods purement client comme Iris, Sodium, EMF/ETF, animations, Traveler's Titles, Better Advancements, MoreCulling, BadOptimizations, Dynamic FPS, Hands-On Vanilla, etc. sont exclus ; Athena et Simply Tooltips sont conservés car requis par Chipped et Simply Swords ; Xaero's Minimap / World Map restent inclus mais n'ont aucun effet côté serveur ; **ServerCore** et **Chunky** sont ajoutés pour la performance et la pré-génération) ;
-- `config/` : configurations serveur générées, dont `config/paxi/datapacks/atelier_compat`, `config/sereneseasons/seasons.toml`, `config/thirst/common.toml`, `config/questlog/` (8 chapitres, 50 quêtes) et `config/voicechat/voicechat-server.properties` (port UDP 24454) ;
+- `mods/` : les **173 mods** nécessaires côté serveur (les mods purement client comme Iris, Sodium, EMF/ETF, animations, Traveler's Titles, Better Advancements, Controlling, Searchables, JEED, Chat Heads, MoreCulling, BadOptimizations, Dynamic FPS, Hands-On Vanilla, etc. sont exclus ; Athena et Simply Tooltips sont conservés car requis par Chipped et Simply Swords ; Xaero's Minimap / World Map restent inclus mais n'ont aucun effet côté serveur ; **ServerCore** et **Chunky** sont ajoutés pour la performance et la pré-génération) ;
+- `config/` : configurations serveur générées, dont `config/paxi/datapacks/atelier_compat`, `config/sereneseasons/seasons.toml`, `config/thirst/common.toml`, `config/questlog/` (9 chapitres, 58 quêtes) et `config/voicechat/voicechat-server.properties` (port UDP 24454) ;
 - `server.properties` (exemple : `online-mode=false`, `allow-flight=true`) et `eula.txt` ;
 - `README-SERVEUR.md` : procédure d'installation, commandes Chunky et vérifications.
 
@@ -182,7 +207,7 @@ Une fois le serveur créé, ajouter son adresse dans `app/sources.py` (`DEFAULT_
 ## Développement / publication
 
 ```powershell
-# 1) Télécharger et vérifier les 183 mods + shaderpacks + Fresh Animations
+# 1) Télécharger et vérifier les 200 mods + shaderpacks + Fresh Animations
 python tools/build_pack.py
 
 # 2) Générer les configs, le datapack atelier_compat, le Parcours Questlog et les corrections FR
@@ -219,19 +244,21 @@ tools/
   build_pack.py      # télécharge et vérifie tous les jars/packs (Modrinth + CurseForge)
   build_overrides.py # génère configs, datapack atelier_compat, ressource pack FR
   publish_pack.py    # upload des mods + overrides sur la release « pack-v1 » et manifeste
-  build_server_pack.py # construit dist/AtelierDesSaisons-Server-v1.3.0.zip
+  build_server_pack.py # construit dist/AtelierDesSaisons-Server-v1.4.0.zip
   add_mod.py         # ajout/retrait rapide d'un mod (assets stables ads_XXXX)
   make_assets.py     # icônes, logo, bannière
   build_exe.ps1      # PyInstaller onefile -> dist/AtelierDesSaisons.exe
 pack/
-  manifest.json      # manifeste du pack (183 mods + bundle overrides) utilisé par l'updater
+  manifest.json      # manifeste du pack (200 mods + bundle overrides) utilisé par l'updater
 ```
 
-### Notes de test (v1.3.0)
-- **Client** : lancement en monde « Nouveau monde (2) » validé avec les **183 mods** (connexion en **102 s**, fermeture propre via `WM_CLOSE`), les 18 nouveaux mods chargés, **Parcours Questlog** chargé (`Loaded 50 quests and 8 chapters from config.`), **0 crash, 0 erreur critique / mixin, 0 erreur non bénigne**.
-- **Serveur (zip exact `AtelierDesSaisons-Server-v1.3.0.zip`)** : extrait proprement et démarré avec **160 mods**, `Done (20.262s)`, **15 data packs** dont `atelier_compat`, **16 751 recettes** (correctifs Create 6 `terracotta_water_bowl`, `cactus` et `endersdelight:chorus_pie_slice` validés), `/questlog reload` OK (`50 quests and 8 chapters`), Simple Voice Chat sur le port **UDP 24454**, **0 erreur non bénigne, 0 erreur critique**.
-- **Installation réelle** : `%LOCALAPPDATA%\AtelierDesSaisons` mis à jour en app/pack **1.3.0** via `--cli-install --username ElHadji` (`183` mods, `50` quêtes, `8` chapitres, `config/thirst/common.toml` présent, SHA-256 `7fc8dfc9…`).
+### Notes de test (v1.4.0)
+- **Client** : lancement en monde « Nouveau monde (2) » validé avec les **200 mods** (connexion en **84 s**, fermeture propre en **102 s** via `WM_CLOSE`), les 17 nouveaux mods + Simple Voice Chat `2.6.28` chargés, **Parcours Questlog** chargé (`Loaded 58 quests and 9 chapters from config.`), **0 crash, 0 erreur critique / mixin**.
+- **Serveur (zip exact `AtelierDesSaisons-Server-v1.4.0.zip`)** : extrait proprement et démarré avec **173 mods**, `Done (50.345s)`, **15 data packs** dont `atelier_compat`, **17 286 recettes**, **11 700 advancements**, `/questlog reload` OK (`58 quests and 9 chapters`), Simple Voice Chat **`2.6.28` `UP_TO_DATE`** sur UDP **24454**, **0 erreur critique**.
+- **Installation réelle** : `%LOCALAPPDATA%\AtelierDesSaisons` mis à jour en app/pack **1.4.0** via `--cli-install --username ElHadji` (`200` mods, `58` quêtes, `9` chapitres, `voicechat-neoforge-1.21.1-2.6.28.jar`, SHA-256 `1df672c9…`).
+- **Notes bénignes connues (v1.4.0)** : 6 loot tables optionnelles Apotheosis dans `create_enchantment_industry` (Apotheosis absent), 3 avertissements `RuntimeDistCleaner` au scan serveur pour des mixins client optionnels (`openpartiesandclaims`, `smallships`), et erreur bénigne `smallships-server.toml` à l'arrêt du serveur (`ModConfigEvent$Unloading`).
 - **Ajustements de compatibilité** :
+  - **v1.4.0** : `cosmetic-armor-reworked-forked` utilisé à la place de `cosmetic-armor` (donc pas de `corpse-x-cosmetic-armor-reworked-compat`) ; `leaves-be-gone` choisi plutôt que `fast-leaf-decay` (14 M téléchargements, Puzzles Lib déjà présent) ; **Open Parties and Claims** en bêta `0.34.1` (seule version NeoForge 1.21.1) ; **Simple Voice Chat** passé de `2.6.22` à `2.6.28` ;
   - **v1.3.0** : correctifs dans `atelier_compat` pour deux recettes Create 0.5 embarquées par Thirst Was Reclaimed 3.1.0 (`terracotta_water_bowl`, `cactus`) et pour `endersdelight:chorus_pie_slice` (format Farmer's Delight 1.3.4) ; **ParCool!**, **Deeper and Darker Spellbooks**, **ThirstWasFixed** et **Thirst Was Taken 2** non inclus ;
   - **v1.2.0** : ajout de **YACL 3.8.2** (requis par Critters and Companions) et **Hybrid API 1.2.1** (requis par Hybrid Birds) ; **Alex's Mobs Continued non inclus** (option lourde) ;
   - **v1.1.0** : retrait de **Carry On + Create Aeronautics Compat 1.1.1** (mixin cassé avec Carry On 2.2.8 → crash au clic droit) ; Carry On 2.2.8 conservé ;
