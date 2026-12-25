@@ -28,9 +28,70 @@
     }
   }
 
-  document.getElementById('js-copy-link')?.addEventListener('click', () => {
-    copyText(window.location.href.split('#')[0], 'Lien copié — prêt à envoyer sur Discord !');
+  document.getElementById('js-copy-link')?.addEventListener('click', (e) => {
+    burstConfetti(e.clientX, e.clientY);
+    copyText(window.location.href.split('#')[0], 'Lien copié — balance-le sur Discord ! 🎉');
   });
+
+  document.querySelectorAll('.js-confetti').forEach((el) => {
+    el.addEventListener('click', (e) => burstConfetti(e.clientX, e.clientY));
+  });
+
+  // Joyful confetti burst (respects reduced motion)
+  const canvas = document.getElementById('js-confetti-canvas');
+  const ctx = canvas?.getContext?.('2d');
+  const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  let particles = [];
+  let rafId = null;
+
+  function burstConfetti(x, y) {
+    if (!canvas || !ctx || reducedMotion) return;
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const colors = ['#FFD23F', '#FF6B6B', '#1BC4B2', '#8B5CF6', '#2BC468', '#3B82F6'];
+    const cx = x || window.innerWidth / 2;
+    const cy = y || window.innerHeight / 2;
+    for (let i = 0; i < 36; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const spd = 3.5 + Math.random() * 6.5;
+      particles.push({
+        x: cx, y: cy,
+        vx: Math.cos(a) * spd,
+        vy: Math.sin(a) * spd - 3.5,
+        size: 6 + Math.random() * 5,
+        rot: Math.random() * Math.PI,
+        vr: (Math.random() - 0.5) * 0.25,
+        color: colors[i % colors.length],
+        life: 52 + Math.floor(Math.random() * 20),
+      });
+    }
+    if (!rafId) tickConfetti();
+  }
+
+  function tickConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles = particles.filter((p) => p.life > 0);
+    for (const p of particles) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.24;
+      p.rot += p.vr;
+      p.life -= 1;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.globalAlpha = Math.min(1, p.life / 20);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+      ctx.restore();
+    }
+    if (particles.length) {
+      rafId = requestAnimationFrame(tickConfetti);
+    } else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      rafId = null;
+    }
+  }
 
   document.querySelectorAll('[data-copy-target]').forEach((btn) => {
     btn.addEventListener('click', () => {
