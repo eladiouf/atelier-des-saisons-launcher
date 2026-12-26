@@ -15,8 +15,8 @@
     "scope": "Overworld + Nether",
     "datapack": "atelier_minerais"
   },
-  "mod_count": 212,
-  "content_count": 170,
+  "mod_count": 213,
+  "content_count": 171,
   "lib_count": 42,
   "by_category": {
     "Gear & combat": 5,
@@ -41,7 +41,8 @@
     "Stockage": 1,
     "Élevage": 2,
     "Soins": 1,
-    "Exploration": 1
+    "Exploration": 1,
+    "Building & decoration": 1
   },
   "mods": [
     {
@@ -792,6 +793,12 @@
       "title": "Macaw's Windows",
       "version": "2.4.2",
       "category": "Building & déco",
+      "server": true
+    },
+    {
+      "title": "MalisisDoors Reborn",
+      "version": "1.0.14",
+      "category": "Building & decoration",
       "server": true
     },
     {

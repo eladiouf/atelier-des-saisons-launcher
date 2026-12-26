@@ -188,6 +188,15 @@ VERSION_OVERRIDES: dict[str, str] = {
 # Mods CurseForge uniquement (pas présents sur Modrinth)
 CURSEFORGE_MODS: list[dict] = [
     {
+        "slug": "malisisdoorsreborn",
+        "title": "MalisisDoors Reborn",
+        "version": "1.0.14",
+        "filename": "malisisdoorsreborn-neoforge-1.21.1-1.0.14.jar",
+        "url": "https://mediafilez.forgecdn.net/files/8896/122/malisisdoorsreborn-neoforge-1.21.1-1.0.14.jar",
+        "size": 4569532,
+        "category": "Building & decoration",
+    },
+    {
         "slug": "solcarrot",
         "title": "Spice of Life: Carrot Edition",
         "version": "1.16.6",

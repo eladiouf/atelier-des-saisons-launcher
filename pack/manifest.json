@@ -810,6 +810,12 @@
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0198_lootr-neoforge-1.21.1-1.11.38.128.jar"
   },
   {
+   "path": "mods/malisisdoorsreborn-neoforge-1.21.1-1.0.14.jar",
+   "size": 4569532,
+   "sha256": "84642baf7a77dd322d36d3a82269edd50aff0f5813b12e19d42dbbc45bf652f6",
+   "url": "https://mediafilez.forgecdn.net/files/8896/122/malisisdoorsreborn-neoforge-1.21.1-1.0.14.jar"
+  },
+  {
    "path": "mods/mcw-bridges-3.1.2-mc1.21.1neoforge.jar",
    "size": 661387,
    "sha256": "070b817d3282760d9789b22ce13779613c8b558e02012fd5884d343175d88fd9",
