@@ -79,7 +79,7 @@ CATEGORIES: dict[str, list[str]] = {
     "Mobilité": ["parcool"],
     "Soins": ["ffbandage"],
     "Élevage": ["smart-feeding-troughs", "untitled-duck-mod"],
-    "Mining": ["veinminer", "veinminer-client", "create-ore-excavation", "spelunkery"],
+    "Mining": ["just-hammers", "veinminer", "veinminer-client", "create-ore-excavation", "spelunkery"],
     "Building & déco": [
         "macaws-bridges", "macaws-doors", "macaws-roofs", "macaws-windows",
         "macaws-trapdoors", "macaws-fences-and-walls", "macaws-paths-and-pavings",
@@ -161,6 +161,7 @@ VERSION_OVERRIDES: dict[str, str] = {
     "lootr": "1.21.1-1.11.38.128",
     "sophisticated-storage": "1.21.1-1.6.31.2284",
     "untitled-duck-mod": "2.0.0-neoforge+1.21.1",
+    "just-hammers": "21.1.0",
     "simpledaycounter": "1.0.0",
     "parcool": "1.21.1-4.0.2.0",
     "dirigo": "1.21.1-1.3.0",

@@ -711,6 +711,12 @@
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0068_jei-1.21.1-neoforge-19.76.1.484.jar"
   },
   {
+   "path": "mods/just-hammers-neoforge-21.1.0.jar",
+   "size": 102969,
+   "sha256": "debc7767ab58b992076d87a719fd1a6411d077500e167b9775d9fd71ecf469f9",
+   "url": "https://cdn.modrinth.com/data/edU0NbZZ/versions/Ipfv6XHv/just-hammers-neoforge-21.1.0.jar"
+  },
+  {
    "path": "mods/kambrik-neoforge-8.0.0-beta.2.jar",
    "size": 436428,
    "sha256": "a9b14170f2eeb323261c14bf40137ae78920ce2d61d52c85cdccc45bd9f37c2c",

@@ -15,8 +15,8 @@
     "scope": "Overworld + Nether",
     "datapack": "atelier_minerais"
   },
-  "mod_count": 214,
-  "content_count": 172,
+  "mod_count": 215,
+  "content_count": 173,
   "lib_count": 42,
   "by_category": {
     "Gear & combat": 5,
@@ -31,7 +31,7 @@
     "Cuisine & gastronomie": 9,
     "Building & déco": 11,
     "Animaux & faune": 6,
-    "Mining": 4,
+    "Mining": 5,
     "Agriculture & mobilier": 10,
     "Navigation & bateaux": 2,
     "Parcours & quêtes": 1,
@@ -709,6 +709,12 @@
       "title": "Just Enough Items (JEI)",
       "version": "19.76.1.484",
       "category": "Confort & performance",
+      "server": true
+    },
+    {
+      "title": "Just Hammers",
+      "version": "21.1.0",
+      "category": "Mining",
       "server": true
     },
     {
