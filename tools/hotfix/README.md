@@ -1,0 +1,1 @@
+Correctif de fermeture Small Ships intégré au mod aeronauticshotairfix 1.1.1, sous licence 0BSD. Le fichier Java documente le mixin ; la classe compilée pour Java 21 est fournie en base64 pour produire le jar. Le script vérifie le SHA-256 du jar original avant modification.

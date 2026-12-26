@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import shutil
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -29,6 +30,191 @@ def write(rel: str, content: str) -> None:
 
 def write_json(rel: str, data: object) -> None:
     write(rel, json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+
+
+# Additional, weighted finds; original chest loot and other mods' additions stay intact.
+CHEST_LOOT = {
+    "foyer": {
+        "chests": ["minecraft:chests/village/village_plains_house", "minecraft:chests/village/village_desert_house",
+                   "minecraft:chests/village/village_savanna_house", "minecraft:chests/village/village_snowy_house",
+                   "minecraft:chests/village/village_taiga_house", "minecraft:chests/abandoned_mineshaft",
+                   "minecraft:chests/shipwreck_supply"],
+        "rolls": 1, "empty": 3,
+        "items": [("minecraft:bread",3,2,4), ("minecraft:torch",3,4,8),
+                  ("farmersdelight:tomato_seeds",2,2,4), ("farmersdelight:canvas",2,1,3),
+                  ("farmersdelight:rope",2,2,5), ("minecraft:iron_ingot",1,1,2)],
+    },
+    "exploration": {
+        "chests": ["minecraft:chests/simple_dungeon", "minecraft:chests/desert_pyramid", "minecraft:chests/jungle_temple",
+                   "minecraft:chests/stronghold_corridor", "minecraft:chests/stronghold_crossing", "minecraft:chests/pillager_outpost",
+                   "minecraft:chests/shipwreck_treasure", "minecraft:chests/buried_treasure", "aquamirae:chests/camp_barrel",
+                   "aquamirae:chests/frozen_chest", "aquamirae:chests/maze_camp_chest", "aquamirae:chests/ship_1",
+                   "aquamirae:chests/ship_2", "mowziesmobs:chests/monastery_chest", "mowziesmobs:chests/umvuthana_grove_chest"],
+        "rolls": 1, "empty": 1,
+        "items": [("minecraft:iron_ingot",3,2,5), ("minecraft:gold_ingot",2,1,3),
+                  ("minecraft:lapis_lazuli",2,3,7), ("create:iron_sheet",2,2,4),
+                  ("create:cogwheel",2,1,3), ("irons_spellbooks:arcane_essence",2,2,5),
+                  ("minecraft:golden_apple",1,1,1)],
+    },
+    "nether": {
+        "chests": ["minecraft:chests/nether_bridge", "minecraft:chests/bastion_bridge", "minecraft:chests/bastion_other",
+                   "minecraft:chests/bastion_hoglin_stable", "minecraft:chests/bastion_treasure"],
+        "rolls": 1, "empty": 0,
+        "items": [("minecraft:gold_ingot",3,2,5), ("minecraft:obsidian",2,2,4),
+                  ("minecraft:magma_cream",2,2,4), ("irons_spellbooks:arcane_essence",2,3,6),
+                  ("minecraft:diamond",1,1,2)],
+    },
+    "legendes": {
+        "chests": ["minecraft:chests/end_city_treasure", "minecraft:chests/ancient_city", "minecraft:chests/stronghold_library"],
+        "rolls": 2, "empty": 1,
+        "items": [("minecraft:diamond",2,1,3), ("minecraft:golden_apple",2,1,1),
+                  ("irons_spellbooks:arcane_essence",3,4,8), ("irons_spellbooks:blank_rune",2,1,2),
+                  ("create:iron_sheet",2,3,6), ("minecraft:lapis_lazuli",3,5,10)],
+    },
+}
+
+
+def build_chest_loot() -> None:
+    base = "config/paxi/datapacks/atelier_tresors"
+    write_json(f"{base}/pack.mcmeta", {"pack": {"pack_format": 48, "description": "Atelier des Saisons — trésors de l’exploration"}})
+    modifiers = []
+    for profile, spec in CHEST_LOOT.items():
+        entries = []
+        for item, weight, minimum, maximum in spec["items"]:
+            entry = {"type": "minecraft:item", "name": item, "weight": weight}
+            if maximum > 1:
+                entry["functions"] = [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": minimum, "max": maximum}}]
+            entries.append(entry)
+        if spec["empty"]: entries.append({"type": "minecraft:empty", "weight": spec["empty"]})
+        write_json(f"{base}/data/atelier_tresors/loot_table/chests/{profile}.json", {
+            "type": "minecraft:chest", "pools": [{"rolls": spec["rolls"], "entries": entries}]
+        })
+        for index, chest in enumerate(spec["chests"]):
+            name = f"{profile}_{index:02d}"
+            modifiers.append("atelier_tresors:" + name)
+            write_json(f"{base}/data/atelier_tresors/loot_modifiers/{name}.json", {
+                "type": "farmersdelight:add_loot_table",
+                "conditions": [{"condition": "neoforge:loot_table_id", "loot_table_id": chest}],
+                "table": f"atelier_tresors:chests/{profile}",
+            })
+    write_json(f"{base}/data/neoforge/loot_modifiers/global_loot_modifiers.json", {"replace": False, "entries": modifiers})
+
+
+def _mod_jar(pattern: str) -> Path:
+    matches = list((ROOT / "pack_stage/mods").glob(pattern))
+    if len(matches) != 1:
+        raise RuntimeError(f"Expected exactly one mod matching {pattern}; found {len(matches)}")
+    return matches[0]
+
+
+def build_integration_patches() -> None:
+    base = "config/paxi/datapacks/atelier_integrations"
+    write_json(f"{base}/pack.mcmeta", {"pack": {"pack_format": 48, "description": "Atelier — rails et Copycats"}})
+    with zipfile.ZipFile(_mod_jar("copycats-*.jar")) as jar:
+        catwalk = json.loads(jar.read("data/copycats/physics_block_properties/copycat_catwalk.json"))
+        board = json.loads(jar.read("data/copycats/physics_block_properties/copycat_board.json"))
+        if catwalk["properties"] != board["properties"] or board["selector"] != "copycats:copycat_board":
+            raise RuntimeError("Copycats physics definitions changed; review the compatibility fix")
+        write_json(f"{base}/data/copycats/physics_block_properties/copycat_catwalk.json", board)
+    with zipfile.ZipFile(_mod_jar("railways-*.jar")) as jar:
+        names = [n for n in jar.namelist() if n.startswith("data/railways/loot_table/blocks/track_") and n.endswith(".json")]
+        if not names: raise RuntimeError("No Steam 'n' Rails track loot tables found")
+        for name in names:
+            data = json.loads(jar.read(name))
+            item = "railways:" + Path(name).stem
+            drops = [e.get("name") for p in data.get("pools", []) for e in p.get("entries", []) if e.get("type") == "minecraft:item"]
+            if drops != [item] or "neoforge:conditions" in data:
+                raise RuntimeError(f"Unexpected track loot table: {name}")
+            data["neoforge:conditions"] = [{"type": "neoforge:item_exists", "item": item}]
+            write_json(f"{base}/{name}", data)
+    with zipfile.ZipFile(_mod_jar("pamhc2trees-*.jar")) as jar:
+        name = "data/pamhc2trees/loot_table/blocks/pamavocado.json"
+        source = jar.read(name).decode("utf8")
+        if source.count("pamhc2trees:pamavacado") != 1:
+            raise RuntimeError("Avocado loot changed; review the compatibility fix")
+        write_json(f"{base}/{name}", json.loads(source.replace("pamhc2trees:pamavacado", "pamhc2trees:pamavocado")))
+    with zipfile.ZipFile(_mod_jar("create-enchantment-industry-*.jar")) as jar:
+        for item in ("gem_cutter", "affix_augmentor", "brass_bookshelf", "creative_bookshelf", "ender_woven_bag", "infuser"):
+            name = f"data/create_enchantment_industry/loot_table/blocks/{item}.json"
+            data = json.loads(jar.read(name))
+            if "neoforge:conditions" in data: raise RuntimeError(f"Unexpected conditions in {name}")
+            data["neoforge:conditions"] = [{"type": "neoforge:item_exists", "item": f"create_enchantment_industry:{item}"}]
+            write_json(f"{base}/{name}", data)
+    # Farmer's Delight 1.3.4 expects "table" rather than the older "lootTable".
+    for pattern, namespace, expected in (("expandeddelight-*.jar", "expandeddelight", 5),
+                                          ("MyNethersDelight-*.jar", "mynethersdelight", 2)):
+        with zipfile.ZipFile(_mod_jar(pattern)) as jar:
+            names = [n for n in jar.namelist() if n.startswith(f"data/{namespace}/loot_modifiers/") and n.endswith(".json")
+                     and json.loads(jar.read(n)).get("type") == "farmersdelight:add_loot_table"]
+            if len(names) != expected: raise RuntimeError(f"Unexpected loot modifiers for {namespace}")
+            for name in names:
+                data = json.loads(jar.read(name))
+                if "table" in data or "lootTable" not in data: raise RuntimeError(f"Unexpected loot format: {name}")
+                data["table"] = data.pop("lootTable")
+                write_json(f"{base}/{name}", data)
+
+
+def build_animation_patches() -> None:
+    base = "config/paxi/resourcepacks/AtelierFrancais/assets"
+    with zipfile.ZipFile(_mod_jar("mowziesmobs-*.jar")) as jar:
+        for name, expected in (("elokosa", 3), ("umvuthi", 4)):
+            path = f"mowziesmobs/animations/{name}.animation.json"
+            source = jar.read("assets/" + path).decode("utf8")
+            if source.count("NaN") != expected: raise RuntimeError(f"Unexpected NaN count in {path}")
+            # The exported NaN has no usable numeric value; zero is a neutral
+            # fallback and leaves the surrounding motion expressions intact.
+            write_json(f"{base}/{path}", json.loads(source.replace("NaN", "0")))
+    with zipfile.ZipFile(_mod_jar("born_in_chaos*.jar")) as jar:
+        for name in ("babyskeleton", "babyskeletondeamon", "boneimp", "scarletpersecutor"):
+            path = f"born_in_chaos_v1/animations/{name}.animation.json"
+            data = json.loads(jar.read("assets/" + path))
+            if name == "scarletpersecutor":
+                for bone in ("right_arm", "left_arm"):
+                    frames = data["animations"]["attack"]["bones"][bone]["rotation"]
+                    assert frames["0.8333"]["vector"][0] == "-"
+                    frames["0.8333"]["vector"][0] = frames["0.0"]["vector"][0]
+            else:
+                frames = data["animations"]["idle"]["bones"]["tail"]["rotation"]
+                assert frames["4.0"]["vector"][1] == "-"
+                frames["4.0"]["vector"][1] = frames["0.0"]["vector"][1]
+            write_json(f"{base}/{path}", data)
+    with zipfile.ZipFile(_mod_jar("crittersandcompanions-*.jar")) as jar:
+        path = "crittersandcompanions/animations/entity/baby_snail.animation.json"
+        data = json.loads(jar.read("assets/" + path))
+        adult = json.loads(jar.read("assets/crittersandcompanions/animations/entity/snail.animation.json"))
+        if 'easeInOutSine' not in json.dumps(data["animations"]["sit"]):
+            raise RuntimeError("Baby snail animation changed; review the compatibility fix")
+        # The adult uses the same bone names and supplies a valid sitting pose.
+        data["animations"]["sit"] = adult["animations"]["sit"]
+        write_json(f"{base}/{path}", data)
+
+
+def build_recipe_repairs() -> None:
+    """Repair broken cross-mod recipes while preserving the intended juicer path."""
+    base = "config/paxi/datapacks/atelier_recettes"
+    write_json(f"{base}/pack.mcmeta", {
+        "pack": {"pack_format": 48, "description": "Atelier des Saisons — recettes compatibles"}
+    })
+    # Cultural Delight refers to an item renamed by Farmer's Delight 1.21.1.
+    # Keep the original recipe and accept the doughs already shared by the pack.
+    write_json(f"{base}/data/c/tags/item/foods/dough.json", {
+        "replace": False, "values": ["farmersdelight:wheat_dough"]
+    })
+    write_json(f"{base}/data/brewinandchewin/recipe/pizza_from_dough.json", {
+        "type": "culturaldelights:baking", "cooktime": 600,
+        "ingredients": [
+            {"tag": "c:foods/dough"}, {"item": "farmersdelight:tomato_sauce"},
+            {"item": "farmersdelight:beef_patty"}, {"item": "minecraft:brown_mushroom"},
+            {"item": "brewinandchewin:flaxen_cheese_wedge"},
+        ],
+        "result": {"id": "brewinandchewin:pizza"},
+        "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "brewinandchewin"}],
+    })
+    # Expanded Delight intentionally disables these recipes in favour of its
+    # juicer, but its "never" condition is not registered in NeoForge 21.1.
+    for recipe in ("data/farmersdelight/recipe/melon_juice.json",
+                   "data/farmersrespite/recipe/brewing/melon_juice_from_water.json"):
+        write_json(f"{base}/{recipe}", {"neoforge:conditions": [{"type": "neoforge:false"}]})
 
 
 def build_compat_datapack() -> None:
@@ -4398,17 +4584,27 @@ def build_ore_datapack() -> None:
 
 def main() -> None:
     # Nettoie uniquement ce que ce script génère (pas les shaderpacks / Fresh Animations)
-    for rel in ["config/paxi/datapacks/atelier_compat", "config/paxi/datapacks/atelier_minerais",
+    for rel in ["config/paxi/datapacks/atelier_compat", "config/paxi/datapacks/atelier_minerais", "config/paxi/datapacks/atelier_recettes", "config/paxi/datapacks/atelier_integrations", "config/paxi/datapacks/atelier_tresors",
                 "config/paxi/resourcepacks/AtelierFrancais",
-                "config/sereneseasons", "config/thirst", "config/questlog", "config/particlerain", "defaultoptions"]:
+                "config/sereneseasons", "config/thirst", "config/questlog", "config/ftbquests",
+                "config/paxi/datapacks/atelier_chroniques", "config/particlerain", "defaultoptions"]:
         p = OV / rel
         if p.exists():
             shutil.rmtree(p)
     build_compat_datapack()
+    build_recipe_repairs()
+    build_chest_loot()
+    build_integration_patches()
     build_ore_datapack()
     build_french_pack()
+    build_animation_patches()
     build_configs()
     build_questlog()
+    # Questlog definitions are used as migration input only; the shipped pack
+    # exposes a single quest system, FTB Quests.
+    from build_ftb_quests import build as build_ftb_quests
+    build_ftb_quests()
+    shutil.rmtree(OV / "config/questlog")
     files = sorted(str(p.relative_to(OV)).replace("\\", "/") for p in OV.rglob("*") if p.is_file())
     print(f"Overrides générés: {len(files)} fichiers")
     for f in files:

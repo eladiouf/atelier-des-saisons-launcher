@@ -1,49 +1,16 @@
-# Atelier des Saisons — installateur & pack
+# Atelier des Saisons
 
-> **Fabrique. Cultive. Explore. Survole.**
+**Version client : 1.8.0** · Minecraft 1.21.1 · NeoForge 21.1.268 · 205 mods.
 
-**Atelier des Saisons** est un modpack **vanilla+** pour **Minecraft 1.21.1 / NeoForge 21.1.268**, pensé pour jouer à plusieurs (amis sur Freesm Launcher, comptes hors-ligne ou Ely.by). Il est **entièrement séparé de Beyond Depth** : aucun fichier, aucune instance, aucun serveur ni raccourci de Beyond Depth n'est modifié.
+Les **Chroniques de l’Atelier** utilisent FTB Quests : 16 chapitres et 170 quêtes en français, quatre actes, une progression des armes aux boss et des trésors supplémentaires dans 30 types de coffres. Les minerais ×3 restent actifs dans les nouveaux chunks.
 
-| | |
-|---|---|
-| **Version du pack** | 1.7.0 |
-| **Minecraft** | 1.21.1 |
-| **Loader** | NeoForge 21.1.268 |
-| **Java** | Java 21 (64 bits) |
-| **Mods** | 203 mods : 164 contenus + 39 bibliothèques (~558 Mo de jars) |
-| **RAM** | 6 Go alloués par défaut (7 Go conseillés sur un PC 16 Go) |
-| **Dépôt** | `eladiouf/atelier-des-saisons-launcher` |
+La migration conserve les mondes et les réglages, mais **la progression Questlog n’est pas transférée automatiquement** vers FTB Quests. Sauvegarde tes mondes avant la mise à jour.
 
----
+**Serveur :** le serveur et le pack serveur v1.5.0 ne sont pas mis à jour avec cette version. Le client v1.8.0 et le serveur v1.5.0 ne sont pas alignés ; leur mise en compatibilité sera réalisée séparément.
 
-## Télécharger et installer
+Téléchargement : [Setup client](https://github.com/eladiouf/atelier-des-saisons-launcher/releases/latest/download/AtelierDesSaisons-Setup.exe). SHA-256 : `077d8f13f33d0b6e43852d90e09bfb3f20eb839786d794cd153a83c92c93df44`.
 
-**Site de présentation (à envoyer aux amis) :**
-https://eladiouf.github.io/atelier-des-saisons-launcher/
-
-**Lien direct de téléchargement :**
-https://github.com/eladiouf/atelier-des-saisons-launcher/releases/latest/download/AtelierDesSaisons-Setup.exe
-
-1. Télécharge `AtelierDesSaisons-Setup.exe`.
-2. Exécute-le (Windows SmartScreen : **Informations complémentaires → Exécuter quand même**).
-3. Choisis ton pseudo (3 à 16 caractères, lettres/chiffres/`_`), puis clique sur **Installer Atelier des Saisons**.
-4. Une fois l'installation terminée, clique sur **Lancer Atelier des Saisons** (ou utilise le raccourci **Atelier des Saisons** créé sur le Bureau / le Menu Démarrer).
-
-L'installateur s'occupe de tout :
-
-- **Java 21** : réutilise un Java 21 déjà présent sur le PC (JAVA_HOME, PATH, Adoptium, Oracle, Zulu, Microsoft, etc.) ou installe un JRE Temurin 21 portable dans `%LOCALAPPDATA%\AtelierDesSaisons\Java` ;
-- **Freesm Launcher 3.0.0** portable dans `%LOCALAPPDATA%\AtelierDesSaisons\Launcher`, avec l'instance **Atelier-des-Saisons** (NeoForge 21.1.268) ;
-- **le pack complet** : 203 mods vérifiés SHA-256 + configurations, Parcours Questlog (16 chapitres, 163 quêtes), soif modérée, bateaux, arbres géants, vergers, shaderpacks, resource packs et datapacks Paxi `atelier_compat` (compatibilité) et `atelier_minerais` (minerais ×3 en Overworld et Nether) ;
-- **le serveur préchargé** : `game.verycloud.fr:25577` est automatiquement ajouté dans `servers.dat` (onglet Multijoueur) à l'installation et à la mise à jour ;
-- **un compte hors-ligne** (aucun mot de passe demandé) ; un compte **Ely.by** peut être ajouté ensuite dans Freesm (optionnel, pour les skins) ;
-- les **raccourcis** Bureau / Menu Démarrer.
-
-### Tu as déjà installé Atelier des Saisons ?
-
-- **Depuis v1.0.0–v1.6.0** : relance simplement le **nouveau Setup v1.7.0** : il met à jour l'application et le pack (**minerais ×3** en Overworld et Nether ; Parcours Questlog 16 chapitres / 163 quêtes ; profil graphique très optimisé pour PC modestes, **shaders désactivés par défaut**) et **conserve ton compte, tes sauvegardes, tes réglages personnalisés, Java et Freesm**.
-- **Ensuite** : le raccourci **Atelier des Saisons** lance l'application qui vérifie et applique automatiquement les mises à jour du pack (delta : seuls les fichiers manquants ou modifiés sont téléchargés), puis lance le jeu.
-
----
+Les fichiers FTB sont téléchargés depuis le dépôt officiel FTB. Aeronautics Hot Air Fix, sous licence 0BSD, contient un correctif de compatibilité pour la fermeture de Small Ships.
 
 ## Nouveautés v1.7.0 — Minerais ×3
 

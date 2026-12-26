@@ -29,7 +29,7 @@ import requests
 DEFAULT_REPO = "eladiouf/atelier-des-saisons-launcher"
 DEFAULT_RELEASE = "pack-v1"
 PACK_NAME = "Atelier des Saisons"
-PACK_VERSION = "1.7.0"
+PACK_VERSION = "1.8.0"
 PACK_MC = "1.21.1"
 PACK_NEOFORGE = "21.1.268"
 MANIFEST_URL_TEMPLATE = "https://github.com/{repo}/releases/download/{tag}/{asset}"
@@ -205,7 +205,7 @@ def build_overrides_zip(overrides_dir: Path, out_zip: Path) -> tuple[str, int, i
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default=DEFAULT_REPO)
-    ap.add_argument("--release", default=DEFAULT_RELEASE)
+    ap.add_argument("--release", default=f"v{PACK_VERSION}")
     ap.add_argument("--project-dir", default=str(Path(__file__).resolve().parent.parent))
     ap.add_argument("--workers", type=int, default=5)
     ap.add_argument("--skip-upload", action="store_true")
@@ -227,6 +227,7 @@ def main() -> int:
     # Réutilise les noms d'assets existants (manifeste précédent) pour ne pas réuploader
     # les mods inchangés quand l'ordre alphabétique change.
     prev_assets: dict[str, str] = {}
+    prev_entries: dict[str, dict] = {}
     prev_idx = 0
     prev_manifest_path = project / "pack" / "manifest.json"
     if prev_manifest_path.is_file():
@@ -234,6 +235,7 @@ def main() -> int:
             prev = json.loads(prev_manifest_path.read_text(encoding="utf-8"))
             for e in prev.get("files") or []:
                 if e.get("path") and e.get("asset"):
+                    prev_entries[e["path"]] = e
                     prev_assets[e["path"]] = e["asset"]
                     m = re.match(r"ads_(\d+)_", e["asset"])
                     if m:
@@ -274,7 +276,7 @@ def main() -> int:
             f"l'installateur et l'updater.\n\n"
             f"- {meta['mod_count']} mods ({meta['content_count']} contenus + {meta['library_count']} bibliothèques)\n"
             f"- Shaders, resource packs, configurations, datapacks `atelier_compat` et `atelier_minerais` (minerais ×3) et corrections françaises\n"
-            f"- Pack serveur NeoForge {PACK_MC} dans les assets de la release applicative v{PACK_VERSION}\n\n"
+            "- Le pack serveur sera mis à jour séparément.\n\n"
             "Chaque fichier est vérifié par SHA-256 via `pack/manifest.json`.",
         )
         release_id = rel_obj["id"]
@@ -286,6 +288,21 @@ def main() -> int:
             if not src.is_file():
                 raise SystemExit(f"Fichier manquant: {src}")
             rel_path = f"mods/{m['filename']}"
+            if m.get("source") == "ftb-maven":
+                artifact = m["slug"] + "-neoforge"
+                entries_for_upload.append({
+                    "path": rel_path, "size": src.stat().st_size,
+                    "sha256": sha256_file(src), "source": str(src),
+                    "url": f"https://maven.ftb.dev/releases/dev/ftb/mods/{artifact}/{m['version']}/{m['filename']}",
+                })
+                continue
+            previous = prev_entries.get(rel_path)
+            digest = sha256_file(src)
+            if previous and previous.get("sha256") == digest and previous.get("size") == src.stat().st_size and previous.get("url"):
+                entries_for_upload.append({"path": rel_path, "size": src.stat().st_size,
+                                           "sha256": digest, "source": str(src),
+                                           "asset": previous["asset"], "url": previous["url"], "reuse": True})
+                continue
             asset = asset_for(rel_path, m["filename"])
             entries_for_upload.append({
                 "path": rel_path,
@@ -296,7 +313,7 @@ def main() -> int:
                 "url": MANIFEST_URL_TEMPLATE.format(repo=repo, tag=tag, asset=quote(asset)),
             })
         upload_tasks = [(ov_asset, str(ov_zip_path), "configs, shaders, packs et datapack")]
-        upload_tasks += [(e["asset"], e["source"], e["path"]) for e in entries_for_upload]
+        upload_tasks += [(e["asset"], e["source"], e["path"]) for e in entries_for_upload if "asset" in e and not e.get("reuse")]
         total = len(upload_tasks)
         total_bytes = sum(os.path.getsize(p) for _, p, _ in upload_tasks)
         lock = threading.Lock()
@@ -316,7 +333,7 @@ def main() -> int:
                             done["bytes"] += os.path.getsize(path)
                             done["skipped"] += 1
                         return
-                    gh.delete_asset(ex["id"])
+                    raise RuntimeError(f"Asset existant différent : {asset_name}; aucun fichier supprimé")
                 gh.upload_asset(release_id, asset_name, path, label=label)
                 with lock:
                     done["n"] += 1
@@ -349,6 +366,21 @@ def main() -> int:
         for m in sorted(mods, key=lambda x: x["filename"].lower()):
             src = project / "pack_stage" / "mods" / m["filename"]
             rel_path = f"mods/{m['filename']}"
+            if m.get("source") == "ftb-maven":
+                artifact = m["slug"] + "-neoforge"
+                entries_for_upload.append({
+                    "path": rel_path, "size": src.stat().st_size,
+                    "sha256": sha256_file(src), "source": str(src),
+                    "url": f"https://maven.ftb.dev/releases/dev/ftb/mods/{artifact}/{m['version']}/{m['filename']}",
+                })
+                continue
+            previous = prev_entries.get(rel_path)
+            digest = sha256_file(src)
+            if previous and previous.get("sha256") == digest and previous.get("size") == src.stat().st_size and previous.get("url"):
+                entries_for_upload.append({"path": rel_path, "size": src.stat().st_size,
+                                           "sha256": digest, "source": str(src),
+                                           "asset": previous["asset"], "url": previous["url"], "reuse": True})
+                continue
             asset = asset_for(rel_path, m["filename"])
             entries_for_upload.append({
                 "path": rel_path,
@@ -376,7 +408,7 @@ def main() -> int:
             "files": ov_count,
             "url": MANIFEST_URL_TEMPLATE.format(repo=repo, tag=tag, asset=quote(ov_asset)),
         },
-        "files": [{k: v for k, v in e.items() if k != "source"} for e in entries_for_upload],
+        "files": [{k: v for k, v in e.items() if k not in ("source", "reuse")} for e in entries_for_upload],
     }
     if not args.no_manifest:
         out = project / "pack" / "manifest.json"

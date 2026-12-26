@@ -86,7 +86,7 @@ CATEGORIES: dict[str, list[str]] = {
         "guard-villagers", "villagersplus", "villager-names-serilum",
         "village-taverns", "bountiful", "chefs-delight", "open-parties-and-claims",
     ],
-    "Parcours & quêtes": ["questlog"],
+    "Parcours & quêtes": [],
     "Visuel & voix": [
         "simple-voice-chat", "iris", "colorwheel", "aeronautics-hot-air-fix",
         "entity-model-features", "entitytexturefeatures", "3dskinlayers",
@@ -150,7 +150,6 @@ VERSION_OVERRIDES: dict[str, str] = {
     "delight-lib": "26.05.18-1.21-neoforge",
     "brewin-and-chewin": "4.5.0+1.21.1-neoforge",
     "cooking-for-blockheads": "21.1.26+neoforge-1.21.1",
-    "questlog": "3.6.0-1.21.1-neoforge",
     "travelers-titles": "1.21.1-NeoForge-5.1.3",
     "better-advancements": "0.4.3.21",  # dernière bêta (pas de release)
     # Finition, multijoueur & navigation (v1.4.0)
@@ -481,6 +480,23 @@ def main() -> int:
             "required_by": m.get("required_by", []),
         }
 
+    # FTB's official Maven artifacts are not available through Modrinth.
+    ftb_releases = [
+        ("ftb-quests", "2101.1.42", 1748879, "e458a70ce2eae777a406ace7775b05b4e49881a914e7680be70dc598548240ec117ef255035f5b9fa4742cd106d91c41737078a0265f34683b7603c95f80c709"),
+        ("ftb-library", "2101.1.41", 1709635, "aa924709204103a4bd60186e463d0172448c8f4806eb8799bf6facb80d98e9987581df50865033c9e7423d495836509e2b9ef7a9e5800480e0c02d3d4218820c"),
+        ("ftb-teams", "2101.1.9", 291847, "f1542136eb2c857c9f278a2fe5b605186f2e1307c1b217812ed3f677b9ef5af01d86cb8269a5ce039325312f7d3f5d2ccb94c364a5aea52c28455de86e1cff9d"),
+    ]
+    for slug, version, size, sha512 in ftb_releases:
+        artifact = f"{slug}-neoforge"
+        filename = f"{artifact}-{version}.jar"
+        selected[f"ftb:{slug}"] = {
+            "slug": slug, "project_id": None, "title": slug,
+            "version": version, "version_type": "release", "date": "",
+            "category": "Parcours & quêtes" if slug == "ftb-quests" else "Bibliothèques",
+            "source": "ftb-maven", "filename": filename, "size": size,
+            "url": f"https://maven.ftb.dev/releases/dev/ftb/mods/{artifact}/{version}/{filename}",
+            "hashes": {"sha512": sha512}, "client_side": "required", "server_side": "required",
+        }
     log(f"Résolution terminée: {len(selected)} mods")
 
     # Téléchargement des mods
@@ -496,6 +512,17 @@ def main() -> int:
             sha1=hashes.get("sha1"),
             sha512=hashes.get("sha512"),
         )
+        if e["slug"] == "aeronautics-hot-air-fix":
+            from build_smallships_fix import PATCHED_NAME, make_patched_jar
+            patched = STAGE / "mods" / PATCHED_NAME
+            make_patched_jar(dest, patched)
+            upstream = BUILD / "upstream" / dest.name
+            upstream.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(dest, upstream)
+            dest = patched
+            e["filename"] = PATCHED_NAME
+            e["version"] = "1.1.1-atelier.1"
+            e["source"] = "atelier-0bsd"
         sha = sha256_file(dest)
         size = dest.stat().st_size
         # Renseigne la taille réelle (utile pour Framework)
