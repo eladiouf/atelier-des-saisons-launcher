@@ -275,9 +275,8 @@ def create_shortcuts(install_dir: Path) -> list[Path]:
     if os.environ.get("ATELIER_SAISONS_NO_SHORTCUTS") == "1":
         return []
     exe = paths.installed_exe(install_dir)
-    freesm = paths.launcher_exe(install_dir)
-    target = freesm if freesm.is_file() else exe
-    args = "" if target == freesm else "--play"
+    target = exe
+    args = f'--desktop-launch --dir "{install_dir}"'
     made: list[Path] = []
     for base in (paths.desktop_dir(), paths.start_menu_programs_dir()):
         try:

@@ -8,7 +8,7 @@ La migration conserve les mondes et les réglages, mais **la progression Questlo
 
 **Serveur :** le serveur et le pack serveur v1.5.0 ne sont pas mis à jour avec cette version. Le client v1.9.0 et le serveur v1.5.0 ne sont pas alignés ; leur mise en compatibilité sera réalisée séparément.
 
-Téléchargement : [Setup client](https://github.com/eladiouf/atelier-des-saisons-launcher/releases/latest/download/AtelierDesSaisons-Setup.exe). SHA-256 : `f1e0190c962ee2a64dbb5be74fe41be0ef507a52f35673538f25eeb9eff634fa`.
+Téléchargement : [Setup client](https://github.com/eladiouf/atelier-des-saisons-launcher/releases/latest/download/AtelierDesSaisons-Setup.exe). SHA-256 : `67a02e5230365be533ec52db7e35903df951e5972e50ea132670a068038d7a5a`.
 
 Les fichiers FTB sont téléchargés depuis le dépôt officiel FTB. Aeronautics Hot Air Fix, sous licence 0BSD, contient un correctif de compatibilité pour la fermeture de Small Ships.
 

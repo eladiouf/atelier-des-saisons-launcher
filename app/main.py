@@ -63,6 +63,15 @@ def main(argv: list[str] | None = None) -> int:
                 pass
         return cli_install(install_dir, username)
 
+    if "--desktop-launch" in args:
+        from .ui_desktop_launch import run
+        install_dir = paths.get_install_dir()
+        if "--dir" in args:
+            index = args.index("--dir") + 1
+            if index < len(args):
+                install_dir = Path(args[index])
+        return run(install_dir)
+
     if "--sync" in args:
         if os.environ.get("ATELIER_SAISONS_SKIP_SYNC") == "1":
             return 0
