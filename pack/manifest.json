@@ -4,16 +4,16 @@
  "pack_version": "1.9.0",
  "minecraft": "1.21.1",
  "loader": "neoforge-21.1.268",
- "generated_at": "2026-12-26T13:14:06+00:00",
+ "generated_at": "2026-12-26T13:35:22+00:00",
  "repo": "eladiouf/atelier-des-saisons-launcher",
  "release": "v1.9.0",
  "bundle": {
   "path": "overrides",
-  "asset": "ads_overrides_d397ed5d36d5.zip",
-  "size": 2000511,
-  "sha256": "d397ed5d36d586f9b9dde6f6b43a6eb33464a0f3fc7e384e2ee7d92d88bd2a4f",
-  "files": 811,
-  "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/v1.9.0/ads_overrides_d397ed5d36d5.zip"
+  "asset": "ads_overrides_35449ea2c51f.zip",
+  "size": 2053167,
+  "sha256": "35449ea2c51fb5b75f990f1a03f668f1c651e820ffed2de0500c19f7eb64c63e",
+  "files": 853,
+  "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/v1.9.0/ads_overrides_35449ea2c51f.zip"
  },
  "files": [
   {
@@ -365,12 +365,6 @@
    "sha256": "84188457b9ef22e74113f1856fca7ffeb1195445627bfdf976f2e3006f0f3f5b",
    "asset": "ads_0176_curios-neoforge-9.6.1_1.21.1.jar",
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0176_curios-neoforge-9.6.1_1.21.1.jar"
-  },
-  {
-   "path": "mods/daycounter-1.0.0-neoforge-1.21.1.jar",
-   "size": 124018,
-   "sha256": "af1dbe858744fb757b9e8b3cabe02dc2d684889818dc8dfe7809af5a18fa0acc",
-   "url": "https://cdn.modrinth.com/data/zMVUM7bb/versions/K4FR1odD/daycounter-1.0.0-neoforge-1.21.1.jar"
   },
   {
    "path": "mods/deeperdarker-neoforge-1.21.1-1.4.1.jar",
