@@ -56,7 +56,7 @@ SHORT_TITLES = {
     'bo08_lord_pumpkinhead': 'Roi des citrouilles', 'bo09_mutants': 'Mutants',
     'bo10_trois_fleaux': 'Trois Fléaux', 'bo11_cornelia_maze': 'Reines des glaces',
     'bo12_shipbreaker': 'Briseur de navires', 'bo15_legende': 'Légende',
-    'bo16_ender_dragon': 'Dragon de l’End', 'ar00_premiere_lame': 'Première lame',
+    'bo16_ender_dragon': 'Dragon final', 'ar00_premiere_lame': 'Première lame',
     'h01_printemps': 'Printemps', 'h02_ete': 'Été', 'h03_automne': 'Automne', 'h04_hiver': 'Hiver',
 }
 SEASONS = {
@@ -217,16 +217,16 @@ def build():
              'Le premier foyer réclame des outils simples. Fabrique une épée et une hache de pierre pour défendre ton atelier.',
              'minecraft:stone_sword',[craft('minecraft:stone_sword'),craft('minecraft:stone_axe')],[xp(25)],['p03_etabli'])
     newquest(qs,'bo16_ender_dragon','boss','Le Dragon de l’Éclipse',
-             'Le Dragon garde le ciel de l’End. Vaincs-le pour retrouver le sceau de l’Automne.',
-             'minecraft:dragon_head',[kill('minecraft:ender_dragon')],[xp(600)],['x05_end','ar06_diamant'])
+             'Ultime épreuve de l’Atelier. Termine l’Automne, complète ton arsenal et vaincs le Wither avant d’affronter le Dragon de l’End.',
+             'minecraft:dragon_head',[kill('minecraft:ender_dragon')],[xp(1200)],['x05_end','h03_automne','ar09_arsenal','bo17_wither'])
     newquest(qs,'bo17_wither','boss','Le Fléau',
              'Le Wither menace le dernier foyer. Invoque-le et vaincs-le pour ouvrir la route du Cœur.',
              'minecraft:wither_skeleton_skull',[kill('minecraft:wither')],[xp(500)],['bo14_dead_king','ar08_trempe_ultime'])
     chronicles=[
       ('h01_printemps','Chronique I — Le Réveil', 'Le premier foyer reprend vie. L’eau, le pain et le fer ont rendu l’espoir à l’Atelier.', ['p07_waystone','e04_gourde','c03_marmite','f03_ferme_charme','a05_elevage','ar04_acier','bo01_wroughtnaut'],150,'minecraft:oak_sapling'),
       ('h02_ete','Chronique II — L’Essor', 'Les roues tournent et les voiles se lèvent. Le sceau de l’Été réchauffe de nouveau le Cœur.', ['bo02_frostmaw','bo03_umvuthi_naga','bo09_mutants','cr08_fer_industriel','n03_coggue','t08_oceanographe','b04_ponts','q03_mobilier','ar01_steampunk'],250,'minecraft:sunflower'),
-      ('h03_automne','Chronique III — Les Ombres', 'Tu as traversé les mers, les profondeurs et l’End. Le troisième sceau éclaire les ombres.', ['bo08_lord_pumpkinhead','bo10_trois_fleaux','bo12_shipbreaker','bo16_ender_dragon','m06_grimoire_fer','ex06_incendium','pr05_autre_cote','ar07_abyssal'],400,'minecraft:pumpkin'),
-      ('h04_hiver','Chronique IV — Le Cœur', 'Les quatre foyers brillent à nouveau. Le Cœur des Saisons bat, et l’Atelier retrouve son avenir.', ['bo15_legende'],2000,'minecraft:nether_star')]
+      ('h03_automne','Chronique III — Les Ombres', 'Tu as traversé les mers, les profondeurs et l’End. Le troisième sceau éclaire les ombres.', ['bo08_lord_pumpkinhead','bo10_trois_fleaux','bo12_shipbreaker','m06_grimoire_fer','ex06_incendium','pr05_autre_cote','ar07_abyssal'],400,'minecraft:pumpkin'),
+      ('h04_hiver','Chronique IV — Le Cœur', 'Le Dragon de l’End est tombé. Le Cœur des Saisons bat à nouveau : tu as terminé la campagne de l’Atelier.', ['bo15_legende'],2000,'minecraft:nether_star')]
     for key,title,desc,deps,exp,icon in chronicles:
         newquest(qs,key,'main',title,desc,icon,[{'type':'questlog:read'}],[xp(exp)],deps)
     # These links are already implied by the boss branches. Adding them to the
@@ -303,7 +303,9 @@ def build():
             if key in ('a05_elevage','f09_poulailler'):
                 description+=' Pour cette quête, une reproduction de cette espèce suffit.'
             shape, size = quest_shape(chapter, key)
-            if not any(parent in positions for parent in graph[key]):
+            if key == 'bo16_ender_dragon':
+                shape, size = 'diamond', 1.65
+            elif not any(parent in positions for parent in graph[key]):
                 shape, size = 'diamond', 1.35
             lore = LORE.get(chapter)
             description_lines = [f'&6{SEASONS[chapter]} — Journal du Maître', lore, description] if lore else [description]

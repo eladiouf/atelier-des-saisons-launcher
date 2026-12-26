@@ -4,16 +4,16 @@
  "pack_version": "1.9.0",
  "minecraft": "1.21.1",
  "loader": "neoforge-21.1.268",
- "generated_at": "2026-12-26T11:42:39+00:00",
+ "generated_at": "2026-12-26T13:14:06+00:00",
  "repo": "eladiouf/atelier-des-saisons-launcher",
  "release": "v1.9.0",
  "bundle": {
   "path": "overrides",
-  "asset": "ads_overrides_46c97dac5a0e.zip",
-  "size": 1860217,
-  "sha256": "46c97dac5a0eb379997c01a04a59c610c20af643ba2fa9edc4bd4b43782b97dc",
-  "files": 520,
-  "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/v1.9.0/ads_overrides_46c97dac5a0e.zip"
+  "asset": "ads_overrides_d397ed5d36d5.zip",
+  "size": 2000511,
+  "sha256": "d397ed5d36d586f9b9dde6f6b43a6eb33464a0f3fc7e384e2ee7d92d88bd2a4f",
+  "files": 811,
+  "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/v1.9.0/ads_overrides_d397ed5d36d5.zip"
  },
  "files": [
   {
