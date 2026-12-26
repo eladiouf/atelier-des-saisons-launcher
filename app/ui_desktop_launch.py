@@ -1,6 +1,9 @@
 """Show the desktop launch question before opening Freesm."""
 from pathlib import Path
+import ctypes
+import os
 import subprocess
+import sys
 import tkinter as tk
 from tkinter import messagebox
 
@@ -31,7 +34,19 @@ def run(install_dir: Path) -> int:
 
     def launch() -> None:
         try:
-            subprocess.Popen([str(launcher)], cwd=launcher.parent)
+            # Freesm starts the frozen sync helper after this process exits.
+            # Give it an independent PyInstaller runtime and DLL search path.
+            env = {
+                key: value for key, value in os.environ.items()
+                if not key.upper().startswith("_PYI_")
+            }
+            if sys.platform == "win32" and getattr(sys, "frozen", False):
+                ctypes.windll.kernel32.SetDllDirectoryW(None)
+            try:
+                subprocess.Popen([str(launcher)], cwd=launcher.parent, env=env)
+            finally:
+                if sys.platform == "win32" and getattr(sys, "frozen", False):
+                    ctypes.windll.kernel32.SetDllDirectoryW(sys._MEIPASS)
         except OSError as exc:
             messagebox.showerror("Freesm Launcher", str(exc), parent=window)
             tk.Button(controls, text="Réessayer", command=launch).pack(side="left")
