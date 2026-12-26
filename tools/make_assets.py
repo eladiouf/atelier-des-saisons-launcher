@@ -140,8 +140,9 @@ def make_hero(icon: Image.Image) -> Image.Image:
     glow = glow.filter(ImageFilter.GaussianBlur(36))
     img = Image.alpha_composite(img, glow)
     draw = ImageDraw.Draw(img)
-    # Roue
-    draw_wheel(draw, W * ss * 0.5, H * ss * 0.21, 46, ss)
+    emblem_size = 124 * ss
+    emblem = icon.resize((emblem_size, emblem_size), Image.LANCZOS)
+    img.alpha_composite(emblem, ((W * ss - emblem_size) // 2, -6 * ss))
     # Textes
     f_title = font(int(28 * ss), True)
     f_sub = font(int(10 * ss), True, "segoeuib.ttf")
@@ -171,13 +172,18 @@ def draw_rounded_icon(base: Image.Image, size: int) -> Image.Image:
 
 
 def main() -> None:
-    icon_big = make_icon(1024)
-    icon_big.resize((400, 400), Image.LANCZOS).save(ASSETS / "icon.png")
-    icon_big.resize((256, 256), Image.LANCZOS).save(ASSETS / "icon_256.png")
-    make_logo(icon_big).save(ASSETS / "logo_rounded.png")
-    make_hero(icon_big).save(ASSETS / "hero.png")
-    rounded = draw_rounded_icon(icon_big, 512)
-    rounded.save(ASSETS / "icon.ico", format="ICO", sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
+    with Image.open(ASSETS / "atelier-emblem.png") as source:
+        emblem = source.convert("RGBA")
+    emblem.resize((400, 400), Image.LANCZOS).save(ASSETS / "icon.png")
+    icon = emblem.resize((256, 256), Image.LANCZOS)
+    icon.save(ASSETS / "icon_256.png")
+    icon.save(ASSETS / "logo_rounded.png")
+    make_hero(emblem).save(ASSETS / "hero.png")
+    emblem.save(ASSETS / "icon.ico", format="ICO",
+                sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
+    web_assets = ASSETS.parent / "docs" / "assets"
+    icon.save(web_assets / "logo_rounded.png")
+    icon.save(web_assets / "favicon.png")
     print("Assets générés dans", ASSETS)
 
 
