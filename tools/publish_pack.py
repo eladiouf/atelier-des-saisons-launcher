@@ -29,7 +29,7 @@ import requests
 DEFAULT_REPO = "eladiouf/atelier-des-saisons-launcher"
 DEFAULT_RELEASE = "pack-v1"
 PACK_NAME = "Atelier des Saisons"
-PACK_VERSION = "1.6.0"
+PACK_VERSION = "1.7.0"
 PACK_MC = "1.21.1"
 PACK_NEOFORGE = "21.1.268"
 MANIFEST_URL_TEMPLATE = "https://github.com/{repo}/releases/download/{tag}/{asset}"
@@ -273,7 +273,7 @@ def main() -> int:
             f"Ressources du modpack **{PACK_NAME}** (Minecraft {PACK_MC} / NeoForge {PACK_NEOFORGE}) utilisées par "
             f"l'installateur et l'updater.\n\n"
             f"- {meta['mod_count']} mods ({meta['content_count']} contenus + {meta['library_count']} bibliothèques)\n"
-            f"- Shaders, resource packs, configurations, datapack de compatibilité et corrections françaises\n"
+            f"- Shaders, resource packs, configurations, datapacks `atelier_compat` et `atelier_minerais` (minerais ×3) et corrections françaises\n"
             f"- Pack serveur NeoForge {PACK_MC} dans les assets de la release applicative v{PACK_VERSION}\n\n"
             "Chaque fichier est vérifié par SHA-256 via `pack/manifest.json`.",
         )

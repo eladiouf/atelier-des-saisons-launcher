@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Version du pack** | 1.6.0 |
+| **Version du pack** | 1.7.0 |
 | **Minecraft** | 1.21.1 |
 | **Loader** | NeoForge 21.1.268 |
 | **Java** | Java 21 (64 bits) |
@@ -33,17 +33,25 @@ L'installateur s'occupe de tout :
 
 - **Java 21** : réutilise un Java 21 déjà présent sur le PC (JAVA_HOME, PATH, Adoptium, Oracle, Zulu, Microsoft, etc.) ou installe un JRE Temurin 21 portable dans `%LOCALAPPDATA%\AtelierDesSaisons\Java` ;
 - **Freesm Launcher 3.0.0** portable dans `%LOCALAPPDATA%\AtelierDesSaisons\Launcher`, avec l'instance **Atelier-des-Saisons** (NeoForge 21.1.268) ;
-- **le pack complet** : 203 mods vérifiés SHA-256 + configurations, Parcours Questlog (16 chapitres, 163 quêtes), soif modérée, bateaux, arbres géants, vergers, shaderpacks, resource packs et datapack de compatibilité ;
+- **le pack complet** : 203 mods vérifiés SHA-256 + configurations, Parcours Questlog (16 chapitres, 163 quêtes), soif modérée, bateaux, arbres géants, vergers, shaderpacks, resource packs et datapacks Paxi `atelier_compat` (compatibilité) et `atelier_minerais` (minerais ×3 en Overworld et Nether) ;
 - **le serveur préchargé** : `game.verycloud.fr:25577` est automatiquement ajouté dans `servers.dat` (onglet Multijoueur) à l'installation et à la mise à jour ;
 - **un compte hors-ligne** (aucun mot de passe demandé) ; un compte **Ely.by** peut être ajouté ensuite dans Freesm (optionnel, pour les skins) ;
 - les **raccourcis** Bureau / Menu Démarrer.
 
 ### Tu as déjà installé Atelier des Saisons ?
 
-- **Depuis v1.0.0–v1.5.1** : relance simplement le **nouveau Setup v1.6.0** : il met à jour l'application et le pack (Parcours Questlog 16 chapitres / 163 quêtes ; profil graphique très optimisé pour PC modestes, **shaders désactivés par défaut**) et **conserve ton compte, tes sauvegardes, tes réglages personnalisés, Java et Freesm**.
+- **Depuis v1.0.0–v1.6.0** : relance simplement le **nouveau Setup v1.7.0** : il met à jour l'application et le pack (**minerais ×3** en Overworld et Nether ; Parcours Questlog 16 chapitres / 163 quêtes ; profil graphique très optimisé pour PC modestes, **shaders désactivés par défaut**) et **conserve ton compte, tes sauvegardes, tes réglages personnalisés, Java et Freesm**.
 - **Ensuite** : le raccourci **Atelier des Saisons** lance l'application qui vérifie et applique automatiquement les mises à jour du pack (delta : seuls les fichiers manquants ou modifiés sont téléchargés), puis lance le jeu.
 
 ---
+
+## Nouveautés v1.7.0 — Minerais ×3
+
+- **Taux d'apparition des minerais multiplié par 3** dans l'**Overworld** et le **Nether** (vanilla + mods) grâce à un nouveau datapack Paxi **`atelier_minerais`** : 39 `placed_feature` reçoivent en tête de leur placement un `minecraft:count` de 3, qui rejoue 3 fois chaque tentative de dépôt (position, hauteur, biome, rareté) **sans changer** les blocs, la taille des filons ni les `configured_feature`.
+- **Minerais concernés** : charbon, cuivre, diamant, émeraude, or, fer, lapis et redstone vanilla ; or, quartz et débris antiques du Nether ; charbon Terralith (`cave/fungal/ore_coal_extra`) ; zinc Create ; mithril Iron's Spellbooks ; diamant infecté Born in Chaos ; diamant de lave, aquifère et grandes veines Spelunkery (charbon, émeraude, or, lapis) ; sels Expanded Delight, Cultural Delights et Spelunkery.
+- **Volontairement inchangés** : géodes (Spelunkery, Terralith), décorations et structures Terralith (skylands, volcano, boulders…), strates décoratives Create, minerais de roche Spelunkery (`noise_iron`, `noise_salt` déterministes), dimension Autre Côté (`deeperdarker`), biomes, structures et `configured_feature`.
+- **Effet** : uniquement sur les **nouveaux chunks** (les chunks déjà générés ne changent pas) ; **203 mods inchangés**, aucune dépendance ajoutée.
+- **Serveur dédié (VeryCloud)** : en solo/LAN, le datapack côté client suffit ; sur un serveur dédié, copie le dossier `config/paxi/datapacks/atelier_minerais/` dans `config/paxi/datapacks/` du serveur (le pack serveur v1.5.0 publié reste inchangé).
 
 ## Nouveautés v1.6.0 — Parcours élargi (Questlog)
 
@@ -191,6 +199,16 @@ Le pack embarque un datapack maison **`atelier_compat`** chargé globalement par
 - **recettes croisées** : marmite Farmer's Delight → *Barley Soup*, *Goulash*, *Oatmeal with Strawberries* ; marmite Let's Do → *Vegetable Soup* et *Chicken Soup* Farmer's Delight ;
 - **Create: Central Kitchen** automatise les Cooking Pots, planches, poêles et fours Farmer's Delight ; **Create: Integrated Farming** récolte notamment les cultures Farmer's Delight et Supplementaries ; **Chef's Delight** amène les plats Farmer's Delight dans les villages.
 
+### Minerais ×3 (Overworld & Nether)
+
+Le pack embarque un datapack Paxi **`atelier_minerais`** (`config/paxi/datapacks/atelier_minerais`) qui triple les tentatives de génération des minerais sur les **nouveaux chunks** :
+
+- **39 `placed_feature`** : 19 vanilla Overworld, 6 Nether (payloads effectifs Incendium conservés) et 14 mods (Terralith, Create, Iron's Spellbooks, Born in Chaos, Expanded Delight, Cultural Delights, Spelunkery).
+- **Méthode** : chaque `placed_feature` d'origine est conservé tel quel avec un modificateur `{"type": "minecraft:count", "count": 3}` ajouté **en tête** de `placement` ; chaque tentative (position, hauteur, biome, rareté) est donc rejouée 3 fois de façon indépendante.
+- **Aucun `configured_feature` modifié** : les blocs, tailles de filons et cibles restent ceux des mods et de Minecraft.
+- **Hors périmètre** : géodes, structures/décorations Terralith, strates `create:striated_ores_*`, bruitages déterministes `spelunkery:noise_*` et dimension Autre Côté (`deeperdarker`).
+- **Serveur dédié** : en solo/LAN, rien de plus à faire ; sur un serveur (VeryCloud…), copie `config/paxi/datapacks/atelier_minerais/` dans le dossier `config/paxi/datapacks/` du serveur.
+
 ### Parcours & quêtes — 16 chapitres, 163 quêtes
 
 Le mod **Questlog 3.6.0** embarque « Le Parcours de l'Atelier » dans `config/questlog/` (16 chapitres, 163 quêtes, 229 objectifs, 100 % en français, `translatable:false`) :
@@ -237,6 +255,8 @@ Il contient :
 - `server.properties` (exemple : `online-mode=false`, `allow-flight=true`) et `eula.txt` ;
 - `README-SERVEUR.md` : procédure d'installation, commandes Chunky et vérifications.
 
+> **Rappel v1.7.0** : le datapack `atelier_minerais` (minerais ×3) est fourni côté client dans les overrides ; pour l'appliquer sur un serveur dédié, copie son dossier `config/paxi/datapacks/atelier_minerais/` dans `config/paxi/datapacks/` du serveur.
+
 **Pré-génération conseillée** (console serveur, sans slash) pour éviter les ralentissements de génération avec Tectonic + Terralith + Oh The Biomes We've Gone :
 ```
 chunky radius 2500
@@ -254,7 +274,7 @@ Une fois le serveur créé, ajouter son adresse dans `app/sources.py` (`DEFAULT_
 # 1) Télécharger et vérifier les 203 mods + shaderpacks + Fresh Animations
 python tools/build_pack.py
 
-# 2) Générer les configs, le datapack atelier_compat, le Parcours Questlog et les corrections FR
+# 2) Générer les configs, les datapacks atelier_compat + atelier_minerais, le Parcours Questlog et les corrections FR
 python tools/build_overrides.py
 
 # 3) Publier les ressources sur la release GitHub « pack-v1 » et écrire pack/manifest.json
@@ -286,7 +306,7 @@ app/
   ui_sync.py         # fenêtre de vérification/mise à jour + lancement
 tools/
   build_pack.py      # télécharge et vérifie tous les jars/packs (Modrinth + CurseForge)
-  build_overrides.py # génère configs, datapack atelier_compat, ressource pack FR
+  build_overrides.py # génère configs, datapacks atelier_compat + atelier_minerais, ressource pack FR
   publish_pack.py    # upload des mods + overrides sur la release « pack-v1 » et manifeste
   build_server_pack.py # construit dist/AtelierDesSaisons-Server-v1.5.0.zip
   add_mod.py         # ajout/retrait rapide d'un mod (assets stables ads_XXXX)
@@ -295,6 +315,13 @@ tools/
 pack/
   manifest.json      # manifeste du pack (203 mods + bundle overrides) utilisé par l'updater
 ```
+
+### Notes de test (v1.7.0)
+- **Validation statique** : 39 `placed_feature` générés dans `config/paxi/datapacks/atelier_minerais` (pack.mcmeta format 48 + 39 JSON, aucun `configured_feature`/`biome`), préfixe `{"type": "minecraft:count", "count": 3}` en tête de `placement` et suite identique aux payloads effectifs (vanilla, Incendium, Terralith, Create, Iron's Spellbooks, Born in Chaos, Expanded Delight, Cultural Delights, Spelunkery), parité vérifiée avec les jars du pack, aucune feature exclue (géodes, `deeperdarker:*`, `create:striated_ores_*`, `spelunkery:noise_*`, skylands/volcano/boulders) ; **163 quêtes / 16 chapitres** (`config/questlog`, 179 fichiers) et `atelier_compat` (30 fichiers) identiques à l'octet à la v1.6.0 ; nettoyage/regénération du datapack par `tools/build_overrides.py` testés.
+- **Serveur NeoForge dédié (copie de test `build/server_zip_verify_v15`)** : datapack + sonde temporaire (mod retiré ensuite) → **43/43** features sondées : les 39 features ciblées ont bien `count(3)` en premier modificateur avec `feature`/`placement` d'origine conservés (priorité Paxi confirmée sur vanilla, Incendium, Create, Spelunkery, Terralith…), témoins exclus intacts (`spelunkery:magnetite_geode`, `create:striated_ores_overworld`), `spelunkery:noise_iron`/`noise_salt` inchangés (0 placement) ; `Loaded 163 quests and 16 chapters from config.`, 0 erreur Questlog, aucune erreur de parsing liée au datapack, arrêt propre.
+- **Overrides & manifeste** : `ads_overrides_d61cc5d57ad2.zip` (1 555 072 octets, 279 fichiers, sha256 `d61cc5d57ad2e1ff2ac2c9a022fcfede6f00bf3c5059ccb1b58453473502b0a3`) publié sur `pack-v1` ; `pack/manifest.json` en 1.7.0 (203 fichiers, `generated_at` 2026-12-26T02:18:39+00:00) ; ancien asset `ads_overrides_3fe32e2dc496.zip` et assets serveur v1.5.0 conservés.
+- **Setup v1.7.0** : `dist/AtelierDesSaisons.exe --version` → `Atelier des Saisons 1.7.0 — pack 1.7.0` ; `AtelierDesSaisons-Setup.exe` 34 873 786 octets, SHA-256 `45d0b3b72fe4790d9147a8c1c0a446ed95a70472fbc5f6f8ce2e8dc9a8c8f391` ; release GitHub `v1.7.0` publiée (release id 497952523) avec Setup + `.sha256` (94 octets).
+- **Portée** : nouveaux chunks uniquement ; en solo/LAN le datapack client suffit ; sur un serveur dédié (VeryCloud), copier `config/paxi/datapacks/atelier_minerais/` dans `config/paxi/datapacks/` du serveur (pack serveur v1.5.0 et VeryCloud non modifiés).
 
 ### Notes de test (v1.6.0)
 - **Validation statique** : 16 chapitres / 163 quêtes, 103 nouvelles quêtes conformes à la spec (229 objectifs : 141 `item_craft`, 38 `item_obtain`, 24 `entity_kill`, 17 `visit_structure`, 4 `visit_biome`, 3 `stat` rétroactifs, 1 `entity_breed`, 1 `visit_dimension`), 0 erreur, graphe acyclique, `sort_order` contigus, cibles/icônes moddées vérifiées dans les jars, recettes `F` standard sans cycle, et **60 quêtes + 9 chapitres existants identiques à l'octet** par rapport à la v1.5.1.

@@ -1,8 +1,8 @@
 """Constantes de distribution (dépôt GitHub, Java 21, Freesm, NeoForge)."""
 
 APP_NAME = "Atelier des Saisons"
-APP_VERSION = "1.6.0"
-PACK_VERSION = "1.6.0"
+APP_VERSION = "1.7.0"
+PACK_VERSION = "1.7.0"
 PACK_MC = "1.21.1"
 PACK_NEOFORGE = "21.1.268"
 LOADER_LABEL = f"NeoForge {PACK_NEOFORGE}"

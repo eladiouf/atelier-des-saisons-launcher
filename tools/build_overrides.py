@@ -5,6 +5,7 @@ Contenu généré dans pack_overrides/ :
   - config/iris.properties                (Iris + shaderpack par défaut)
   - config/sereneseasons/seasons.toml     (saisons de 15 jours)
   - config/paxi/datapacks/atelier_compat  (ponts Farmer's Delight x Let's Do)
+  - config/paxi/datapacks/atelier_minerais (minerais ×3 : Overworld + Nether, vanilla + mods)
   - config/paxi/resourcepacks/AtelierFrancais (corrections françaises)
   - defaultoptions/options.txt            (options par défaut, français)
 
@@ -2621,14 +2622,1790 @@ def build_questlog() -> None:
                       "bo12_shipbreaker", "bo14_dead_king"))
 
 
+# ---------------------------------------------------------------------------
+# Datapack ? atelier_minerais ? : taux d'apparition des minerais x3
+# (Overworld + Nether, minerais vanilla et mods ; nouveaux chunks uniquement).
+#
+# On ne surcharge que les placed_feature : un modificateur `minecraft:count`
+# de 3 est prefixe a la liste `placement` d'origine, ce qui rejoue toute la
+# chaine de placement (in_square, height_range, biome, rarete...) trois fois.
+# Les configured_feature (blocs, tailles, cibles) ne sont jamais modifies.
+# ---------------------------------------------------------------------------
+ORE_MULTIPLIER = 3
+
+# Payloads d'origine effectifs du pack (feature + placement), copies des
+# sources vanilla / Incendium / Terralith / Create / Iron's Spellbooks /
+# Born in Chaos / Expanded Delight / Cultural Delights / Spelunkery.
+ORE_PLACED_FEATURES: dict[str, dict] = {
+    "minecraft:ore_coal_lower": {
+        "feature": "minecraft:ore_coal_buried",
+        "placement": [
+            {
+                "type": "minecraft:count",
+                "count": 20
+            },
+            {
+                "type": "minecraft:in_square"
+            },
+            {
+                "type": "minecraft:height_range",
+                "height": {
+                    "type": "minecraft:trapezoid",
+                    "max_inclusive": {
+                        "absolute": 192
+                    },
+                    "min_inclusive": {
+                        "absolute": 0
+                    }
+                }
+            },
+            {
+                "type": "minecraft:biome"
+            }
+        ]
+    },
+    "minecraft:ore_coal_upper": {
+        "feature": "minecraft:ore_coal",
+        "placement": [
+            {
+                "type": "minecraft:count",
+                "count": 30
+            },
+            {
+                "type": "minecraft:in_square"
+            },
+            {
+                "type": "minecraft:height_range",
+                "height": {
+                    "type": "minecraft:uniform",
+                    "max_inclusive": {
+                        "below_top": 0
+                    },
+                    "min_inclusive": {
+                        "absolute": 136
+                    }
+                }
+            },
+            {
+                "type": "minecraft:biome"
+            }
+        ]
+    },
+    "minecraft:ore_copper": {
+        "feature": "minecraft:ore_copper_small",
+        "placement": [
+            {
+                "type": "minecraft:count",
+                "count": 16
+            },
+            {
+                "type": "minecraft:in_square"
+            },
+            {
+                "type": "minecraft:height_range",
+                "height": {
+                    "type": "minecraft:trapezoid",
+                    "max_inclusive": {
+                        "absolute": 112
+                    },
+                    "min_inclusive": {
+                        "absolute": -16
+                    }
+                }
+            },
+            {
+                "type": "minecraft:biome"
+            }
+        ]
+    },
+    "minecraft:ore_copper_large": {
+        "feature": "minecraft:ore_copper_large",
+        "placement": [
+            {
+                "type": "minecraft:count",
+                "count": 16
+            },
+            {
+                "type": "minecraft:in_square"
+            },
+            {
+                "type": "minecraft:height_range",
+                "height": {
+                    "type": "minecraft:trapezoid",
+                    "max_inclusive": {
+                        "absolute": 112
+                    },
+                    "min_inclusive": {
+                        "absolute": -16
+                    }
+                }
+            },
+            {
+                "type": "minecraft:biome"
+            }
+        ]
+    },
+    "minecraft:ore_diamond": {
+        "feature": "minecraft:ore_diamond_small",
+        "placement": [
+            {
+                "type": "minecraft:count",
+                "count": 7
+            },
+            {
+                "type": "minecraft:in_square"
+            },
+            {
+                "type": "minecraft:height_range",
+                "height": {
+                    "type": "minecraft:trapezoid",
+                    "max_inclusive": {
+                        "above_bottom": 80
+                    },
+                    "min_inclusive": {
+                        "above_bottom": -80
+                    }
+                }
+            },
+            {
+                "type": "minecraft:biome"
+            }
+        ]
+    },
+    "minecraft:ore_diamond_buried": {
+        "feature": "minecraft:ore_diamond_buried",
+        "placement": [
+            {
+                "type": "minecraft:count",
+                "count": 4
+            },
+            {
+                "type": "minecraft:in_square"
+            },
+            {
+                "type": "minecraft:height_range",
+                "height": {
+                    "type": "minecraft:trapezoid",
+                    "max_inclusive": {
+                        "above_bottom": 80
+                    },
+                    "min_inclusive": {
+                        "above_bottom": -80
+                    }
+                }
+            },
+            {
+                "type": "minecraft:biome"
+            }
+        ]
+    },
+    "minecraft:ore_diamond_large": {
+        "feature": "minecraft:ore_diamond_large",
+        "placement": [
+            {
+                "type": "minecraft:rarity_filter",
+                "chance": 9
+            },
+            {
+                "type": "minecraft:in_square"
+            },
+            {
+                "type": "minecraft:height_range",
+                "height": {
+                    "type": "minecraft:trapezoid",
+                    "max_inclusive": {
+                        "above_bottom": 80
+                    },
+                    "min_inclusive": {
+                        "above_bottom": -80
+                    }
+                }
+            },
+            {
+                "type": "minecraft:biome"
+            }
+        ]
+    },
+    "minecraft:ore_diamond_medium": {
+        "feature": "minecraft:ore_diamond_medium",
+        "placement": [
+            {
+                "type": "minecraft:count",
+                "count": 2
+            },
+            {
+                "type": "minecraft:in_square"
+            },
+            {
+                "type": "minecraft:height_range",
+                "height": {
+                    "type": "minecraft:uniform",
+                    "min_inclusive": {
+                        "absolute": -64
+                    },
+                    "max_inclusive": {
+                        "absolute": -4
+                    }
+                }
+            },
+            {
+                "type": "minecraft:biome"
+            }
+        ]
+    },
+    "minecraft:ore_emerald": {
+        "feature": "minecraft:ore_emerald",
+        "placement": [
+            {
+                "type": "minecraft:count",
+                "count": 100
+            },
+            {
+                "type": "minecraft:in_square"
+            },
+            {
+                "type": "minecraft:height_range",
+                "height": {
+                    "type": "minecraft:trapezoid",
+                    "max_inclusive": {
+                        "absolute": 480
+                    },
+                    "min_inclusive": {
+                        "absolute": -16
+                    }
+                }
+            },
+            {
+                "type": "minecraft:biome"
+            }
+        ]
+    },
+    "minecraft:ore_gold": {
+        "feature": "minecraft:ore_gold_buried",
+        "placement": [
+            {
+                "type": "minecraft:count",
+                "count": 4
+            },
+            {
+                "type": "minecraft:in_square"
+            },
+            {
+                "type": "minecraft:height_range",
+                "height": {
+                    "type": "minecraft:trapezoid",
+                    "max_inclusive": {
+                        "absolute": 32
+                    },
+                    "min_inclusive": {
+                        "absolute": -64
+                    }
+                }
+            },
+            {
+                "type": "minecraft:biome"
+            }
+        ]
+    },
+    "minecraft:ore_gold_extra": {
+        "feature": "minecraft:ore_gold",
+        "placement": [
+            {
+                "type": "minecraft:count",
+                "count": 50
+            },
+            {
+                "type": "minecraft:in_square"
+            },
+            {
+                "type": "minecraft:height_range",
+                "height": {
+                    "type": "minecraft:uniform",
+                    "max_inclusive": {
+                        "absolute": 256
+                    },
+                    "min_inclusive": {
+                        "absolute": 32
+                    }
+                }
+            },
+            {
+                "type": "minecraft:biome"
+            }
+        ]
+    },
+    "minecraft:ore_gold_lower": {
+        "feature": "minecraft:ore_gold_buried",
+        "placement": [
+            {
+                "type": "minecraft:count",
+                "count": {
+                    "type": "minecraft:uniform",
+                    "max_inclusive": 1,
+                    "min_inclusive": 0
+                }
+            },
+            {
+                "type": "minecraft:in_square"
+            },
+            {
+                "type": "minecraft:height_range",
+                "height": {
+                    "type": "minecraft:uniform",
+                    "max_inclusive": {
+                        "absolute": -48
+                    },
+                    "min_inclusive": {
+                        "absolute": -64
+                    }
+                }
+            },
+            {
+                "type": "minecraft:biome"
+            }
+        ]
+    },
+    "minecraft:ore_iron_middle": {
+        "feature": "minecraft:ore_iron",
+        "placement": [
+            {
+                "type": "minecraft:count",
+                "count": 10
+            },
+            {
+                "type": "minecraft:in_square"
+            },
+            {
+                "type": "minecraft:height_range",
+                "height": {
+                    "type": "minecraft:trapezoid",
+                    "max_inclusive": {
+                        "absolute": 56
+                    },
+                    "min_inclusive": {
+                        "absolute": -24
+                    }
+                }
+            },
+            {
+                "type": "minecraft:biome"
+            }
+        ]
+    },
+    "minecraft:ore_iron_small": {
+        "feature": "minecraft:ore_iron_small",
+        "placement": [
+            {
+                "type": "minecraft:count",
+                "count": 10
+            },
+            {
+                "type": "minecraft:in_square"
+            },
+            {
+                "type": "minecraft:height_range",
+                "height": {
+                    "type": "minecraft:uniform",
+                    "max_inclusive": {
+                        "absolute": 72
+                    },
+                    "min_inclusive": {
+                        "above_bottom": 0
+                    }
+                }
+            },
+            {
+                "type": "minecraft:biome"
+            }
+        ]
+    },
+    "minecraft:ore_iron_upper": {
+        "feature": "minecraft:ore_iron",
+        "placement": [
+            {
+                "type": "minecraft:count",
+                "count": 90
+            },
+            {
+                "type": "minecraft:in_square"
+            },
+            {
+                "type": "minecraft:height_range",
+                "height": {
+                    "type": "minecraft:trapezoid",
+                    "max_inclusive": {
+                        "absolute": 384
+                    },
+                    "min_inclusive": {
+                        "absolute": 80
+                    }
+                }
+            },
+            {
+                "type": "minecraft:biome"
+            }
+        ]
+    },
+    "minecraft:ore_lapis": {
+        "feature": "minecraft:ore_lapis",
+        "placement": [
+            {
+                "type": "minecraft:count",
+                "count": 2
+            },
+            {
+                "type": "minecraft:in_square"
+            },
+            {
+                "type": "minecraft:height_range",
+                "height": {
+                    "type": "minecraft:trapezoid",
+                    "max_inclusive": {
+                        "absolute": 32
+                    },
+                    "min_inclusive": {
+                        "absolute": -32
+                    }
+                }
+            },
+            {
+                "type": "minecraft:biome"
+            }
+        ]
+    },
+    "minecraft:ore_lapis_buried": {
+        "feature": "minecraft:ore_lapis_buried",
+        "placement": [
+            {
+                "type": "minecraft:count",
+                "count": 4
+            },
+            {
+                "type": "minecraft:in_square"
+            },
+            {
+                "type": "minecraft:height_range",
+                "height": {
+                    "type": "minecraft:uniform",
+                    "max_inclusive": {
+                        "absolute": 64
+                    },
+                    "min_inclusive": {
+                        "above_bottom": 0
+                    }
+                }
+            },
+            {
+                "type": "minecraft:biome"
+            }
+        ]
+    },
+    "minecraft:ore_redstone": {
+        "feature": "minecraft:ore_redstone",
+        "placement": [
+            {
+                "type": "minecraft:count",
+                "count": 4
+            },
+            {
+                "type": "minecraft:in_square"
+            },
+            {
+                "type": "minecraft:height_range",
+                "height": {
+                    "type": "minecraft:uniform",
+                    "max_inclusive": {
+                        "absolute": 15
+                    },
+                    "min_inclusive": {
+                        "above_bottom": 0
+                    }
+                }
+            },
+            {
+                "type": "minecraft:biome"
+            }
+        ]
+    },
+    "minecraft:ore_redstone_lower": {
+        "feature": "minecraft:ore_redstone",
+        "placement": [
+            {
+                "type": "minecraft:count",
+                "count": 8
+            },
+            {
+                "type": "minecraft:in_square"
+            },
+            {
+                "type": "minecraft:height_range",
+                "height": {
+                    "type": "minecraft:trapezoid",
+                    "max_inclusive": {
+                        "above_bottom": 32
+                    },
+                    "min_inclusive": {
+                        "above_bottom": -32
+                    }
+                }
+            },
+            {
+                "type": "minecraft:biome"
+            }
+        ]
+    },
+    "minecraft:ore_gold_deltas": {
+        "feature": "minecraft:ore_nether_gold",
+        "placement": [
+            {
+                "type": "count",
+                "count": 2
+            },
+            {
+                "count": 20,
+                "type": "minecraft:count"
+            },
+            {
+                "type": "minecraft:in_square"
+            },
+            {
+                "height": {
+                    "min_inclusive": {
+                        "above_bottom": 10
+                    },
+                    "max_inclusive": {
+                        "below_top": 10
+                    },
+                    "type": "minecraft:uniform"
+                },
+                "type": "minecraft:height_range"
+            },
+            {
+                "type": "minecraft:biome"
+            }
+        ]
+    },
+    "minecraft:ore_gold_nether": {
+        "feature": "minecraft:ore_nether_gold",
+        "placement": [
+            {
+                "type": "count",
+                "count": 2
+            },
+            {
+                "count": 10,
+                "type": "minecraft:count"
+            },
+            {
+                "type": "minecraft:in_square"
+            },
+            {
+                "height": {
+                    "min_inclusive": {
+                        "above_bottom": 10
+                    },
+                    "max_inclusive": {
+                        "below_top": 10
+                    },
+                    "type": "minecraft:uniform"
+                },
+                "type": "minecraft:height_range"
+            },
+            {
+                "type": "minecraft:biome"
+            }
+        ]
+    },
+    "minecraft:ore_quartz_deltas": {
+        "feature": "minecraft:ore_quartz",
+        "placement": [
+            {
+                "type": "count",
+                "count": 2
+            },
+            {
+                "count": 32,
+                "type": "minecraft:count"
+            },
+            {
+                "type": "minecraft:in_square"
+            },
+            {
+                "height": {
+                    "min_inclusive": {
+                        "above_bottom": 10
+                    },
+                    "max_inclusive": {
+                        "below_top": 10
+                    },
+                    "type": "minecraft:uniform"
+                },
+                "type": "minecraft:height_range"
+            },
+            {
+                "type": "minecraft:biome"
+            }
+        ]
+    },
+    "minecraft:ore_quartz_nether": {
+        "feature": "minecraft:ore_quartz",
+        "placement": [
+            {
+                "type": "count",
+                "count": 2
+            },
+            {
+                "count": 16,
+                "type": "minecraft:count"
+            },
+            {
+                "type": "minecraft:in_square"
+            },
+            {
+                "height": {
+                    "min_inclusive": {
+                        "above_bottom": 10
+                    },
+                    "max_inclusive": {
+                        "below_top": 10
+                    },
+                    "type": "minecraft:uniform"
+                },
+                "type": "minecraft:height_range"
+            },
+            {
+                "type": "minecraft:biome"
+            }
+        ]
+    },
+    "minecraft:ore_ancient_debris_large": {
+        "feature": "minecraft:ore_ancient_debris_large",
+        "placement": [
+            {
+                "type": "minecraft:in_square"
+            },
+            {
+                "height": {
+                    "min_inclusive": {
+                        "absolute": 8
+                    },
+                    "max_inclusive": {
+                        "absolute": 24
+                    },
+                    "type": "minecraft:trapezoid"
+                },
+                "type": "minecraft:height_range"
+            },
+            {
+                "type": "minecraft:biome"
+            }
+        ]
+    },
+    "minecraft:ore_debris_small": {
+        "feature": "minecraft:ore_ancient_debris_small",
+        "placement": [
+            {
+                "type": "count",
+                "count": 2
+            },
+            {
+                "type": "minecraft:in_square"
+            },
+            {
+                "height": {
+                    "min_inclusive": {
+                        "above_bottom": 8
+                    },
+                    "max_inclusive": {
+                        "below_top": 8
+                    },
+                    "type": "minecraft:uniform"
+                },
+                "type": "minecraft:height_range"
+            },
+            {
+                "type": "minecraft:biome"
+            }
+        ]
+    },
+    "terralith:cave/fungal/ore_coal_extra": {
+        "feature": "minecraft:ore_coal",
+        "placement": [
+            {
+                "type": "minecraft:count",
+                "count": 50
+            },
+            {
+                "type": "minecraft:in_square"
+            },
+            {
+                "type": "minecraft:height_range",
+                "height": {
+                    "type": "minecraft:uniform",
+                    "max_inclusive": {
+                        "absolute": 160
+                    },
+                    "min_inclusive": {
+                        "absolute": -32
+                    }
+                }
+            },
+            {
+                "type": "minecraft:biome"
+            }
+        ]
+    },
+    "create:zinc_ore": {
+        "feature": "create:zinc_ore",
+        "placement": [
+            {
+                "type": "minecraft:count",
+                "count": 8
+            },
+            {
+                "type": "minecraft:in_square"
+            },
+            {
+                "type": "minecraft:height_range",
+                "height": {
+                    "type": "minecraft:uniform",
+                    "max_inclusive": {
+                        "absolute": 70
+                    },
+                    "min_inclusive": {
+                        "absolute": -63
+                    }
+                }
+            },
+            {
+                "type": "create:config_filter"
+            }
+        ]
+    },
+    "irons_spellbooks:ore_mithril_placement": {
+        "feature": "irons_spellbooks:ore_mithril_feature",
+        "placement": [
+            {
+                "type": "minecraft:count",
+                "count": 7
+            },
+            {
+                "type": "minecraft:in_square"
+            },
+            {
+                "type": "minecraft:height_range",
+                "height": {
+                    "type": "minecraft:uniform",
+                    "max_inclusive": {
+                        "absolute": -38
+                    },
+                    "min_inclusive": {
+                        "absolute": -63
+                    }
+                }
+            },
+            {
+                "type": "minecraft:biome"
+            }
+        ]
+    },
+    "born_in_chaos_v1:infected_diamond_ore_feature": {
+        "feature": "born_in_chaos_v1:infected_diamond_ore_feature",
+        "placement": [
+            {
+                "type": "minecraft:count",
+                "count": 1
+            },
+            {
+                "type": "minecraft:in_square"
+            },
+            {
+                "type": "minecraft:height_range",
+                "height": {
+                    "type": "minecraft:trapezoid",
+                    "min_inclusive": {
+                        "absolute": 0
+                    },
+                    "max_inclusive": {
+                        "absolute": 16
+                    }
+                }
+            },
+            {
+                "type": "minecraft:biome"
+            }
+        ]
+    },
+    "born_in_chaos_v1:infected_deepslate_diamond_ore_feature": {
+        "feature": "born_in_chaos_v1:infected_deepslate_diamond_ore_feature",
+        "placement": [
+            {
+                "type": "minecraft:count",
+                "count": 1
+            },
+            {
+                "type": "minecraft:in_square"
+            },
+            {
+                "type": "minecraft:height_range",
+                "height": {
+                    "type": "minecraft:trapezoid",
+                    "min_inclusive": {
+                        "absolute": -128
+                    },
+                    "max_inclusive": {
+                        "absolute": -8
+                    }
+                }
+            },
+            {
+                "type": "minecraft:biome"
+            }
+        ]
+    },
+    "expandeddelight:salt_ore": {
+        "feature": "expandeddelight:salt_ore",
+        "placement": [
+            {
+                "type": "minecraft:count",
+                "count": 6
+            },
+            {
+                "type": "minecraft:in_square"
+            },
+            {
+                "type": "minecraft:height_range",
+                "height": {
+                    "type": "minecraft:uniform",
+                    "max_inclusive": {
+                        "absolute": 60
+                    },
+                    "min_inclusive": {
+                        "absolute": -20
+                    }
+                }
+            },
+            {
+                "type": "minecraft:biome"
+            }
+        ]
+    },
+    "culturaldelights:salt_placed": {
+        "feature": "culturaldelights:salt",
+        "placement": [
+            {
+                "type": "minecraft:count",
+                "count": 16
+            },
+            {
+                "type": "minecraft:in_square"
+            },
+            {
+                "type": "minecraft:height_range",
+                "height": {
+                    "type": "minecraft:trapezoid",
+                    "max_inclusive": {
+                        "below_top": 0
+                    },
+                    "min_inclusive": {
+                        "above_bottom": 0
+                    }
+                }
+            },
+            {
+                "type": "minecraft:biome"
+            }
+        ]
+    },
+    "spelunkery:diamond_ore_lava": {
+        "feature": "spelunkery:diamond_ore_lava",
+        "placement": [
+            {
+                "type": "minecraft:in_square"
+            },
+            {
+                "type": "minecraft:noise_based_count",
+                "noise_to_count_ratio": 5,
+                "noise_factor": 50,
+                "noise_offset": 0
+            },
+            {
+                "type": "minecraft:noise_threshold_count",
+                "noise_level": 1,
+                "below_noise": 1,
+                "above_noise": 1
+            },
+            {
+                "type": "minecraft:count_on_every_layer",
+                "count": {
+                    "type": "minecraft:uniform",
+                    "min_inclusive": 1,
+                    "max_inclusive": 5
+                }
+            },
+            {
+                "type": "minecraft:height_range",
+                "height": {
+                    "type": "minecraft:uniform",
+                    "min_inclusive": {
+                        "above_bottom": -80
+                    },
+                    "max_inclusive": {
+                        "above_bottom": 80
+                    }
+                }
+            },
+            {
+                "type": "minecraft:block_predicate_filter",
+                "predicate": {
+                    "type": "minecraft:any_of",
+                    "predicates": [
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                0,
+                                -2,
+                                0
+                            ],
+                            "fluids": [
+                                "minecraft:lava"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                0,
+                                0,
+                                -2
+                            ],
+                            "fluids": [
+                                "minecraft:lava"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                -2,
+                                0,
+                                0
+                            ],
+                            "fluids": [
+                                "minecraft:lava"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                0,
+                                0,
+                                2
+                            ],
+                            "fluids": [
+                                "minecraft:lava"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                2,
+                                0,
+                                0
+                            ],
+                            "fluids": [
+                                "minecraft:lava"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                0,
+                                2,
+                                0
+                            ],
+                            "fluids": [
+                                "minecraft:lava"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                -2,
+                                -2,
+                                0
+                            ],
+                            "fluids": [
+                                "minecraft:lava"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                -2,
+                                0,
+                                -2
+                            ],
+                            "fluids": [
+                                "minecraft:lava"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                0,
+                                -2,
+                                -2
+                            ],
+                            "fluids": [
+                                "minecraft:lava"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                2,
+                                2,
+                                0
+                            ],
+                            "fluids": [
+                                "minecraft:lava"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                2,
+                                0,
+                                2
+                            ],
+                            "fluids": [
+                                "minecraft:lava"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                0,
+                                2,
+                                2
+                            ],
+                            "fluids": [
+                                "minecraft:lava"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                -2,
+                                -2,
+                                -2
+                            ],
+                            "fluids": [
+                                "minecraft:lava"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                2,
+                                -2,
+                                0
+                            ],
+                            "fluids": [
+                                "minecraft:lava"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                2,
+                                0,
+                                -2
+                            ],
+                            "fluids": [
+                                "minecraft:lava"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                0,
+                                2,
+                                -2
+                            ],
+                            "fluids": [
+                                "minecraft:lava"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                -2,
+                                2,
+                                0
+                            ],
+                            "fluids": [
+                                "minecraft:lava"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                -2,
+                                0,
+                                2
+                            ],
+                            "fluids": [
+                                "minecraft:lava"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                0,
+                                -2,
+                                2
+                            ],
+                            "fluids": [
+                                "minecraft:lava"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                2,
+                                2,
+                                2
+                            ],
+                            "fluids": [
+                                "minecraft:lava"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                -2,
+                                2,
+                                2
+                            ],
+                            "fluids": [
+                                "minecraft:lava"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                2,
+                                -2,
+                                2
+                            ],
+                            "fluids": [
+                                "minecraft:lava"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                2,
+                                2,
+                                -2
+                            ],
+                            "fluids": [
+                                "minecraft:lava"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                2,
+                                -2,
+                                -2
+                            ],
+                            "fluids": [
+                                "minecraft:lava"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                -2,
+                                2,
+                                -2
+                            ],
+                            "fluids": [
+                                "minecraft:lava"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                -2,
+                                -2,
+                                2
+                            ],
+                            "fluids": [
+                                "minecraft:lava"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "spelunkery:ore_aquifer": {
+        "feature": "spelunkery:ore_aquifer",
+        "placement": [
+            {
+                "type": "minecraft:in_square"
+            },
+            {
+                "type": "minecraft:noise_based_count",
+                "noise_to_count_ratio": 10,
+                "noise_factor": 60,
+                "noise_offset": 0
+            },
+            {
+                "type": "minecraft:noise_threshold_count",
+                "noise_level": 1,
+                "below_noise": 1,
+                "above_noise": 1
+            },
+            {
+                "type": "minecraft:count_on_every_layer",
+                "count": {
+                    "type": "minecraft:uniform",
+                    "min_inclusive": 1,
+                    "max_inclusive": 5
+                }
+            },
+            {
+                "type": "minecraft:height_range",
+                "height": {
+                    "type": "minecraft:uniform",
+                    "min_inclusive": {
+                        "absolute": -55
+                    },
+                    "max_inclusive": {
+                        "absolute": 56
+                    }
+                }
+            },
+            {
+                "type": "minecraft:block_predicate_filter",
+                "predicate": {
+                    "type": "minecraft:any_of",
+                    "predicates": [
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                0,
+                                -1,
+                                0
+                            ],
+                            "fluids": [
+                                "minecraft:water"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                0,
+                                0,
+                                -1
+                            ],
+                            "fluids": [
+                                "minecraft:water"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                -1,
+                                0,
+                                0
+                            ],
+                            "fluids": [
+                                "minecraft:water"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                0,
+                                0,
+                                1
+                            ],
+                            "fluids": [
+                                "minecraft:water"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                1,
+                                0,
+                                0
+                            ],
+                            "fluids": [
+                                "minecraft:water"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                0,
+                                1,
+                                0
+                            ],
+                            "fluids": [
+                                "minecraft:water"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                -1,
+                                -1,
+                                0
+                            ],
+                            "fluids": [
+                                "minecraft:water"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                -1,
+                                0,
+                                -1
+                            ],
+                            "fluids": [
+                                "minecraft:water"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                0,
+                                -1,
+                                -1
+                            ],
+                            "fluids": [
+                                "minecraft:water"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                1,
+                                1,
+                                0
+                            ],
+                            "fluids": [
+                                "minecraft:water"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                1,
+                                0,
+                                1
+                            ],
+                            "fluids": [
+                                "minecraft:water"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                0,
+                                1,
+                                1
+                            ],
+                            "fluids": [
+                                "minecraft:water"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                -1,
+                                -1,
+                                -1
+                            ],
+                            "fluids": [
+                                "minecraft:water"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                1,
+                                -1,
+                                0
+                            ],
+                            "fluids": [
+                                "minecraft:water"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                1,
+                                0,
+                                -1
+                            ],
+                            "fluids": [
+                                "minecraft:water"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                0,
+                                1,
+                                -1
+                            ],
+                            "fluids": [
+                                "minecraft:water"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                -1,
+                                1,
+                                0
+                            ],
+                            "fluids": [
+                                "minecraft:water"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                -1,
+                                0,
+                                1
+                            ],
+                            "fluids": [
+                                "minecraft:water"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                0,
+                                -1,
+                                1
+                            ],
+                            "fluids": [
+                                "minecraft:water"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                1,
+                                1,
+                                1
+                            ],
+                            "fluids": [
+                                "minecraft:water"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                -1,
+                                1,
+                                1
+                            ],
+                            "fluids": [
+                                "minecraft:water"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                1,
+                                -1,
+                                1
+                            ],
+                            "fluids": [
+                                "minecraft:water"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                1,
+                                1,
+                                -1
+                            ],
+                            "fluids": [
+                                "minecraft:water"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                1,
+                                -1,
+                                -1
+                            ],
+                            "fluids": [
+                                "minecraft:water"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                -1,
+                                1,
+                                -1
+                            ],
+                            "fluids": [
+                                "minecraft:water"
+                            ]
+                        },
+                        {
+                            "type": "minecraft:matching_fluids",
+                            "offset": [
+                                -1,
+                                -1,
+                                1
+                            ],
+                            "fluids": [
+                                "minecraft:water"
+                            ]
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "spelunkery:large_coal_vein": {
+        "feature": "spelunkery:large_coal_vein",
+        "placement": [
+            {
+                "type": "minecraft:biome"
+            },
+            {
+                "type": "minecraft:in_square"
+            },
+            {
+                "type": "minecraft:noise_based_count",
+                "noise_to_count_ratio": 16,
+                "noise_factor": 100,
+                "noise_offset": -0.5
+            },
+            {
+                "type": "minecraft:noise_based_count",
+                "noise_to_count_ratio": 1,
+                "noise_factor": 5
+            },
+            {
+                "type": "minecraft:count_on_every_layer",
+                "count": 1
+            },
+            {
+                "type": "minecraft:height_range",
+                "height": {
+                    "type": "minecraft:uniform",
+                    "min_inclusive": {
+                        "above_bottom": 1
+                    },
+                    "max_inclusive": {
+                        "absolute": -1
+                    }
+                }
+            }
+        ]
+    },
+    "spelunkery:large_emerald_vein": {
+        "feature": "spelunkery:large_emerald_vein",
+        "placement": [
+            {
+                "type": "minecraft:biome"
+            },
+            {
+                "type": "minecraft:random_offset",
+                "xz_spread": 7,
+                "y_spread": 0
+            },
+            {
+                "type": "minecraft:noise_based_count",
+                "noise_to_count_ratio": 8,
+                "noise_factor": 250,
+                "noise_offset": -0.3
+            },
+            {
+                "type": "minecraft:noise_based_count",
+                "noise_to_count_ratio": 1,
+                "noise_factor": 5
+            },
+            {
+                "type": "minecraft:count_on_every_layer",
+                "count": 4
+            },
+            {
+                "type": "minecraft:height_range",
+                "height": {
+                    "type": "minecraft:uniform",
+                    "min_inclusive": {
+                        "absolute": 128
+                    },
+                    "max_inclusive": {
+                        "absolute": 256
+                    }
+                }
+            }
+        ]
+    },
+    "spelunkery:large_gold_vein": {
+        "feature": "spelunkery:large_gold_vein",
+        "placement": [
+            {
+                "type": "minecraft:noise_based_count",
+                "noise_to_count_ratio": 50,
+                "noise_factor": 100,
+                "noise_offset": -0.5
+            },
+            {
+                "type": "minecraft:noise_based_count",
+                "noise_to_count_ratio": 1,
+                "noise_factor": 5
+            },
+            {
+                "type": "minecraft:count_on_every_layer",
+                "count": 1
+            }
+        ]
+    },
+    "spelunkery:large_lapis_vein": {
+        "feature": "spelunkery:large_lapis_vein",
+        "placement": [
+            {
+                "type": "minecraft:biome"
+            },
+            {
+                "type": "minecraft:in_square"
+            },
+            {
+                "type": "minecraft:noise_based_count",
+                "noise_to_count_ratio": 5,
+                "noise_factor": 100,
+                "noise_offset": -0.25
+            },
+            {
+                "type": "minecraft:noise_based_count",
+                "noise_to_count_ratio": 1,
+                "noise_factor": 5
+            },
+            {
+                "type": "minecraft:count_on_every_layer",
+                "count": 2
+            },
+            {
+                "type": "minecraft:height_range",
+                "height": {
+                    "type": "minecraft:uniform",
+                    "min_inclusive": {
+                        "absolute": 1
+                    },
+                    "max_inclusive": {
+                        "absolute": 64
+                    }
+                }
+            }
+        ]
+    },
+    "spelunkery:rock_salt": {
+        "feature": "spelunkery:rock_salt",
+        "placement": [
+            {
+                "type": "minecraft:biome"
+            },
+            {
+                "type": "minecraft:count",
+                "count": {
+                    "type": "minecraft:uniform",
+                    "min_inclusive": 1,
+                    "max_inclusive": 8
+                }
+            },
+            {
+                "type": "minecraft:noise_based_count",
+                "noise_to_count_ratio": 2,
+                "noise_factor": 55,
+                "noise_offset": 0
+            },
+            {
+                "type": "minecraft:in_square"
+            },
+            {
+                "type": "minecraft:height_range",
+                "height": {
+                    "type": "minecraft:uniform",
+                    "min_inclusive": {
+                        "absolute": 30
+                    },
+                    "max_inclusive": {
+                        "absolute": 100
+                    }
+                }
+            },
+            {
+                "type": "minecraft:environment_scan",
+                "direction_of_search": "up",
+                "max_steps": 12,
+                "target_condition": {
+                    "type": "minecraft:has_sturdy_face",
+                    "direction": "down"
+                },
+                "allowed_search_condition": {
+                    "type": "minecraft:matching_blocks",
+                    "blocks": "minecraft:air"
+                }
+            },
+            {
+                "type": "minecraft:random_offset",
+                "xz_spread": 0,
+                "y_spread": -1
+            }
+        ]
+    }
+}
+
+
+def build_ore_datapack() -> None:
+    base = "config/paxi/datapacks/atelier_minerais"
+    write_json(f"{base}/pack.mcmeta", {
+        "pack": {
+            "pack_format": 48,
+            "description": "Atelier des Saisons ? minerais ?3 (Overworld & Nether)",
+        }
+    })
+    for fid, body in ORE_PLACED_FEATURES.items():
+        namespace, path = fid.split(":", 1)
+        override = {
+            "feature": body["feature"],
+            "placement": [{"type": "minecraft:count", "count": ORE_MULTIPLIER}] + body["placement"],
+        }
+        write_json(f"{base}/data/{namespace}/worldgen/placed_feature/{path}.json", override)
+
+
 def main() -> None:
     # Nettoie uniquement ce que ce script génère (pas les shaderpacks / Fresh Animations)
-    for rel in ["config/paxi/datapacks/atelier_compat", "config/paxi/resourcepacks/AtelierFrancais",
+    for rel in ["config/paxi/datapacks/atelier_compat", "config/paxi/datapacks/atelier_minerais",
+                "config/paxi/resourcepacks/AtelierFrancais",
                 "config/sereneseasons", "config/thirst", "config/questlog", "config/particlerain", "defaultoptions"]:
         p = OV / rel
         if p.exists():
             shutil.rmtree(p)
     build_compat_datapack()
+    build_ore_datapack()
     build_french_pack()
     build_configs()
     build_questlog()
