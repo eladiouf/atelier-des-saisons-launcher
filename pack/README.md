@@ -4,8 +4,8 @@ Ce manifeste est généré par `python tools/publish_pack.py` et lu par l'update
 
 Il décrit :
 
-- `pack_version` / `minecraft` / `loader` : version du pack (1.5.1), Minecraft 1.21.1, NeoForge 21.1.268 ;
-- `bundle` : archive des overrides (configs dont profil PC modestes / shaders désactivés, `config/sable-common.toml`, `config/thirst/{common,item_settings}.toml` et `config/questlog/`, datapack Paxi `atelier_compat`, corrections FR `AtelierFrancais`, shaderpacks, Fresh Animations, options/raccourcis par défaut optimisés) vérifiée SHA-256 ;
+- `pack_version` / `minecraft` / `loader` : version du pack (1.6.0), Minecraft 1.21.1, NeoForge 21.1.268 ;
+- `bundle` : archive des overrides (configs dont profil PC modestes / shaders désactivés, `config/sable-common.toml`, `config/thirst/{common,item_settings}.toml` et `config/questlog/` — Parcours de l'Atelier : 16 chapitres, 163 quêtes en français —, datapack Paxi `atelier_compat`, corrections FR `AtelierFrancais`, shaderpacks, Fresh Animations, options/raccourcis par défaut optimisés) vérifiée SHA-256 ;
 - `files` : les 203 mods (`mods/<fichier>.jar`) avec taille, SHA-256 et URL de téléchargement sur la release GitHub `pack-v1`.
 
 L'updater vérifie chaque fichier local (taille + SHA-256), télécharge uniquement les fichiers manquants ou modifiés, extrait le bundle d'overrides, applique les options par défaut si `options.txt` est absent (et migre une seule fois les anciennes valeurs par défaut v1.0.0 vers le profil optimisé sans écraser les réglages personnalisés) et retire les mods qui ne font plus partie du pack.

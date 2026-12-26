@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| **Version du pack** | 1.5.1 |
+| **Version du pack** | 1.6.0 |
 | **Minecraft** | 1.21.1 |
 | **Loader** | NeoForge 21.1.268 |
 | **Java** | Java 21 (64 bits) |
@@ -33,25 +33,35 @@ L'installateur s'occupe de tout :
 
 - **Java 21** : réutilise un Java 21 déjà présent sur le PC (JAVA_HOME, PATH, Adoptium, Oracle, Zulu, Microsoft, etc.) ou installe un JRE Temurin 21 portable dans `%LOCALAPPDATA%\AtelierDesSaisons\Java` ;
 - **Freesm Launcher 3.0.0** portable dans `%LOCALAPPDATA%\AtelierDesSaisons\Launcher`, avec l'instance **Atelier-des-Saisons** (NeoForge 21.1.268) ;
-- **le pack complet** : 203 mods vérifiés SHA-256 + configurations, Parcours Questlog (9 chapitres, 60 quêtes), soif modérée, bateaux, arbres géants, vergers, shaderpacks, resource packs et datapack de compatibilité ;
+- **le pack complet** : 203 mods vérifiés SHA-256 + configurations, Parcours Questlog (16 chapitres, 163 quêtes), soif modérée, bateaux, arbres géants, vergers, shaderpacks, resource packs et datapack de compatibilité ;
 - **le serveur préchargé** : `game.verycloud.fr:25577` est automatiquement ajouté dans `servers.dat` (onglet Multijoueur) à l'installation et à la mise à jour ;
 - **un compte hors-ligne** (aucun mot de passe demandé) ; un compte **Ely.by** peut être ajouté ensuite dans Freesm (optionnel, pour les skins) ;
 - les **raccourcis** Bureau / Menu Démarrer.
 
 ### Tu as déjà installé Atelier des Saisons ?
 
-- **Depuis v1.0.0–v1.5.0** : relance simplement le **nouveau Setup v1.5.1** : il met à jour l'application et le pack (profil graphique très optimisé pour PC modestes, **shaders désactivés par défaut**) et **conserve ton compte, tes sauvegardes, tes réglages personnalisés, Java et Freesm**.
+- **Depuis v1.0.0–v1.5.1** : relance simplement le **nouveau Setup v1.6.0** : il met à jour l'application et le pack (Parcours Questlog 16 chapitres / 163 quêtes ; profil graphique très optimisé pour PC modestes, **shaders désactivés par défaut**) et **conserve ton compte, tes sauvegardes, tes réglages personnalisés, Java et Freesm**.
 - **Ensuite** : le raccourci **Atelier des Saisons** lance l'application qui vérifie et applique automatiquement les mises à jour du pack (delta : seuls les fichiers manquants ou modifiés sont téléchargés), puis lance le jeu.
 
 ---
 
-## Nouveautés v1.5.1 — Profil graphique PC modestes
+## Nouveautés v1.6.0 — Parcours élargi (Questlog)
+
+- **« Le Parcours de l'Atelier » passe à 16 chapitres et 163 quêtes en français** (contre 9 chapitres / 60 quêtes) : les 60 quêtes existantes sont conservées à l'identique et **103 nouvelles quêtes** les prolongent (31 extensions + 72 dans 7 nouveaux chapitres).
+- **7 nouveaux chapitres** : *Quotidien & confort* (10), *Métiers & artisanat* (12), *Bâtisseurs* (9), *Explorateurs* (9), *Profondeurs* (8), *Armurerie* (9), *Boss & légendes* (15).
+- **8 chapitres existants prolongés** : Eau pure & gourde (+1), Saveurs de saison (+4), Ferme & saisons (+4), Compagnons (+6), L'engrenage Create (+6), Apprenti sorcier (+5), Au-delà (+2), Navigation & stockage (+3).
+- **Des ponts entre mods** : l'eau purifiée alimente l'arroseur Farm & Charm ; le pressoir Vinery rejoint l'accord mets & vins Candlelight ; le fer industriel Create Deco mène aux armures steampunk ; les tables Chipped et Village's Plus croisent la magie d'Iron's Spells ; l'exploration des océans prépare les modèles de forge Aquamirae et l'armurerie ; la Netherite avancée complète l'arsenal ; la chaîne des boss (Mowzie's, Born in Chaos, Mutant Monsters, Friends & Foes, Aquamirae, Iron's Spells, Warden) culmine avec **« La Légende de l'Atelier »**.
+- **Nouveaux objectifs** : éliminations (24), élevage, visites de biomes (4) et de structures (17), et 3 statistiques **rétroactives** (les échanges et discussions avec les villageois déjà effectués comptent).
+- **Toujours 203 mods** (aucun nouveau mod, aucune montée de version), **100 % français**, aucun coût de performance ajouté ; le **pack serveur reste en v1.5.0** (inchangé, 176 mods).
+- **Publication** : overrides `ads_overrides_3fe32e2dc496.zip` (1,46 Mo, 239 fichiers, SHA-256 `3fe32e2dc49650bbc41380e507babf65461e1dd71f56d8614cb9694d99b03ac9`) et manifeste `pack/manifest.json` en **1.6.0** (203 fichiers) ; Setup **v1.6.0** (`AtelierDesSaisons-Setup.exe`, 34 872 423 octets, SHA-256 `82c00659fa468abe9e1ce5b140ba9d28263470baddea98dbd7f314e773374c50`).
+
+### Rappel v1.5.1 — Profil graphique PC modestes
 
 - **Shaders désactivés par défaut** (`config/iris.properties` : `enableShaders=false`, `shaderPack=I Like Vanilla v1.5.0b.zip`, `maxShadowRenderDistance=12`) ; les joueurs avec un bon PC peuvent les activer en jeu avec **K** (ou choisir *Complementary Reimagined* avec **O**).
 - **Options par défaut très optimisées (profil v3)** : distance de rendu **8**, simulation **6**, entités **0,5**, ombres d'entités coupées, graphismes **Rapides**, nuages **Rapides**, mipmaps **2**, flou de biome **0** (migration unique automatique depuis v1.0–v1.5.0).
 - **Configs mods allégées** : **Sodium** (`FAST` pluie/feuilles, vignette coupée, `cpu_render_ahead_limit: 2`), **Sodium Extra** (`rain_splash: false`, `cloud_distance: 64`), **MoreCulling** (`leavesCullingMode = "DEPTH"`), **Particle Rain** (`400` particules au lieu de `1500`), **Falling Leaves Plus** (taux réduit, disparition immédiate au sol), **Wakes** (résolution `EIGHT`, sans particules), **Flywheel** (`TRI_LINEAR`).
 
-## Nouveautés v1.5.0 — Forêts & Vergers
+### Rappel v1.5.0 — Forêts & Vergers
 
 - **HT's TreeChop 0.19.3** (`Hands-On & immersion`, FR 100 % via `AtelierFrancais`) : abattage réaliste des arbres (entailles jusqu'à la chute complète, compatible avec les arbres moddés).
 - **Tree Giant 2.0.1** (`Exploration & monde`, FR 100 %) : arbres géants occasionnels adaptés à chaque biome.
@@ -162,7 +172,7 @@ Create 6.0.10, Sable 2.0.7, **Create Aeronautics 1.3.3** (airships, avions, voit
 **VillagersPlus** (+ VillagersTradingPlus), **Guard Villagers**, **Village Taverns**, **Villager Names**, **Bountiful** (bêta, testé), **Chef's Delight**, **Open Parties and Claims** (équipes & protection de bases, intégré à Xaero).
 
 ### Parcours & quêtes (1 mod)
-**Questlog 3.6.0** avec « Le Parcours de l'Atelier » (9 chapitres, 58 quêtes en français dans `config/questlog/`).
+**Questlog 3.6.0** avec « Le Parcours de l'Atelier » (16 chapitres, 163 quêtes en français dans `config/questlog/`).
 
 ### Visuel & voix (13 mods)
 **Simple Voice Chat 2.6.28**, **Iris Shaders 1.8.14-beta.1**, **Colorwheel 1.3.3** (Create/Flywheel + Iris + Sable), **Aeronautics Hot Air Fix**, **EMF** + **ETF** (Fresh Animations), **3D Skin Layers**, **Not Enough Animations**, **Particle Rain**, **Visuality: Reforged**, **Wakes Reforged**, **Chat Heads** (client), **Paxi** (datapacks/resource packs globaux). *(Sodium 0.8.15 et Sodium Extra sont comptés dans Confort & performance.)*
@@ -181,8 +191,24 @@ Le pack embarque un datapack maison **`atelier_compat`** chargé globalement par
 - **recettes croisées** : marmite Farmer's Delight → *Barley Soup*, *Goulash*, *Oatmeal with Strawberries* ; marmite Let's Do → *Vegetable Soup* et *Chicken Soup* Farmer's Delight ;
 - **Create: Central Kitchen** automatise les Cooking Pots, planches, poêles et fours Farmer's Delight ; **Create: Integrated Farming** récolte notamment les cultures Farmer's Delight et Supplementaries ; **Chef's Delight** amène les plats Farmer's Delight dans les villages.
 
+### Parcours & quêtes — 16 chapitres, 163 quêtes
+
+Le mod **Questlog 3.6.0** embarque « Le Parcours de l'Atelier » dans `config/questlog/` (16 chapitres, 163 quêtes, 229 objectifs, 100 % en français, `translatable:false`) :
+
+| Acte | Chapitres (quêtes) |
+|---|---|
+| **1 — S'installer et vivre à l'Atelier** | Premiers pas (7), Eau pure & gourde (7), Saveurs de saison (12), Ferme & saisons (11) · branches : Quotidien & confort (10), Bâtisseurs (9), Compagnons (11) |
+| **2 — Artisanat et métiers** | L'engrenage Create (13), Navigation & stockage (11), Métiers & artisanat (12) · amorce : Armurerie (9) |
+| **3 — Grands espaces, magie et abysses** | Apprenti sorcier (11), Au-delà (8), Explorateurs (9), Profondeurs (8) · point d'orgue : fins d'Armurerie et de Navigation |
+| **4 — Légendes et boss** | Boss & légendes (15), capstone « La Légende de l'Atelier » après le Warden |
+
+- **Artisanat & objets** : 141 fabrications (`item_craft`) et 38 obtentions (`item_obtain`, stations custom incluses) ; aucun objectif `item_craft` sur les recettes cycliques (`scarecrow`, `globe`).
+- **Vie & combat** : 24 éliminations (`entity_kill`), 1 élevage (`entity_breed`), 17 visites de structures (`visit_structure`), 4 visites de biomes (`visit_biome`), 1 dimension (`visit_dimension` : l'Autre Côté) et 3 statistiques rétroactives (`stat` : échanges et discussions villageois).
+- **Repères de progression** : les boss du pack (Wroughtnaut, Frostmaw, Umvuthi, Naga, Sir Pumpkinhead, Fallen Chaos Knight, Lifestealer, Nightmare Stalker, Supreme Bonescaller, Krampus, Lord Pumpkinhead, mutants, Wildfire, Iceologer, Illusioner, Cornelia, Maze Mother, Shipbreaker, Écho de Tyros, Dead King, Warden) et les lieux emblématiques (campements, donjons YUNG's, temples, manoirs, monastère, fort illageois, Vallée des pleurs, Château interdit, Sanctuaire d'Incendium, avant-poste pirate, monument océanique, Forêt de pluie d'améthyste, Bayou, Forêt des échos) sont reliés par des prérequis croisés entre chapitres.
+- **Multijoueur** : en solo/LAN, les 163 quêtes viennent des overrides du pack ; sur un serveur dédié, le `config/questlog/` du serveur fait foi (le pack serveur v1.5.0 publié n'est pas modifié dans cette version).
+
 ### Visuel
-- **Shaders** : **Complementary Reimagined r5.10.1** est activé par défaut (`config/iris.properties`) ; **I Like Vanilla v1.5.0b** est fourni comme alternative légère dans le menu Shaders (Iris). Colorwheel assure la compatibilité Create/Flywheel + Sable, et Aeronautics Hot Air Fix corrige l'artefact d'overlay d'air chaud.
+- **Shaders** : **Complementary Reimagined r5.10.1** et **I Like Vanilla v1.5.0b** sont fournis dans `shaderpacks/` ; depuis v1.5.1, les shaders sont **désactivés par défaut** (`config/iris.properties`, *I Like Vanilla* présélectionné, ombres limitées à 12) et s'activent en jeu avec **K** (ou **O** pour changer de shader). Colorwheel assure la compatibilité Create/Flywheel + Sable, et Aeronautics Hot Air Fix corrige l'artefact d'overlay d'air chaud.
 - **Fresh Animations 1.11.2** + EMF + ETF : créatures animées.
 - **AtelierFrancais** : corrections et compléments français (Serene Seasons, Hands-On Vanilla/Delight/Furniture/Let's Do, Thirst Was Reclaimed, Thirst Canteen, Questlog à 100 %, Fish 'N' Ships à 100 %, Visual Workbench).
 - En cas de PC modeste : désactiver les shaders ou passer sur **I Like Vanilla** ; 6 Go de RAM par défaut (7 Go si 16 Go disponibles).
@@ -201,7 +227,7 @@ Le serveur VeryCloud de **Beyond Depth** est en Forge 1.20.1 : il ne peut pas h�
 
 Un pack serveur prêt à l'emploi est publié avec la release applicative :
 **`AtelierDesSaisons-Server-v1.5.0.zip`** (408 Mo)
-https://github.com/eladiouf/atelier-des-saisons-launcher/releases/latest/download/AtelierDesSaisons-Server-v1.5.0.zip
+https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/v1.5.0/AtelierDesSaisons-Server-v1.5.0.zip
 
 - **SHA-256** : `435de00a633d0c05fb259a04f57d231acb404b6e1016dee8603afdc24482ddfc`
 
@@ -225,7 +251,7 @@ Une fois le serveur créé, ajouter son adresse dans `app/sources.py` (`DEFAULT_
 ## Développement / publication
 
 ```powershell
-# 1) Télécharger et vérifier les 200 mods + shaderpacks + Fresh Animations
+# 1) Télécharger et vérifier les 203 mods + shaderpacks + Fresh Animations
 python tools/build_pack.py
 
 # 2) Générer les configs, le datapack atelier_compat, le Parcours Questlog et les corrections FR
@@ -262,13 +288,19 @@ tools/
   build_pack.py      # télécharge et vérifie tous les jars/packs (Modrinth + CurseForge)
   build_overrides.py # génère configs, datapack atelier_compat, ressource pack FR
   publish_pack.py    # upload des mods + overrides sur la release « pack-v1 » et manifeste
-  build_server_pack.py # construit dist/AtelierDesSaisons-Server-v1.4.0.zip
+  build_server_pack.py # construit dist/AtelierDesSaisons-Server-v1.5.0.zip
   add_mod.py         # ajout/retrait rapide d'un mod (assets stables ads_XXXX)
   make_assets.py     # icônes, logo, bannière
   build_exe.ps1      # PyInstaller onefile -> dist/AtelierDesSaisons.exe
 pack/
-  manifest.json      # manifeste du pack (200 mods + bundle overrides) utilisé par l'updater
+  manifest.json      # manifeste du pack (203 mods + bundle overrides) utilisé par l'updater
 ```
+
+### Notes de test (v1.6.0)
+- **Validation statique** : 16 chapitres / 163 quêtes, 103 nouvelles quêtes conformes à la spec (229 objectifs : 141 `item_craft`, 38 `item_obtain`, 24 `entity_kill`, 17 `visit_structure`, 4 `visit_biome`, 3 `stat` rétroactifs, 1 `entity_breed`, 1 `visit_dimension`), 0 erreur, graphe acyclique, `sort_order` contigus, cibles/icônes moddées vérifiées dans les jars, recettes `F` standard sans cycle, et **60 quêtes + 9 chapitres existants identiques à l'octet** par rapport à la v1.5.1.
+- **Serveur NeoForge dédié (copie de test)** : `Loaded 163 quests and 16 chapters from config.` au démarrage puis après deux `questlog reload`, **0** `QUESTLOG ERROR` / `Broken Quest`, arrêt propre.
+- **Overrides & manifeste** : `ads_overrides_3fe32e2dc496.zip` (1 535 512 octets, 239 fichiers, sha256 `3fe32e2dc49650bbc41380e507babf65461e1dd71f56d8614cb9694d99b03ac9`) publié sur `pack-v1` ; `pack/manifest.json` en 1.6.0 (203 fichiers, `generated_at` 2026-12-26T01:12:22+00:00) ; ancien asset `ads_overrides_21a653425d83.zip` et assets serveur v1.5.0 conservés.
+- **Setup v1.6.0** : `dist/AtelierDesSaisons.exe --version` → `Atelier des Saisons 1.6.0 — pack 1.6.0` ; `AtelierDesSaisons-Setup.exe` 34 872 423 octets, SHA-256 `82c00659fa468abe9e1ce5b140ba9d28263470baddea98dbd7f314e773374c50` ; release GitHub `v1.6.0` publiée (release id 497905309) avec Setup + `.sha256` (94 octets).
 
 ### Notes de test (v1.5.0)
 - **Client** : lancement en monde « Nouveau monde (2) » validé avec les **203 mods** (connexion en **87 s**, fermeture propre en **107 s** via `WM_CLOSE`), **HT's TreeChop**, **Tree Giant**, **Pam's HarvestCraft 2 - Trees** et **Questlog** (`60 quests and 9 chapters`) chargés, **0 crash, 0 erreur critique / mixin**.

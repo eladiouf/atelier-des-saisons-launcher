@@ -1,7 +1,7 @@
 # Parcours élargi de l'Atelier — conception du Questlog « Parcours de l'Atelier »
 
 - **Date** : 2026-12-25
-- **Statut** : proposition soumise à approbation — **aucune implémentation avant validation explicite**
+- **Statut** : approuvée le 2026-12-25 — implémentée dans la v1.6.0 (2026-12-26)
 - **Projet** : Atelier des Saisons (modpack Minecraft 1.21.1, NeoForge 21.1.268, Java 21, 203 mods)
 - **Base de code** : dépôt `atelier-des-saisons-launcher`, branche `main`, commit `9977c4e`
 - **Périmètre principal** : `tools/build_overrides.py` → `build_questlog()` (et helpers associés)
@@ -200,7 +200,7 @@ Source de vérité : `tools/build_overrides.py` → `build_questlog()` et les JS
 |---:|---|---|---|---|---|---|
 | 6 | `a06_oiseaux` | Les oiseaux de la basse-cour | `O hybrid_birds:duck ×1` — « Récolter de la viande de canard » ; `O hybrid_birds:goose ×1` — « Récolter de la viande d'oie » | `a05_elevage` | XP 60 | Hybrid Birds ajoute canards, oies, dindons, cygnes et paons ; les canards/oies lâchent leur viande à la chasse. |
 | 7 | `a07_chat_confort` | Un chat comme un roi | `F cozys-improved-cats:cat_bed ×1` — « Fabriquer un lit pour chat » ; `F cozys-improved-cats:cat_guidebook ×1` — « Fabriquer le guide des chats » | `a04_chat` | XP 60 | Cozy's Improved Cats : lit et guide ; lien avec `a04_chat`. |
-| 8 | `a08_chien_educ` | Éduquer son chien | `F doggytalents:whistle ×1` — « Fabriquer un sifflet » ; `F doggytalents:training_treat ×1` — « Préparer une friandise d'entraînement » ; `F doggytalents:food_bowl ×1` — « Fabriquer un gamelle » | `a03_panier` | XP 60 | Doggy Talents : sifflet, friandises et gamelle. |
+| 8 | `a08_chien_educ` | Éduquer son chien | `F doggytalents:whistle ×1` — « Fabriquer un sifflet » ; `F doggytalents:training_treat ×1` — « Préparer une friandise d'entraînement » ; `F doggytalents:food_bowl ×1` — « Fabriquer une gamelle » | `a03_panier` | XP 60 | Doggy Talents : sifflet, friandises et gamelle. |
 | 9 | `a09_petites_betes` | Les petites bêtes | `O crittersandcompanions:silk ×3` — « Récolter de la soie » ; `F crittersandcompanions:acorn_hat ×1` — « Fabriquer un chapeau gland » | `a01_guide_faune` | XP 70 + item `crittersandcompanions:silk` ×2 | Critters & Companions : soie des araignées sauteuses/cocons et glands dans les feuilles de chêne. |
 | 10 | `a10_chasseur_primitif` | Chasseur & naturaliste | `F naturalist:knapsack ×1` — « Fabriquer un havresac » ; `O naturalist:antler ×1` — « Ramasser un bois de cerf » ; `F wildernature:bounty_board ×1` — « Fabriquer un tableau de primes » | `a01_guide_faune` | XP 70 | Naturalist (sac, bois de cerf lâché par les cerfs) × WilderNature (tableau de primes). |
 | 11 | `a11_menagerie` | La ménagerie de l'Atelier | `F doggytalents:canine_tracker ×1` — « Fabriquer un traceur canin » ; `F doggytalents:treat_bag ×1` — « Fabriquer un sac de friandises » | `a06_oiseaux`, `a07_chat_confort`, `a08_chien_educ`, `a09_petites_betes`, `a10_chasseur_primitif` | XP 150 + item `doggytalents:master_treat` ×4 | Capstone compagnons : récompense les cinq branches. |

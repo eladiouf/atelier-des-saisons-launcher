@@ -1439,7 +1439,7 @@ def build_configs() -> None:
 
 
 def build_questlog() -> None:
-    """Génère « Le Parcours de l'Atelier » : 8 chapitres et 50 quêtes en français."""
+    """Génère « Le Parcours de l'Atelier » : 16 chapitres et 163 quêtes en français."""
     chapters = [
         ("main", "Premiers pas", "minecraft:crafting_table", 0, True),
         ("eau_pure", "Eau pure & gourde", "thirst:sand_filter", 1, False),
@@ -1450,6 +1450,13 @@ def build_questlog() -> None:
         ("magie", "Apprenti sorcier", "irons_spellbooks:copper_spell_book", 6, False),
         ("au_dela", "Au-delà", "minecraft:ender_eye", 7, False),
         ("navigation", "Navigation & stockage", "smallships:oak_cog", 8, False),
+        ("quotidien", "Quotidien & confort", "comforts:hammock_white", 9, False),
+        ("metiers", "Métiers & artisanat", "chipped:alchemy_bench", 10, False),
+        ("batisseurs", "Bâtisseurs", "constructionwand:diamond_wand", 11, False),
+        ("explorateurs", "Explorateurs", "explorerscompass:explorerscompass", 12, False),
+        ("profondeurs", "Profondeurs", "spelunkery:depth_gauge", 13, False),
+        ("armurerie", "Armurerie", "simplyswords:diamond_claymore", 14, False),
+        ("boss", "Boss & légendes", "born_in_chaos_v1:lord_pumpkinheads_lamp", 15, False),
     ]
     for cid, name, icon, order, is_default in chapters:
         write_json(f"config/questlog/chapters/{cid}.json", {
@@ -1523,8 +1530,45 @@ def build_questlog() -> None:
             "display": {"name": label, "icon": {"item": icon}, "translatable": False},
         }
 
+    def obj_kill(entity: str, label: str, icon: str, count: int = 1) -> dict:
+        return {
+            "type": "questlog:entity_kill",
+            "entity": entity,
+            "required_amount": count,
+            "display": {"name": label, "icon": {"item": icon}, "translatable": False},
+        }
+
+    def obj_visit_biome(biome: str, label: str, icon: str) -> dict:
+        return {
+            "type": "questlog:visit_biome",
+            "biome": biome,
+            "required_amount": 1,
+            "display": {"name": label, "icon": {"item": icon}, "translatable": False},
+        }
+
+    def obj_visit_structure(structure: str, label: str, icon: str) -> dict:
+        return {
+            "type": "questlog:visit_structure",
+            "structure": structure,
+            "required_amount": 1,
+            "display": {"name": label, "icon": {"item": icon}, "translatable": False},
+        }
+
+    def obj_stat(stat: str, label: str, icon: str, count: int = 1,
+                 retroactive: bool = True) -> dict:
+        return {
+            "type": "questlog:stat",
+            "stat": stat,
+            "retroactive": retroactive,
+            "required_amount": count,
+            "display": {"name": label, "icon": {"item": icon}, "translatable": False},
+        }
+
     def req_quest(qid: str) -> dict:
         return {"type": "questlog:quest_complete", "quest": f"questlog:{qid}"}
+
+    def req_quests(*qids: str) -> list[dict]:
+        return [req_quest(qid) for qid in qids]
 
     def rew_xp(amount: int) -> dict:
         return {"type": "questlog:experience", "experience": amount}
@@ -1605,6 +1649,10 @@ def build_questlog() -> None:
           "Le Filtre à sable relie Thirst Was Reclaimed à Create ! Pompez de l'eau par le dessus avec une pompe mécanique et récupérez une eau purifiée d'un cran par le dessous. Vous pouvez même en empiler plusieurs !",
           [obj_craft("thirst:sand_filter", "Fabriquer un Filtre à sable")],
           [rew_xp(60), rew_item("create:builders_tea", 2)], [req_quest("e03_bol_eau")])
+    quest("e07_source", "eau_pure", 7, "L'eau au service des champs", "farm_and_charm:water_sprinkler",
+          "L'eau purifiée ne désaltère pas seulement : elle fait aussi pousser les cultures. Fabriquez un arroseur automatique Farm & Charm et installez-le près de vos champs pour les hydrater sans effort. La chaîne de l'eau rejoint ainsi celle de la ferme.",
+          [obj_craft("farm_and_charm:water_sprinkler", "Fabriquer un arroseur automatique")],
+          [rew_xp(40)], [req_quest("e06_filtre_sable")])
 
     # ---------------------------------------------------------------- Chapitre 3 : Saveurs de saison (8)
     quest("c01_couteau", "cuisine", 1, "Les outils du chef", "farmersdelight:flint_knife",
@@ -1639,6 +1687,36 @@ def build_questlog() -> None:
           "Préparez une pizza entière à partager avec vos amis à l'Atelier !",
           [obj_craft("brewinandchewin:pizza", "Préparer une pizza")],
           [rew_xp(55), rew_item("brewinandchewin:flaxen_cheese_wedge", 4)], [req_quest("c07_tonneau")])
+    quest("c09_boulangerie", "cuisine", 9, "Le fournil de campagne", "bakery:baguette",
+          "Bakery apporte le pain et les viennoiseries de campagne : baguette et croissant se préparent sur la cuisinière Farm & Charm. Passez au fournil pour compléter votre cuisine de saison. Ces recettes passant par une station dédiée, il faut simplement obtenir les deux viennoiseries.",
+          [
+              obj_obtain("bakery:baguette", "Sortir une baguette du four"),
+              obj_obtain("bakery:croissant", "Sortir un croissant du four"),
+          ],
+          [rew_xp(50)], req_quests("c03_marmite", "f03_ferme_charme"))
+    quest("c10_accord_vins", "cuisine", 10, "Accord mets & vins", "candlelight:beef_wellington",
+          "Candlelight et Vinery se rencontrent autour d'une table gourmande. Préparez un bœuf Wellington et produisez un vin rouge dans votre tonneau de fermentation Vinery. Un accord parfait entre cuisine et cave !",
+          [
+              obj_obtain("candlelight:beef_wellington", "Préparer un bœuf Wellington"),
+              obj_obtain("vinery:red_wine", "Produire un vin rouge"),
+          ],
+          [rew_xp(80)], req_quests("c07_tonneau", "c09_boulangerie", "f08_pressoir"))
+    quest("c11_salon_the", "cuisine", 11, "L'heure du thé", "herbalbrews:tea_kettle",
+          "Herbal Brews ajoute un salon de thé complet à l'Atelier. Fabriquez une bouilloire à thé puis infusez un thé vert pour accompagner vos douceurs. Le petit flask de récompense se prépare au chaudron.",
+          [
+              obj_craft("herbalbrews:tea_kettle", "Fabriquer une bouilloire à thé"),
+              obj_obtain("herbalbrews:green_tea", "Infuser un thé vert"),
+          ],
+          [rew_xp(60), rew_item("herbalbrews:flask", 1)],
+          req_quests("c04_cuisine_equipee", "f03_ferme_charme"))
+    quest("c12_douceurs_verger", "cuisine", 12, "Douceurs du verger", "rusticdelight:cherry_blossom_cheesecake",
+          "Rustic Delight transforme les récoltes en desserts raffinés : cheesecake aux cerisiers, pancakes au café ou au miel. Préparez ces douceurs pour prolonger vos pauses café. Le café vient de la cuisson des grains de rusticdelight:coffee.",
+          [
+              obj_craft("rusticdelight:cherry_blossom_cheesecake", "Préparer un cheesecake aux cerisiers"),
+              obj_craft("rusticdelight:coffee_pancakes", "Préparer des pancakes au café"),
+              obj_obtain("rusticdelight:honey_pancakes", "Cuisiner des pancakes au miel"),
+          ],
+          [rew_xp(70)], req_quests("c06_cafe_matin", "c11_salon_the"))
 
     # ---------------------------------------------------------------- Chapitre 4 : Ferme & saisons (5)
     quest("f01_calendrier", "ferme_saisons", 1, "Lire les saisons", "sereneseasons:calendar",
@@ -1673,6 +1751,35 @@ def build_questlog() -> None:
           "Pam's HarvestCraft 2 - Trees ajoute 50 arbres fruitiers récoltables au clic droit. Les fruits juteux réhydratent aussi ta barre de soif !",
           [obj_obtain("#c:fruits", "Récolter des fruits variés", 6)],
           [rew_xp(35), rew_item("pamhc2trees:apple_sapling", 2)], [req_quest("f06_bucheron")])
+    quest("f08_pressoir", "ferme_saisons", 8, "Pressoir & cuve", "vinery:apple_press",
+          "Vinery s'installe à la ferme : le pressoir à pommes, le tonneau de fermentation et le petit casier à vin posent les bases de votre cave. Le raisin récompense cette première vendange. Vous voilà prêt pour l'accord mets & vins.",
+          [
+              obj_craft("vinery:apple_press", "Fabriquer un pressoir à pommes"),
+              obj_craft("vinery:fermentation_barrel", "Fabriquer un tonneau de fermentation"),
+              obj_craft("vinery:oak_wine_rack_small", "Fabriquer un petit casier à vin"),
+          ],
+          [rew_xp(70), rew_item("vinery:red_grape", 4)], [req_quest("f07_verger")])
+    quest("f09_poulailler", "ferme_saisons", 9, "Le poulailler", "farm_and_charm:chicken_coop",
+          "Le poulailler de Farm & Charm abrite vos poules et complète la basse-cour de l'Atelier. Construisez-le puis faites se reproduire des poules pour agrandir votre petit élevage. Elles rejoignent les oiseaux de la ménagerie.",
+          [
+              obj_craft("farm_and_charm:chicken_coop", "Construire un poulailler"),
+              obj_breed("minecraft:chicken", "Élever des poules", "minecraft:egg", 2),
+          ],
+          [rew_xp(60)], [req_quest("f02_premiere_recolte")])
+    quest("f10_moulin", "ferme_saisons", 10, "Moulin & rôtissoire", "farm_and_charm:mincer",
+          "Le hachoir et la rôtissoire de Farm & Charm préparent viandes hachées et rôtis. Installez-les près de votre cuisinière pour alimenter la cuisine de l'Atelier. Ces deux stations prolongent votre ferme gourmande.",
+          [
+              obj_craft("farm_and_charm:mincer", "Fabriquer un hachoir"),
+              obj_craft("farm_and_charm:roaster", "Fabriquer une rôtissoire"),
+          ],
+          [rew_xp(60)], [req_quest("f03_ferme_charme")])
+    quest("f11_potager", "ferme_saisons", 11, "Semoir & engrais", "farm_and_charm:seeder",
+          "Le semoir Farm & Charm se fabrique avec des planches, une pépite de fer et des graines de blé. Il vous aide à semer proprement vos rangs de cultures. L'engrais, lui, s'obtient au séchage Farm & Charm avant de nourrir votre potager.",
+          [
+              obj_craft("farm_and_charm:seeder", "Fabriquer un semoir"),
+              obj_obtain("farm_and_charm:fertilizer", "Obtenir 4 engrais", 4),
+          ],
+          [rew_xp(70), rew_item("farm_and_charm:fertilizer", 4)], [req_quest("f04_sol_riche")])
 
     # ---------------------------------------------------------------- Chapitre 5 : Compagnons (5)
     quest("a01_guide_faune", "compagnons", 1, "Naturaliste en herbe", "wildernature:field_guide",
@@ -1695,6 +1802,52 @@ def build_questlog() -> None:
           "Lancez votre élevage en faisant se reproduire deux animaux de la ferme.",
           [obj_breed("minecraft:cow", "Élever des vaches", "minecraft:wheat", 2)],
           [rew_xp(30), rew_item("minecraft:lead", 2)])
+    quest("a06_oiseaux", "compagnons", 6, "Les oiseaux de la basse-cour", "hybrid_birds:duck",
+          "Hybrid Birds enrichit la basse-cour de canards, oies, dindons, cygnes et paons. Chassez quelques canards et oies pour récolter leur viande. Ces oiseaux rejoignent naturellement le poulailler et la ménagerie.",
+          [
+              obj_obtain("hybrid_birds:duck", "Récolter de la viande de canard"),
+              obj_obtain("hybrid_birds:goose", "Récolter de la viande d'oie"),
+          ],
+          [rew_xp(60)], [req_quest("a05_elevage")])
+    quest("a07_chat_confort", "compagnons", 7, "Un chat comme un roi", "cozys-improved-cats:cat_bed",
+          "Cozy's Improved Cats complète l'adoption de votre chat avec un lit confortable et un guide dédié. Fabriquez un lit pour chat et le guide des chats pour bien vous occuper de votre félin. Ronronnements garantis à l'Atelier !",
+          [
+              obj_craft("cozys-improved-cats:cat_bed", "Fabriquer un lit pour chat"),
+              obj_craft("cozys-improved-cats:cat_guidebook", "Fabriquer le guide des chats"),
+          ],
+          [rew_xp(60)], [req_quest("a04_chat")])
+    quest("a08_chien_educ", "compagnons", 8, "Éduquer son chien", "doggytalents:whistle",
+          "Doggy Talents Next permet d'éduquer sérieusement votre compagnon. Fabriquez un sifflet, préparez une friandise d'entraînement et une gamelle. Votre chien sera prêt à apprendre de nouveaux tours.",
+          [
+              obj_craft("doggytalents:whistle", "Fabriquer un sifflet"),
+              obj_craft("doggytalents:training_treat", "Préparer une friandise d'entraînement"),
+              obj_craft("doggytalents:food_bowl", "Fabriquer une gamelle"),
+          ],
+          [rew_xp(60)], [req_quest("a03_panier")])
+    quest("a09_petites_betes", "compagnons", 9, "Les petites bêtes", "crittersandcompanions:silk",
+          "Critters & Companions peuple les forêts de petites créatures attachantes. Récoltez de la soie sur les araignées sauteuses et leurs cocons, puis fabriquez un chapeau gland pour faire partie de la faune. Les glands se trouvent dans les feuilles de chêne.",
+          [
+              obj_obtain("crittersandcompanions:silk", "Récolter de la soie", 3),
+              obj_craft("crittersandcompanions:acorn_hat", "Fabriquer un chapeau gland"),
+          ],
+          [rew_xp(70), rew_item("crittersandcompanions:silk", 2)], [req_quest("a01_guide_faune")])
+    quest("a10_chasseur_primitif", "compagnons", 10, "Chasseur & naturaliste", "naturalist:knapsack",
+          "Naturalist et WilderNature ajoutent cerfs, aventures et primes. Fabriquez un havresac pour partir léger, ramassez un bois de cerf laissé par les cerfs et installez un tableau de primes. La chasse devient une véritable vocation.",
+          [
+              obj_craft("naturalist:knapsack", "Fabriquer un havresac"),
+              obj_obtain("naturalist:antler", "Ramasser un bois de cerf"),
+              obj_craft("wildernature:bounty_board", "Fabriquer un tableau de primes"),
+          ],
+          [rew_xp(70)], [req_quest("a01_guide_faune")])
+    quest("a11_menagerie", "compagnons", 11, "La ménagerie de l'Atelier", "doggytalents:canine_tracker",
+          "Votre ménagerie rassemble désormais oiseaux, chats, chiens et petites bêtes. Fabriquez un traceur canin et un sac de friandises pour compléter l'équipement de vos compagnons. Cette grande famille mérite bien quatre friandises de maître !",
+          [
+              obj_craft("doggytalents:canine_tracker", "Fabriquer un traceur canin"),
+              obj_craft("doggytalents:treat_bag", "Fabriquer un sac de friandises"),
+          ],
+          [rew_xp(150), rew_item("doggytalents:master_treat", 4)],
+          req_quests("a06_oiseaux", "a07_chat_confort", "a08_chien_educ", "a09_petites_betes",
+                      "a10_chasseur_primitif"))
 
     # ---------------------------------------------------------------- Chapitre 6 : L'engrenage Create (7)
     quest("cr01_andesite", "create", 1, "Alliage d'andésite", "create:andesite_alloy",
@@ -1734,6 +1887,53 @@ def build_questlog() -> None:
               obj_obtain("create:track", "Obtenir des rails Create", 16),
           ],
           [rew_xp(65), rew_item("create:controls", 1)], [req_quest("cr06_laiton")])
+    quest("cr08_fer_industriel", "create", 8, "L'acier industriel", "createdeco:industrial_iron_ingot",
+          "Create Deco introduit le fer industriel, décliné en coques, poutres et machines. Découpez un bloc de fer industriel Create à la scie ou récupérez neuf lingots, puis fabriquez une coque en fer industriel. Ce matériau servira bientôt aux armures steampunk de l'armurerie.",
+          [
+              obj_obtain("createdeco:industrial_iron_ingot", "Obtenir 9 lingots de fer industriel", 9),
+              obj_craft("createdeco:industrial_iron_hull", "Fabriquer une coque en fer industriel"),
+          ],
+          [rew_xp(80)], [req_quest("cr06_laiton")])
+    quest("cr09_logistique", "create", 9, "Logistique & colis", "create:portable_storage_interface",
+          "Create 6 automatise le stockage et les colis. Fabriquez une interface de stockage portable, un commutateur de stock et une frogport à colis. Vos entrepôts n'auront jamais été aussi bien rangés.",
+          [
+              obj_craft("create:portable_storage_interface", "Fabriquer une interface de stockage portable"),
+              obj_craft("create:stockpile_switch", "Fabriquer un commutateur de stock"),
+              obj_craft("create:package_frogport", "Fabriquer une frogport à colis"),
+          ],
+          [rew_xp(90)], [req_quest("cr04_melangeur")])
+    quest("cr10_aeronautique", "create", 10, "Rêves de ciel : enveloppes & hélices", "aeronautics:white_envelope",
+          "Create Aeronautics et Sable ouvrent les airs de l'Atelier. Fabriquez une enveloppe blanche, une hélice en andésite et un palier d'hélice pour votre premier aéronef. L'ingénierie prend son envol !",
+          [
+              obj_craft("aeronautics:white_envelope", "Fabriquer une enveloppe blanche"),
+              obj_craft("aeronautics:andesite_propeller", "Fabriquer une hélice en andésite"),
+              obj_craft("aeronautics:propeller_bearing", "Fabriquer un palier d'hélice"),
+          ],
+          [rew_xp(100)], req_quests("cr05_fluides", "cr06_laiton"))
+    quest("cr11_cockpit", "create", 11, "Le poste de pilotage", "aeronautics:aviators_goggles",
+          "Il faut maintenant piloter l'appareil. Fabriquez des lunettes d'aviateur, une manette des gaz et un volant de direction Simulated. Le cockpit est prêt : cap sur les nuages.",
+          [
+              obj_craft("aeronautics:aviators_goggles", "Fabriquer des lunettes d'aviateur"),
+              obj_craft("simulated:throttle_lever", "Fabriquer une manette des gaz"),
+              obj_craft("simulated:steering_wheel", "Fabriquer un volant de direction"),
+          ],
+          [rew_xp(110)], [req_quest("cr10_aeronautique")])
+    quest("cr12_offroad", "create", 12, "Roues & suspension tout-terrain", "offroad:tire",
+          "Après le ciel, place aux chemins de terre avec Create: Offroad et Simulated. Fabriquez un pneu, un support de roue et un ressort. Votre véhicule affrontera les sentiers de l'Atelier.",
+          [
+              obj_craft("offroad:tire", "Fabriquer un pneu"),
+              obj_craft("offroad:wheel_mount", "Fabriquer un support de roue"),
+              obj_craft("simulated:spring", "Fabriquer un ressort"),
+          ],
+          [rew_xp(100)], [req_quest("cr11_cockpit")])
+    quest("cr13_railways", "create", 13, "Signaux & chemins de fer", "railways:conductor_whistle",
+          "Create Railways ajoute la signalisation et la sécurité ferroviaire. Fabriquez un sifflet de chef de gare, un sémaphore et un heurtoir. Vos trains peuvent désormais circuler en toute sérénité.",
+          [
+              obj_craft("railways:conductor_whistle", "Fabriquer un sifflet de chef de gare"),
+              obj_craft("railways:semaphore", "Fabriquer un sémaphore"),
+              obj_craft("railways:buffer", "Fabriquer un heurtoir"),
+          ],
+          [rew_xp(120)], [req_quest("cr07_train")])
 
     # ---------------------------------------------------------------- Chapitre 7 : Apprenti sorcier (6)
     quest("m01_essence", "magie", 1, "Premières étincelles", "irons_spellbooks:arcane_essence",
@@ -1760,6 +1960,39 @@ def build_questlog() -> None:
           "Passez au grimoire en fer et forgez un lingot arcanique pour débloquer des sorts plus puissants.",
           [obj_obtain("irons_spellbooks:arcane_ingot", "Obtenir des lingots arcaniques", 4)],
           [rew_xp(70), rew_item("irons_spellbooks:epic_ink", 1)], [req_quest("m05_enclume_arcanique")])
+    quest("m07_alchimie", "magie", 7, "L'alambic arcanique", "irons_spellbooks:alchemist_cauldron",
+          "Iron's Spellbooks ajoute un chaudron d'alchimiste pour préparer encres et potions arcaniques. Fabriquez-le puis produisez deux encres communes au chaudron. Vos grimoires ne manqueront plus d'encre !",
+          [
+              obj_craft("irons_spellbooks:alchemist_cauldron", "Fabriquer un chaudron d'alchimiste"),
+              obj_obtain("irons_spellbooks:common_ink", "Fabriquer 2 encres communes au chaudron", 2),
+          ],
+          [rew_xp(90)], [req_quest("m06_grimoire_fer")])
+    quest("m08_grimoire_fer", "magie", 8, "Le grimoire de fer", "irons_spellbooks:iron_spell_book",
+          "Le grimoire en fer est le palier intermédiaire de la magie Iron's Spellbooks. Assemblez une chaîne, du cuir et du papier pour le fabriquer. Il ouvre la voie aux encres supérieures et aux grimoires de pouvoir.",
+          [obj_craft("irons_spellbooks:iron_spell_book", "Fabriquer un grimoire en fer")],
+          [rew_xp(90)], [req_quest("m07_alchimie")])
+    quest("m09_encres", "magie", 9, "Encres & parchemins", "irons_spellbooks:uncommon_ink",
+          "Les encres peu communes et rares débloquent les parchemins les plus puissants. Préparez-les au chaudron d'alchimiste. Chaque encre vous rapproche des sorts de haut niveau.",
+          [
+              obj_obtain("irons_spellbooks:uncommon_ink", "Obtenir une encre peu commune"),
+              obj_obtain("irons_spellbooks:rare_ink", "Obtenir une encre rare"),
+          ],
+          [rew_xp(100)], [req_quest("m08_grimoire_fer")])
+    quest("m10_grimoires_pouvoir", "magie", 10, "Grimoires de pouvoir", "irons_spellbooks:gold_spell_book",
+          "Les grimoires en or et en diamant exigent des matériaux rares, dont du hogskin rapporté du Nether. Fabriquez les deux ouvrages pour débloquer les sorts les plus puissants. Assurez-vous d'avoir visité le Nether avant de vous lancer.",
+          [
+              obj_craft("irons_spellbooks:gold_spell_book", "Fabriquer un grimoire en or"),
+              obj_craft("irons_spellbooks:diamond_spell_book", "Fabriquer un grimoire en diamant"),
+          ],
+          [rew_xp(120)], req_quests("m09_encres", "x02_nether"))
+    quest("m11_mithril_boussole", "magie", 11, "Mithril & boussole des égarements", "irons_spellbooks:mithril_ingot",
+          "Le mithril est un minerai ajouté par Iron's Spellbooks, précieux pour les fabrications avancées. Fabriquez un lingot de mithril puis une boussole des égarements. La récompense en lingots arcaniques accompagnera vos prochains sorts.",
+          [
+              obj_craft("irons_spellbooks:mithril_ingot", "Fabriquer un lingot de mithril"),
+              obj_craft("irons_spellbooks:wayward_compass", "Fabriquer une boussole des égarements"),
+          ],
+          [rew_xp(150), rew_item("irons_spellbooks:arcane_ingot", 2)],
+          [req_quest("m10_grimoires_pouvoir")])
 
     # ---------------------------------------------------------------- Chapitre 8 : Au-delà (6)
     quest("x01_diamants", "au_dela", 1, "Les profondeurs", "minecraft:diamond",
@@ -1786,6 +2019,20 @@ def build_questlog() -> None:
           "Célébrez votre arrivée dans l'End en préparant une tarte de chorus d'Ender's Delight !",
           [obj_craft("endersdelight:chorus_pie", "Préparer une tarte de chorus")],
           [rew_xp(90), rew_item("minecraft:golden_apple", 2)], [req_quest("x05_end")])
+    quest("x07_netherite_avancee", "au_dela", 7, "Netherite enrichie", "advancednetherite:netherite_diamond_ingot",
+          "Advanced Netherite permet d'alliage la Netherite avec des gemmes, sans forme fixe. Fabriquez un lingot de Netherite-diamant et un lingot de Netherite-émeraude. Ces alliages alimenteront bientôt les plastrons de l'armurerie.",
+          [
+              obj_craft("advancednetherite:netherite_diamond_ingot", "Fabriquer un lingot de Netherite-diamant"),
+              obj_craft("advancednetherite:netherite_emerald_ingot", "Fabriquer un lingot de Netherite-émeraude"),
+          ],
+          [rew_xp(120)], [req_quest("x04_blaze")])
+    quest("x08_netherite_fer_or", "au_dela", 8, "Maître du Nether", "advancednetherite:netherite_iron_ingot",
+          "Complétez les quatre alliages Advanced Netherite avec le fer et l'or. Fabriquez un lingot de Netherite-fer et un lingot de Netherite-or. Votre maîtrise du Nether servira directement à l'armurerie.",
+          [
+              obj_craft("advancednetherite:netherite_iron_ingot", "Fabriquer un lingot de Netherite-fer"),
+              obj_craft("advancednetherite:netherite_gold_ingot", "Fabriquer un lingot de Netherite-or"),
+          ],
+          [rew_xp(140)], [req_quest("x07_netherite_avancee")])
 
     # ---------------------------------------------------------------- Chapitre 9 : Navigation & stockage (8)
     quest("n01_canoe", "navigation", 1, "Première embarcation", "fish_n_ships:oak_canoe",
@@ -1823,6 +2070,555 @@ def build_questlog() -> None:
           "Associez le trancheur (Slicer) de Create: Slice & Dice à votre chaîne Farmer's Delight pour préparer vos ingrédients automatiquement.",
           [obj_craft("sliceanddice:slicer", "Fabriquer un trancheur Create")],
           [rew_xp(45)])
+    quest("n09_boussoles", "navigation", 9, "Boussoles d'exploration", "explorerscompass:explorerscompass",
+          "ExplorersCompass et Nature's Compass vous aident à trouver structures et biomes. Fabriquez la boussole d'explorateur et la boussole de la nature. Elles prépareront vos grandes expéditions.",
+          [
+              obj_craft("explorerscompass:explorerscompass", "Fabriquer une boussole d'explorateur"),
+              obj_craft("naturescompass:naturescompass", "Fabriquer une boussole de la nature"),
+          ],
+          [rew_xp(60)], [req_quest("n02_voilier")])
+    quest("n10_flottille", "navigation", 10, "Flottille de bois", "fish_n_ships:birch_canoe",
+          "Fish 'N' Ships décline canoës et voiliers dans tous les bois. Fabriquez un canoë en bouleau et un voilier en sapin. De quoi varier les plaisirs sur les rivières et les côtes.",
+          [
+              obj_craft("fish_n_ships:birch_canoe", "Fabriquer un canoë en bouleau"),
+              obj_craft("fish_n_ships:spruce_sailboat", "Fabriquer un voilier en sapin"),
+          ],
+          [rew_xp(80)], [req_quest("n04_drakkar")])
+    quest("n11_altimetre", "navigation", 11, "Prendre de l'altitude", "supplementaries:altimeter",
+          "Supplementaries et Simulated/Create permettent de mesurer l'altitude. Fabriquez un altimètre et un capteur d'altitude. Ces instruments seront précieux pour l'aéronautique.",
+          [
+              obj_craft("supplementaries:altimeter", "Fabriquer un altimètre"),
+              obj_craft("simulated:altitude_sensor", "Fabriquer un capteur d'altitude"),
+          ],
+          [rew_xp(100)], req_quests("n02_voilier", "cr03_presse"))
+
+    # ---------------------------------------------------------------- Chapitre 10 : Quotidien & confort (10)
+    quest("q01_hamac", "quotidien", 1, "Un hamac pour souffler", "comforts:hammock_white",
+          "Comforts ajoute des hamacs pour se reposer n'importe où. Fabriquez un hamac blanc et une corde avec un clou pour l'installer. Après l'effort, place à une petite sieste à l'Atelier.",
+          [
+              obj_craft("comforts:hammock_white", "Fabriquer un hamac"),
+              obj_craft("comforts:rope_and_nail", "Fabriquer une corde et un clou"),
+          ],
+          [rew_xp(30)], [req_quest("p04_abri")])
+    quest("q02_bureau", "quotidien", 2, "Le coin bureau", "furniture:oak_desk",
+          "Furniture et Candlelight habillent votre intérieur d'un coin bureau studieux. Fabriquez un bureau en chêne et une machine à écrire en fer. De quoi rédiger les mémoires de l'Atelier.",
+          [
+              obj_craft("furniture:oak_desk", "Fabriquer un bureau en chêne"),
+              obj_craft("candlelight:typewriter_iron", "Fabriquer une machine à écrire"),
+          ],
+          [rew_xp(35)], [req_quest("q01_hamac")])
+    quest("q03_mobilier", "quotidien", 3, "Menuisier d'intérieur", "refurbished_furniture:workbench",
+          "Refurbished Furniture possède son propre établi d'intérieur. Fabriquez-le, puis réalisez une table et une chaise en chêne sur cet établi dédié. Votre salle à manger prend forme.",
+          [
+              obj_craft("refurbished_furniture:workbench", "Fabriquer un établi d'intérieur"),
+              obj_obtain("refurbished_furniture:oak_table", "Obtenir une table en chêne"),
+              obj_obtain("refurbished_furniture:oak_chair", "Obtenir une chaise en chêne"),
+          ],
+          [rew_xp(50)], [req_quest("q02_bureau")])
+    quest("q04_cuisine_moderne", "quotidien", 4, "La cuisine moderne", "refurbished_furniture:dark_fridge",
+          "Équipez la cuisine de Refurbished Furniture : réfrigérateur sombre, micro-ondes sombre et placards en chêne. Rangez provisions et plats préparés dans un décor contemporain. La cuisine de l'Atelier entre dans une nouvelle ère.",
+          [
+              obj_obtain("refurbished_furniture:dark_fridge", "Obtenir un réfrigérateur sombre"),
+              obj_obtain("refurbished_furniture:dark_microwave", "Obtenir un micro-ondes sombre"),
+              obj_obtain("refurbished_furniture:oak_kitchen_cabinetry", "Obtenir des placards de cuisine en chêne"),
+          ],
+          [rew_xp(60)], req_quests("q03_mobilier", "c03_marmite"))
+    quest("q05_salon", "quotidien", 5, "Un salon accueillant", "refurbished_furniture:light_gray_sofa",
+          "Refurbished Furniture et Furniture s'unissent pour un salon chaleureux. Obtenez un canapé gris clair, fabriquez une armoire en chêne et une horloge en chêne. Vos invités seront bien installés.",
+          [
+              obj_obtain("refurbished_furniture:light_gray_sofa", "Obtenir un canapé gris clair"),
+              obj_craft("furniture:oak_cabinet", "Fabriquer une armoire en chêne"),
+              obj_craft("furniture:oak_clock", "Fabriquer une horloge en chêne"),
+          ],
+          [rew_xp(55)], [req_quest("q03_mobilier")])
+    quest("q06_couture", "quotidien", 6, "Atelier de couture & plans", "furniture:sewing_kit",
+          "Furniture fournit un nécessaire de couture et des plans de meubles. Fabriquez les deux pour compléter votre atelier d'intérieur. Dessins et tissus n'attendent plus que vous.",
+          [
+              obj_craft("furniture:sewing_kit", "Fabriquer un nécessaire de couture"),
+              obj_craft("furniture:blueprints", "Fabriquer des plans de meubles"),
+          ],
+          [rew_xp(50)], [req_quest("q03_mobilier")])
+    quest("q07_organisation", "quotidien", 7, "Tout est à sa place", "supplementaries:blackboard",
+          "Supplementaries aide à organiser chaque pièce : tableau noir, panneau d'affichage, étagère murale et paillasson. Fabriquez ces quatre éléments pour tenir votre bureau et votre maison. L'ordre, c'est la classe !",
+          [
+              obj_craft("supplementaries:blackboard", "Fabriquer un tableau noir"),
+              obj_craft("supplementaries:notice_board", "Fabriquer un panneau d'affichage"),
+              obj_craft("supplementaries:item_shelf", "Fabriquer une étagère murale"),
+              obj_craft("supplementaries:doormat", "Fabriquer un paillasson"),
+          ],
+          [rew_xp(55)], [req_quest("q02_bureau")])
+    quest("q08_decoration", "quotidien", 8, "Objets du monde & bric-à-brac", "supplementaries:globe",
+          "Supplementaries regorge d'objets décoratifs et pratiques. Le globe terrestre s'obtient auprès du marchand ambulant, dans les épaves ou en récompense ; les grilles ne font que convertir globe et globe sépia. Fabriquez aussi une table tournante, un pot de fleurs mural et un robinet pour compléter le décor.",
+          [
+              obj_obtain("supplementaries:globe", "Obtenir un globe terrestre"),
+              obj_craft("supplementaries:turn_table", "Fabriquer une table tournante"),
+              obj_craft("supplementaries:planter", "Fabriquer un pot de fleurs mural"),
+              obj_craft("supplementaries:faucet", "Fabriquer un robinet"),
+          ],
+          [rew_xp(60)], [req_quest("q07_organisation")])
+    quest("q09_village", "quotidien", 9, "Le village voisin", "village_taverns:barrel",
+          "Village Taverns et Village's Plus rapprochent votre Atelier de la vie du village. Fabriquez un tonneau de taverne et une table d'horticulteur, puis échangez régulièrement avec les villageois. Les échanges déjà effectués comptent pour cette quête.",
+          [
+              obj_craft("village_taverns:barrel", "Fabriquer un tonneau de taverne"),
+              obj_craft("villagersplus:oak_horticulturist_table", "Fabriquer une table d'horticulteur"),
+              obj_stat("minecraft:traded_with_villager", "Échanger avec les villageois", "minecraft:emerald", 8),
+          ],
+          [rew_xp(70), rew_item("minecraft:emerald", 4)], [req_quest("q03_mobilier")])
+    quest("q10_foyer", "quotidien", 10, "Le foyer de l'Atelier", "cookingforblockheads:counter",
+          "Cooking for Blockheads rassemble toute votre cuisine autour d'une table de cuisson. Complétez le foyer avec un plan de travail, un placard, un évier et un porte-épices. La cuisine n'a jamais été aussi fonctionnelle.",
+          [
+              obj_craft("cookingforblockheads:counter", "Fabriquer un plan de travail"),
+              obj_craft("cookingforblockheads:cabinet", "Fabriquer un placard de cuisine"),
+              obj_craft("cookingforblockheads:sink", "Fabriquer un évier"),
+              obj_craft("cookingforblockheads:spice_rack", "Fabriquer un porte-épices"),
+          ],
+          [rew_xp(150), rew_item("minecraft:emerald", 8)],
+          req_quests("q04_cuisine_moderne", "q05_salon", "q08_decoration", "q09_village"))
+
+    # ---------------------------------------------------------------- Chapitre 11 : Métiers & artisanat (12)
+    quest("t01_initiation", "metiers", 1, "Les mains habiles", "chipped:carpenters_table",
+          "Chipped décline les tables de métiers de village en de nombreux styles. Commencez par une table de charpentier et une table de maçon. Elles ouvrent la voie à tout l'artisanat de l'Atelier.",
+          [
+              obj_craft("chipped:carpenters_table", "Fabriquer une table de charpentier"),
+              obj_craft("chipped:mason_table", "Fabriquer une table de maçon"),
+          ],
+          [rew_xp(50)], [req_quest("p03_etabli")])
+    quest("t02_tisserand", "metiers", 2, "Tisserand de l'Atelier", "chipped:loom_table",
+          "La table de tisserand Chipped complète la soie des petites bêtes de Critters & Companions. Fabriquez la table de tisserand et récoltez trois soies. Tissez ensuite vos propres créations.",
+          [
+              obj_craft("chipped:loom_table", "Fabriquer une table de tisserand"),
+              obj_obtain("crittersandcompanions:silk", "Récolter de la soie", 3),
+          ],
+          [rew_xp(60)], [req_quest("t01_initiation")])
+    quest("t03_verrier", "metiers", 3, "Souffleur de verre", "chipped:glassblower",
+          "Ajoutez la table de souffleur de verre Chipped à votre atelier. Réunissez huit blocs de verre, par fonte de sable, achat ou butin. Le verre se mariera à merveille avec vos fenêtres Macaw's.",
+          [
+              obj_craft("chipped:glassblower", "Fabriquer une table de souffleur de verre"),
+              obj_obtain("minecraft:glass", "Obtenir 8 blocs de verre", 8),
+          ],
+          [rew_xp(60)], [req_quest("t01_initiation")])
+    quest("t04_bricoleur", "metiers", 4, "Bricoleur & soufflet", "chipped:tinkering_table",
+          "La table de bricoleur Chipped et le soufflet de Supplementaries font bon ménage. Fabriquez ces deux éléments pour vos travaux de forge et de mécanique. Petit matériel, grands résultats.",
+          [
+              obj_craft("chipped:tinkering_table", "Fabriquer une table de bricoleur"),
+              obj_craft("supplementaries:bellows", "Fabriquer un soufflet"),
+          ],
+          [rew_xp(60)], [req_quest("t01_initiation")])
+    quest("t05_herboriste", "metiers", 5, "Herboriste du village", "chipped:botanist_workbench",
+          "Chipped et Village's Plus ajoutent établi de botaniste et table d'horticulteur. Fabriquez-les pour lier artisanat et cultures de l'Atelier. La récolte de demain se prépare dès aujourd'hui.",
+          [
+              obj_craft("chipped:botanist_workbench", "Fabriquer un établi de botaniste"),
+              obj_craft("villagersplus:oak_horticulturist_table", "Fabriquer une table d'horticulteur"),
+          ],
+          [rew_xp(70)], req_quests("t01_initiation", "f02_premiere_recolte"))
+    quest("t06_alchimiste", "metiers", 6, "Alchimiste de l'Atelier", "chipped:alchemy_bench",
+          "L'établi d'alchimie Chipped rencontre la table d'alchimiste Village's Plus et l'essence arcanique d'Iron's Spellbooks. Fabriquez les deux tables pour unir magie et savoir villageois. Les encres n'ont qu'à bien se tenir.",
+          [
+              obj_craft("chipped:alchemy_bench", "Fabriquer un établi d'alchimie"),
+              obj_craft("villagersplus:alchemist_table", "Fabriquer une table d'alchimiste"),
+          ],
+          [rew_xp(90)], req_quests("t04_bricoleur", "m01_essence"))
+    quest("t07_occultiste", "metiers", 7, "Devin & occultiste", "villagersplus:occultist_table",
+          "La table d'occultiste de Village's Plus s'allie à la magie d'Iron's Spellbooks. Fabriquez-la puis réunissez deux perles de l'End. Les mystères de l'Atelier n'attendent plus que vous.",
+          [
+              obj_craft("villagersplus:occultist_table", "Fabriquer une table d'occultiste"),
+              obj_obtain("minecraft:ender_pearl", "Obtenir 2 perles de l'End", 2),
+          ],
+          [rew_xp(90)], req_quests("t06_alchimiste", "m02_grimoire"))
+    quest("t08_oceanographe", "metiers", 8, "Oceanographe & épaves", "villagersplus:oceanographer_table",
+          "La table d'océanographe de Village's Plus et Aquamirae vous envoient explorer les mers. Fabriquez la table puis partez à la recherche d'une épave. Les océans de l'Atelier cachent bien des trésors.",
+          [
+              obj_craft("villagersplus:oceanographer_table", "Fabriquer une table d'océanographe"),
+              obj_visit_structure("aquamirae:shipwreck", "Explorer une épave", "minecraft:map"),
+          ],
+          [rew_xp(80)], req_quests("t01_initiation", "n02_voilier"))
+    quest("t09_cuisinier", "metiers", 9, "Cuisinier de l'Atelier", "cookingforblockheads:tool_rack",
+          "Cooking for Blockheads fournit porte-ustensiles, planche à découper et panier à fruits. Fabriquez ces trois éléments pour compléter votre cuisine. Chaque outil a sa place.",
+          [
+              obj_craft("cookingforblockheads:tool_rack", "Fabriquer un porte-ustensiles"),
+              obj_craft("cookingforblockheads:cutting_board", "Fabriquer une planche à découper"),
+              obj_craft("cookingforblockheads:fruit_basket", "Fabriquer un panier à fruits"),
+          ],
+          [rew_xp(70)], [req_quest("c03_marmite")])
+    quest("t10_cordier", "metiers", 10, "Cordier & emballeur", "supplementaries:rope",
+          "Avec Supplementaries, la corde et le sac se fabriquent facilement. Confectionnez-les pour vos petits artisanats du quotidien. Ils serviront aussi bien au hamac qu'aux expéditions.",
+          [
+              obj_craft("supplementaries:rope", "Fabriquer de la corde"),
+              obj_craft("supplementaries:sack", "Fabriquer un sac"),
+          ],
+          [rew_xp(50)], [req_quest("p03_etabli")])
+    quest("t11_fourneaux", "metiers", 11, "Cuisinier de feu", "candlelight:cooking_pan",
+          "Candlelight ajoute poêle et marmite pour les plats mijotés. Fabriquez les deux pour varier les préparations de l'Atelier. Les bons petits plats se préparent aussi sur Candlelight.",
+          [
+              obj_craft("candlelight:cooking_pan", "Fabriquer une poêle"),
+              obj_craft("candlelight:cooking_pot", "Fabriquer une marmite Candlelight"),
+          ],
+          [rew_xp(60)], [req_quest("c03_marmite")])
+    quest("t12_village_artisans", "metiers", 12, "Le village des artisans", "minecraft:emerald",
+          "Tous les artisanats sont en place : le village tourne à plein régime. Échangez vingt fois avec les villageois et discutez dix fois avec eux ; les statistiques déjà accumulées comptent. Cette récompense célèbre votre réseau d'artisans.",
+          [
+              obj_stat("minecraft:traded_with_villager", "Échanger avec les villageois", "minecraft:emerald", 20),
+              obj_stat("minecraft:talked_to_villager", "Discuter avec les villageois", "minecraft:book", 10),
+          ],
+          [rew_xp(200), rew_item("minecraft:emerald", 12)],
+          req_quests("t02_tisserand", "t03_verrier", "t04_bricoleur", "t05_herboriste",
+                      "t06_alchimiste", "t07_occultiste", "t08_oceanographe", "t09_cuisinier",
+                      "t10_cordier", "t11_fourneaux"))
+
+    # ---------------------------------------------------------------- Chapitre 12 : Bâtisseurs (9)
+    quest("b01_baguette", "batisseurs", 1, "La baguette de construction", "constructionwand:stone_wand",
+          "Construction Wand permet de poser plusieurs blocs d'un seul coup. Commencez avec la baguette en pierre pour bâtir plus vite vos premières structures. Les grands chantiers de l'Atelier commencent ici.",
+          [obj_craft("constructionwand:stone_wand", "Fabriquer une baguette en pierre")],
+          [rew_xp(40)], [req_quest("p03_etabli")])
+    quest("b02_toits", "batisseurs", 2, "Toits & fenêtres", "mcwroofs:oak_roof",
+          "Macaw's Roofs et Macaw's Windows habillent vos maisons. Fabriquez un toit en chêne et une fenêtre en chêne. Votre toit prend enfin des allures de demeure.",
+          [
+              obj_craft("mcwroofs:oak_roof", "Fabriquer un toit en chêne"),
+              obj_craft("mcwwindows:oak_window", "Fabriquer une fenêtre en chêne"),
+          ],
+          [rew_xp(50)], [req_quest("b01_baguette")])
+    quest("b03_portes", "batisseurs", 3, "Portes & clôtures", "mcwdoors:oak_four_panel_door",
+          "Macaw's Doors et Macaw's Fences multiplient portes et barrières en bois. Fabriquez une porte à quatre panneaux et une palissade en chêne. De quoi fermer et clôturer avec style.",
+          [
+              obj_craft("mcwdoors:oak_four_panel_door", "Fabriquer une porte à quatre panneaux"),
+              obj_craft("mcwfences:oak_picket_fence", "Fabriquer une palissade en chêne"),
+          ],
+          [rew_xp(50)], [req_quest("b01_baguette")])
+    quest("b04_ponts", "batisseurs", 4, "Ponts & chemins", "mcwbridges:oak_log_bridge_middle",
+          "Macaw's Bridges, Paths et Trapdoors relient vos constructions au paysage. Fabriquez un pont en rondins, un chemin en planches et une trappe en tonneau. Les chemins de l'Atelier ne s'arrêtent plus aux portes.",
+          [
+              obj_craft("mcwbridges:oak_log_bridge_middle", "Fabriquer un pont en rondins"),
+              obj_craft("mcwpaths:oak_planks_path", "Fabriquer un chemin en planches"),
+              obj_craft("mcwtrpdoors:oak_barrel_trapdoor", "Fabriquer une trappe en tonneau"),
+          ],
+          [rew_xp(60)], [req_quest("b01_baguette")])
+    quest("b05_baguettes_fer", "batisseurs", 5, "Baguettes renforcées", "constructionwand:iron_wand",
+          "Construction Wand propose des paliers en fer et en diamant. Fabriquez la baguette en fer puis la baguette en diamant. Chaque palier accélère encore vos chantiers.",
+          [
+              obj_craft("constructionwand:iron_wand", "Fabriquer une baguette en fer"),
+              obj_craft("constructionwand:diamond_wand", "Fabriquer une baguette en diamant"),
+          ],
+          [rew_xp(70)], [req_quest("b01_baguette")])
+    quest("b06_trompe_oeil", "batisseurs", 6, "L'art du trompe-l'œil", "copycats:copycat_block",
+          "Copycats+ et FramedBlocks permettent d'imiter n'importe quel bloc. Fabriquez un bloc copieur, une copie de tuyau et un cube encadré. L'illusion parfaite commence dès le premier bloc !",
+          [
+              obj_craft("copycats:copycat_block", "Fabriquer un bloc copieur"),
+              obj_craft("copycats:copycat_fluid_pipe", "Fabriquer une copie de tuyau"),
+              obj_craft("framedblocks:framed_cube", "Fabriquer un cube encadré"),
+          ],
+          [rew_xp(80)], [req_quest("b02_toits")])
+    quest("b07_copie_meca", "batisseurs", 7, "Copier la mécanique", "copycats:copycat_cogwheel",
+          "Copycats+ reproduit la mécanique Create dans toutes les formes. Fabriquez une copie de roue dentée, puis obtenez une copie de poutre et une copie d'arbre par découpe (stonecutting). La technique se fond dans le décor.",
+          [
+              obj_craft("copycats:copycat_cogwheel", "Fabriquer une copie de roue dentée"),
+              obj_obtain("copycats:copycat_beam", "Obtenir une copie de poutre"),
+              obj_obtain("copycats:copycat_shaft", "Obtenir une copie d'arbre"),
+          ],
+          [rew_xp(90)], [req_quest("b06_trompe_oeil")])
+    quest("b08_toutes_formes", "batisseurs", 8, "Toutes les formes", "copycats:copycat_slab",
+          "Dalles, escaliers, murs et portes : Copycats+ imite toutes les formes. Fabriquez une copie de dalle et une copie d'escalier, puis obtenez un mur et une porte par découpe (stonecutting). Les finitions n'auront plus aucune limite.",
+          [
+              obj_craft("copycats:copycat_slab", "Fabriquer une copie de dalle"),
+              obj_craft("copycats:copycat_stairs", "Fabriquer une copie d'escalier"),
+              obj_obtain("copycats:copycat_wall", "Obtenir une copie de mur"),
+              obj_obtain("copycats:copycat_door", "Obtenir une copie de porte"),
+          ],
+          [rew_xp(100)], [req_quest("b06_trompe_oeil")])
+    quest("b09_architecte", "batisseurs", 9, "L'architecte de l'Atelier", "constructionwand:infinity_wand",
+          "La baguette infinie de Construction Wand est le rêve de tout bâtisseur. Fabriquez-la avec ses deux cœurs, Ange et Destruction. Votre atelier mérite bien deux diamants pour ce chef-d'œuvre d'ingénierie.",
+          [
+              obj_craft("constructionwand:infinity_wand", "Fabriquer la baguette infinie"),
+              obj_craft("constructionwand:core_angel", "Fabriquer le cœur Ange"),
+              obj_craft("constructionwand:core_destruction", "Fabriquer le cœur Destruction"),
+          ],
+          [rew_xp(200), rew_item("minecraft:diamond", 2)],
+          req_quests("b05_baguettes_fer", "b08_toutes_formes"))
+
+    # ---------------------------------------------------------------- Chapitre 13 : Explorateurs (9)
+    quest("ex01_campements", "explorateurs", 1, "Campements oubliés", "crittersandcompanions:grappling_hook",
+          "Critters & Companions, Explorify et Structory vous emmènent hors des sentiers battus. Fabriquez un grappin, puis visitez un campement et un camp abandonné. Les premiers repères d'une grande expédition sont posés.",
+          [
+              obj_craft("crittersandcompanions:grappling_hook", "Fabriquer un grappin"),
+              obj_visit_structure("explorify:campsite", "Visiter un campement", "minecraft:campfire"),
+              obj_visit_structure("structory:abandoned_camp", "Visiter un camp abandonné", "minecraft:charcoal"),
+          ],
+          [rew_xp(60)], [req_quest("n02_voilier")])
+    quest("ex02_donjons", "explorateurs", 2, "Donjons oubliés", "minecraft:bone",
+          "YUNG's Better Dungeons remanie les donjons classiques. Explorez un donjon squelette et un donjon zombie. Les ossements et la chair putride de la récompense ne sont qu'un début.",
+          [
+              obj_visit_structure("betterdungeons:skeleton_dungeon", "Visiter un donjon squelette", "minecraft:bone"),
+              obj_visit_structure("betterdungeons:zombie_dungeon", "Visiter un donjon zombie", "minecraft:rotten_flesh"),
+          ],
+          [rew_xp(80)], [req_quest("ex01_campements")])
+    quest("ex03_temples", "explorateurs", 3, "Temples de pierre et de jungle", "minecraft:sandstone",
+          "YUNG's Better Desert Temples et Better Jungle Temples recèlent des architectures impressionnantes. Visitez un temple du désert et un temple de la jungle. Prenez le temps d'admirer chaque salle.",
+          [
+              obj_visit_structure("betterdeserttemples:desert_temple", "Visiter un temple du désert", "minecraft:sandstone"),
+              obj_visit_structure("betterjungletemples:jungle_temple", "Visiter un temple de la jungle", "minecraft:mossy_cobblestone"),
+          ],
+          [rew_xp(80)], [req_quest("ex01_campements")])
+    quest("ex04_manoirs", "explorateurs", 4, "Manoirs & mausolées", "minecraft:dark_oak_planks",
+          "Structory et Explorify cachent des lieux chargés d'histoire. Visitez un vieux manoir et un mausolée. Leurs couloirs n'ont pas fini de livrer leurs secrets.",
+          [
+              obj_visit_structure("structory:old_manor", "Visiter un vieux manoir", "minecraft:dark_oak_planks"),
+              obj_visit_structure("explorify:mausoleum", "Visiter un mausolée", "minecraft:stone_bricks"),
+          ],
+          [rew_xp(80)], [req_quest("ex01_campements")])
+    quest("ex05_forteresses", "explorateurs", 5, "Forteresses & monastères", "minecraft:bell",
+          "Mowzie's Mobs et Illager Invasion dressent des lieux hostiles. Visitez un monastère et un fort illageois. Préparez vos armes avant d'y croiser leurs occupants.",
+          [
+              obj_visit_structure("mowziesmobs:monastery", "Visiter un monastère", "minecraft:bell"),
+              obj_visit_structure("illagerinvasion:illager_fort", "Visiter un fort illageois", "minecraft:crossbow"),
+          ],
+          [rew_xp(100)], [req_quest("ex02_donjons")])
+    quest("ex06_incendium", "explorateurs", 6, "Les terres de feu (Incendium)", "minecraft:weeping_vines",
+          "Incendium ajoute biomes et structures au Nether. Visitez la Vallée des pleurs et le Château interdit. La soif y descend plus vite : n'oubliez pas votre gourde militaire !",
+          [
+              obj_visit_biome("incendium:weeping_valley", "Visiter la Vallée des pleurs", "minecraft:weeping_vines"),
+              obj_visit_structure("incendium:forbidden_castle", "Visiter le Château interdit", "minecraft:gilded_blackstone"),
+          ],
+          [rew_xp(100)], [req_quest("x02_nether")])
+    quest("ex07_oceans", "explorateurs", 7, "Les océans oubliés", "minecraft:map",
+          "Aquamirae et YUNG's Better Ocean Monuments peuplent les mers de dangers et de mystères. Visitez un avant-poste pirate et un monument océanique. Cette expédition préparera l'armurerie abyssale et les boss des glaces.",
+          [
+              obj_visit_structure("aquamirae:pirate_outpost", "Visiter un avant-poste pirate", "minecraft:map"),
+              obj_visit_structure("betteroceanmonuments:ocean_monument", "Visiter un monument océanique", "minecraft:prismarine_shard"),
+          ],
+          [rew_xp(90)], [req_quest("n03_coggue")])
+    quest("ex08_merveilles", "explorateurs", 8, "Merveilles naturelles", "minecraft:amethyst_shard",
+          "Terralith et Biomes We've Gone embellissent le monde de biomes spectaculaires. Visitez la Forêt de pluie d'améthyste et le Bayou. Les paysages valent à eux seuls le détour.",
+          [
+              obj_visit_biome("terralith:amethyst_rainforest", "Visiter la Forêt de pluie d'améthyste", "minecraft:amethyst_shard"),
+              obj_visit_biome("biomeswevegone:bayou", "Visiter le Bayou", "minecraft:mangrove_propagule"),
+          ],
+          [rew_xp(80)], [req_quest("ex01_campements")])
+    quest("ex09_grand_tour", "explorateurs", 9, "Le tour de l'Atelier", "minecraft:ender_eye",
+          "Vous avez parcouru les campements, donjons, temples, manoirs, forteresses, océans et merveilles du monde. Il reste les lieux les plus reculés : une épave de l'End et le Sanctuaire d'Incendium. Ce grand tour couronne vos explorations et vous prépare aux légendes.",
+          [
+              obj_visit_structure("explorify:end_shipwreck", "Visiter une épave de l'End", "minecraft:ender_eye"),
+              obj_visit_structure("incendium:sanctum", "Visiter le Sanctuaire", "minecraft:blaze_powder"),
+          ],
+          [rew_xp(300), rew_item("minecraft:diamond", 4)],
+          req_quests("ex01_campements", "ex02_donjons", "ex03_temples", "ex04_manoirs",
+                      "ex05_forteresses", "ex06_incendium", "ex07_oceans", "ex08_merveilles",
+                      "x05_end"))
+
+    # ---------------------------------------------------------------- Chapitre 14 : Profondeurs (8)
+    quest("pr01_equipement", "profondeurs", 1, "L'équipement du spéléologue", "spelunkery:depth_gauge",
+          "Spelunkery ajoute de quoi mesurer la profondeur et survivre aux ravins. Fabriquez un profondimètre et un parachute. La descente dans les profondeurs peut commencer.",
+          [
+              obj_craft("spelunkery:depth_gauge", "Fabriquer un profondimètre"),
+              obj_craft("spelunkery:parachute", "Fabriquer un parachute"),
+          ],
+          [rew_xp(50)], [req_quest("p05_four")])
+    quest("pr02_burins", "profondeurs", 2, "Burins & aimant", "spelunkery:flint_hammer_and_chisel",
+          "Le marteau-burin en silex casse les blocs mous, et la boussole magnétique repère la magnétite. Fabriquez ces deux outils Spelunkery. Ils guideront vos premiers pas sous terre.",
+          [
+              obj_craft("spelunkery:flint_hammer_and_chisel", "Fabriquer un marteau-burin en silex"),
+              obj_craft("spelunkery:magnetic_compass", "Fabriquer une boussole magnétique"),
+          ],
+          [rew_xp(70)], [req_quest("pr01_equipement")])
+    quest("pr03_aimant", "profondeurs", 3, "Aimant & foreuse compacte", "spelunkery:item_magnet",
+          "Spelunkery facilite la récolte avec un aimant à objets et une foreuse à compression. Fabriquez les deux pour miner plus vite et plus proprement. Les minerais n'ont qu'à bien se tenir.",
+          [
+              obj_craft("spelunkery:item_magnet", "Fabriquer un aimant à objets"),
+              obj_craft("spelunkery:compression_blast_miner", "Fabriquer une foreuse à compression"),
+          ],
+          [rew_xp(80)], [req_quest("pr02_burins")])
+    quest("pr04_echo_fork", "profondeurs", 4, "Écho des profondeurs", "spelunkery:echo_fork",
+          "La fourche à écho détecte les trésors enfouis, tandis que le marteau-burin en obsidienne vient à bout des blocs les plus durs. Fabriquez ces deux outils Spelunkery. Les grottes profondes livreront bientôt leurs secrets.",
+          [
+              obj_craft("spelunkery:echo_fork", "Fabriquer une fourche à écho"),
+              obj_craft("spelunkery:obsidian_hammer_and_chisel", "Fabriquer un marteau-burin en obsidienne"),
+          ],
+          [rew_xp(90)], [req_quest("pr03_aimant")])
+    quest("pr05_autre_cote", "profondeurs", 5, "L'Autre Côté", "minecraft:sculk",
+          "Deeper and Darker ouvre l'Autre Côté, la dimension des profondeurs. Entrez-y pour la première fois, en prévoyant de quoi survivre au sculk. Un tout nouveau monde vous attend.",
+          [obj_dim("deeperdarker:otherside", "Entrer dans l'Autre Côté", "minecraft:sculk")],
+          [rew_xp(120)], [req_quest("pr04_echo_fork")])
+    quest("pr06_temple_ancien", "profondeurs", 6, "Le temple ancien", "minecraft:sculk_catalyst",
+          "Le temple ancien de Deeper and Darker renferme la carapace de Warden. Explorez-le et récupérez une carapace dans ses coffres. Elle sera essentielle à la suite de votre équipement.",
+          [
+              obj_visit_structure("deeperdarker:ancient_temple", "Explorer un temple ancien", "minecraft:sculk_catalyst"),
+              obj_obtain("deeperdarker:warden_carapace", "Obtenir une carapace de Warden"),
+          ],
+          [rew_xp(100)], [req_quest("pr05_autre_cote")])
+    quest("pr07_echos_renforces", "profondeurs", 7, "Échos renforcés", "deeperdarker:reinforced_echo_shard",
+          "Avec la carapace de Warden, forgez un éclat d'écho renforcé et une boussole antique. Fabriquez ces deux objets Deeper and Darker. Vous maîtrisez désormais les échos du temple.",
+          [
+              obj_craft("deeperdarker:reinforced_echo_shard", "Fabriquer un éclat d'écho renforcé"),
+              obj_craft("deeperdarker:ancient_compass", "Fabriquer la boussole antique"),
+          ],
+          [rew_xp(100)], [req_quest("pr06_temple_ancien")])
+    quest("pr08_resonarium", "profondeurs", 8, "Maître de l'Autre Côté", "deeperdarker:resonarium_pickaxe",
+          "Le résonarium provient des Sludges et se forge en équipement de haut niveau. Obtenez une pioche et un plastron en résonarium, puis visitez la Forêt des échos. Vous êtes désormais un maître de l'Autre Côté.",
+          [
+              obj_obtain("deeperdarker:resonarium_pickaxe", "Obtenir une pioche en résonarium"),
+              obj_obtain("deeperdarker:resonarium_chestplate", "Obtenir un plastron en résonarium"),
+              obj_visit_biome("deeperdarker:echoing_forest", "Visiter la Forêt des échos", "deeperdarker:echo_planks"),
+          ],
+          [rew_xp(200), rew_item("deeperdarker:reinforced_echo_shard", 2)],
+          [req_quest("pr07_echos_renforces")])
+
+    # ---------------------------------------------------------------- Chapitre 15 : Armurerie (9)
+    quest("ar01_steampunk", "armurerie", 1, "Style steampunk", "immersive_armors:steampunk_helmet",
+          "Immersive Armors et Create Deco s'associent pour une panoplie steampunk. Après le fer industriel, fabriquez un casque et un plastron steampunk. Or, redstone et pistons donnent le ton.",
+          [
+              obj_craft("immersive_armors:steampunk_helmet", "Fabriquer un casque steampunk"),
+              obj_craft("immersive_armors:steampunk_chestplate", "Fabriquer un plastron steampunk"),
+          ],
+          [rew_xp(80)], [req_quest("cr08_fer_industriel")])
+    quest("ar02_colosses", "armurerie", 2, "Guerrier & colosse", "immersive_armors:warrior_chestplate",
+          "Immersive Armors propose des plastrons robustes pour les combats rapprochés. Fabriquez un plastron de guerrier et un plastron lourd. De quoi encaisser les coups des prochaines créatures.",
+          [
+              obj_craft("immersive_armors:warrior_chestplate", "Fabriquer un plastron de guerrier"),
+              obj_craft("immersive_armors:heavy_chestplate", "Fabriquer un plastron lourd"),
+          ],
+          [rew_xp(90)], [req_quest("ar01_steampunk")])
+    quest("ar03_arcanes", "armurerie", 3, "Robe & ossements", "immersive_armors:robe_chestplate",
+          "Immersive Armors couvre aussi les mages et les nécromants. Fabriquez une robe de mage et un plastron en os. Votre style change, votre défense aussi.",
+          [
+              obj_craft("immersive_armors:robe_chestplate", "Fabriquer une robe de mage"),
+              obj_craft("immersive_armors:bone_chestplate", "Fabriquer un plastron en os"),
+          ],
+          [rew_xp(90)], [req_quest("ar01_steampunk")])
+    quest("ar04_acier", "armurerie", 4, "Acier & fer", "simplyswords:iron_longsword",
+          "Simply Swords fournit de nombreuses lames artisanales. Fabriquez une épée longue en fer, une rapière en fer et une claymore en fer. Cette première panoplie prépare la chasse aux boss.",
+          [
+              obj_craft("simplyswords:iron_longsword", "Fabriquer une épée longue en fer"),
+              obj_craft("simplyswords:iron_rapier", "Fabriquer une rapière en fer"),
+              obj_craft("simplyswords:iron_claymore", "Fabriquer une claymore en fer"),
+          ],
+          [rew_xp(60)], [req_quest("p05_four")])
+    quest("ar05_exotiques", "armurerie", 5, "Hallebarde & coutelas", "simplyswords:iron_halberd",
+          "Simply Swords multiplie les armes exotiques en fer. Fabriquez une hallebarde, un glaive de guerre et un coutelas. Chaque style a sa technique.",
+          [
+              obj_craft("simplyswords:iron_halberd", "Fabriquer une hallebarde en fer"),
+              obj_craft("simplyswords:iron_warglaive", "Fabriquer un glaive de guerre en fer"),
+              obj_craft("simplyswords:iron_cutlass", "Fabriquer un coutelas en fer"),
+          ],
+          [rew_xp(70)], [req_quest("ar04_acier")])
+    quest("ar06_diamant", "armurerie", 6, "L'arsenal de diamant", "simplyswords:diamond_claymore",
+          "Passez à l'arsenal de diamant de Simply Swords. Fabriquez une claymore, un glaive et une épée longue en diamant. Vos lames sont prêtes pour des adversaires plus coriaces.",
+          [
+              obj_craft("simplyswords:diamond_claymore", "Fabriquer une claymore en diamant"),
+              obj_craft("simplyswords:diamond_glaive", "Fabriquer un glaive en diamant"),
+              obj_craft("simplyswords:diamond_longsword", "Fabriquer une épée longue en diamant"),
+          ],
+          [rew_xp(100)], req_quests("ar05_exotiques", "x01_diamants"))
+    quest("ar07_abyssal", "armurerie", 7, "Trempe abyssale", "aquamirae:terrible_upgrade_smithing_template",
+          "Aquamirae ajoute des modèles de forge abyssaux. Le modèle terrible s'obtient dans les bourses pirates ou les trésors ; le modèle abyssal se fabrique ensuite en grille avec quatre éclats de cimetière de navires et quatre améthystes abyssales. Préparez votre trempe avant d'affronter les boss des glaces.",
+          [
+              obj_obtain("aquamirae:terrible_upgrade_smithing_template", "Obtenir un modèle de forge terrible"),
+              obj_craft("aquamirae:abyssal_upgrade_smithing_template", "Fabriquer un modèle de forge abyssal"),
+          ],
+          [rew_xp(140)], req_quests("ar06_diamant", "ex07_oceans"))
+    quest("ar08_trempe_ultime", "armurerie", 8, "Trempe ultime", "simplyswords:netherite_claymore",
+          "La forge (smithing) transforme vos armes et armures en équipements ultimes. Obtenez une claymore en Netherite Simply Swords, puis des plastrons Netherite-diamant et Netherite-émeraude Advanced Netherite. Les alliages du Nether prennent enfin toute leur valeur.",
+          [
+              obj_obtain("simplyswords:netherite_claymore", "Obtenir une claymore en Netherite"),
+              obj_obtain("advancednetherite:netherite_diamond_chestplate", "Obtenir un plastron Netherite-diamant"),
+              obj_obtain("advancednetherite:netherite_emerald_chestplate", "Obtenir un plastron Netherite-émeraude"),
+          ],
+          [rew_xp(150)], req_quests("ar06_diamant", "x07_netherite_avancee"))
+    quest("ar09_arsenal", "armurerie", 9, "L'arsenal complet", "advancednetherite:netherite_iron_chestplate",
+          "Il ne manque que deux plastrons pour compléter les quatre alliages Advanced Netherite. Obtenez les plastrons Netherite-fer et Netherite-or. Votre arsenal est désormais complet, prêt pour les plus grands défis.",
+          [
+              obj_obtain("advancednetherite:netherite_iron_chestplate", "Obtenir un plastron Netherite-fer"),
+              obj_obtain("advancednetherite:netherite_gold_chestplate", "Obtenir un plastron Netherite-or"),
+          ],
+          [rew_xp(200), rew_item("minecraft:netherite_scrap", 2)],
+          req_quests("ar08_trempe_ultime", "x08_netherite_fer_or"))
+
+    # ---------------------------------------------------------------- Chapitre 16 : Boss & légendes (15)
+    quest("bo01_wroughtnaut", "boss", 1, "Le Colosse de fer", "minecraft:iron_block",
+          "Mowzie's Mobs garde ses plus grands guerriers dans des chambres oubliées. Affrontez le Ferrous Wroughtnaut, le colosse de fer, pour ouvrir la voie à toute la branche des boss. Préparez de bonnes armes avant d'entrer dans sa chambre.",
+          [obj_kill("mowziesmobs:ferrous_wroughtnaut", "Vaincre le Ferrous Wroughtnaut", "minecraft:iron_block")],
+          [rew_xp(150)], [req_quest("ar04_acier")])
+    quest("bo02_frostmaw", "boss", 2, "Le Croc-de-Givre", "minecraft:blue_ice",
+          "Frostmaw, le monstre des glaces de Mowzie's Mobs, ne laisse aucun répit. Poursuivez-le et triomphez de lui pour dompter le froid. La glace bleue récompense les plus courageux.",
+          [obj_kill("mowziesmobs:frostmaw", "Vaincre Frostmaw", "minecraft:blue_ice")],
+          [rew_xp(180)], [req_quest("bo01_wroughtnaut")])
+    quest("bo03_umvuthi_naga", "boss", 3, "Le Naga et l'Oiseau-Soleil", "minecraft:feather",
+          "Mowzie's Mobs place sur votre route deux gardiens redoutables : Umvuthi, l'Oiseau-Soleil, et le Naga. Affrontez-les pour prouver votre valeur. Leurs plumes et écailles valent leur pesant d'or.",
+          [
+              obj_kill("mowziesmobs:umvuthi", "Vaincre Umvuthi, l'Oiseau-Soleil", "minecraft:feather"),
+              obj_kill("mowziesmobs:naga", "Vaincre le Naga", "minecraft:green_dye"),
+          ],
+          [rew_xp(200)], [req_quest("bo01_wroughtnaut")])
+    quest("bo04_sir_pumpkinhead", "boss", 4, "Sir Pumpkinhead", "minecraft:carved_pumpkin",
+          "Born in Chaos déchaîne ses terreurs, à commencer par Sir Pumpkinhead. Vaincre ce premier boss ouvre la chaîne des créatures de cauchemar. Gardez une citrouille sculptée en souvenir.",
+          [obj_kill("born_in_chaos_v1:sir_pumpkinhead", "Vaincre Sir Pumpkinhead", "minecraft:carved_pumpkin")],
+          [rew_xp(150)], [req_quest("bo01_wroughtnaut")])
+    quest("bo05_chevalier_chaos", "boss", 5, "Le Chevalier du Chaos", "minecraft:iron_sword",
+          "Le Fallen Chaos Knight est un chevalier corrompu de Born in Chaos. Affrontez-le pour poursuivre votre ascension parmi les terreurs. Son armure ne vous facilitera pas la tâche.",
+          [obj_kill("born_in_chaos_v1:fallen_chaos_knight", "Vaincre le Fallen Chaos Knight", "minecraft:iron_sword")],
+          [rew_xp(180)], [req_quest("bo04_sir_pumpkinhead")])
+    quest("bo06_lifestealer", "boss", 6, "Le Dévoreur & le Traqueur", "minecraft:rotten_flesh",
+          "Born in Chaos envoie deux créatures de cauchemar : le Lifestealer et le Nightmare Stalker. Vaincre les deux vous rapproche du Seigneur des Citrouilles. Restez sur vos gardes, même dans l'ombre.",
+          [
+              obj_kill("born_in_chaos_v1:lifestealer", "Vaincre le Lifestealer", "minecraft:rotten_flesh"),
+              obj_kill("born_in_chaos_v1:nightmare_stalker", "Vaincre le Nightmare Stalker", "minecraft:black_dye"),
+          ],
+          [rew_xp(220)], [req_quest("bo05_chevalier_chaos")])
+    quest("bo07_bonescaller_krampus", "boss", 7, "Le Grand Invocateur & Krampus", "minecraft:bone",
+          "Born in Chaos mêle nécromancie et terreur hivernale. Affrontez le Supreme Bonescaller et Krampus. Ces deux adversaires complètent les épreuves qui précèdent le Lord Pumpkinhead.",
+          [
+              obj_kill("born_in_chaos_v1:supreme_bonescaller", "Vaincre le Supreme Bonescaller", "minecraft:bone"),
+              obj_kill("born_in_chaos_v1:krampus", "Vaincre Krampus", "minecraft:snowball"),
+          ],
+          [rew_xp(220)], [req_quest("bo05_chevalier_chaos")])
+    quest("bo08_lord_pumpkinhead", "boss", 8, "Le Seigneur des Citrouilles", "born_in_chaos_v1:lord_pumpkinheads_lamp",
+          "Le Lord Pumpkinhead est l'apogée de Born in Chaos. Vos combats contre le Lifestealer, le Nightmare Stalker, le Supreme Bonescaller et Krampus vous ont préparé à l'affronter. Sa lampe récompense le vainqueur.",
+          [obj_kill("born_in_chaos_v1:lord_pumpkinhead", "Vaincre le Lord Pumpkinhead", "born_in_chaos_v1:lord_pumpkinheads_lamp")],
+          [rew_xp(300), rew_item("born_in_chaos_v1:lord_pumpkinheads_lamp", 1)],
+          req_quests("bo06_lifestealer", "bo07_bonescaller_krampus"))
+    quest("bo09_mutants", "boss", 9, "Les Mutants déchaînés", "minecraft:rotten_flesh",
+          "Mutant Monsters lâche les quatre mutants classiques sur votre route. Vaincre le zombie, le creeper, le squelette et l'enderman mutants demande de la préparation. Chaque victoire vous rapproche du défi final.",
+          [
+              obj_kill("mutantmonsters:mutant_zombie", "Vaincre un zombie mutant", "minecraft:rotten_flesh"),
+              obj_kill("mutantmonsters:mutant_creeper", "Vaincre un creeper mutant", "minecraft:gunpowder"),
+              obj_kill("mutantmonsters:mutant_skeleton", "Vaincre un squelette mutant", "minecraft:bone"),
+              obj_kill("mutantmonsters:mutant_enderman", "Vaincre un enderman mutant", "minecraft:ender_pearl"),
+          ],
+          [rew_xp(250)], [req_quest("bo01_wroughtnaut")])
+    quest("bo10_trois_fleaux", "boss", 10, "Le Feu, la Glace et l'Illusion", "minecraft:blaze_powder",
+          "Friends & Foes rassemble trois fléaux redoutables : le Wildfire du Nether, l'Iceologer des glaces et l'Illusioner. Affrontez-les chacun dans leur élément. Le Nether et la surface n'auront plus de secrets pour vous.",
+          [
+              obj_kill("friendsandfoes:wildfire", "Vaincre un Wildfire", "minecraft:blaze_powder"),
+              obj_kill("friendsandfoes:iceologer", "Vaincre un Iceologer", "minecraft:packed_ice"),
+              obj_kill("friendsandfoes:illusioner", "Vaincre un Illusioner", "minecraft:bow"),
+          ],
+          [rew_xp(250)], [req_quest("x02_nether")])
+    quest("bo11_cornelia_maze", "boss", 11, "Les Reines des glaces", "minecraft:heart_of_the_sea",
+          "Aquamirae cache deux boss dans le labyrinthe de glace : le Capitaine Cornelia et la Maze Mother. Affrontez-les pour dominer les mers glacées. Ces victoires préparent le combat contre le Briseur de Navires.",
+          [
+              obj_kill("aquamirae:captain_cornelia", "Vaincre le Capitaine Cornelia", "minecraft:heart_of_the_sea"),
+              obj_kill("aquamirae:maze_mother", "Vaincre la Maze Mother", "minecraft:prismarine_shard"),
+          ],
+          [rew_xp(220)], [req_quest("ex07_oceans")])
+    quest("bo12_shipbreaker", "boss", 12, "Le Briseur de Navires", "minecraft:iron_axe",
+          "Le Shipbreaker est le boss final des mers glacées d'Aquamirae. Après Cornelia et la Maze Mother, il ne vous reste plus qu'à l'abattre. Les océans de l'Atelier seront enfin pacifiés.",
+          [obj_kill("aquamirae:shipbreaker", "Vaincre le Shipbreaker", "minecraft:iron_axe")],
+          [rew_xp(280)], [req_quest("bo11_cornelia_maze")])
+    quest("bo13_echo_tyros", "boss", 13, "L'Écho de Tyros", "minecraft:fire_charge",
+          "Iron's Spellbooks vous envoie affronter l'Écho de Tyros, Premier Porteur de Flamme, dans sa citadelle enflammée. Ayez déjà vaincu le Ferrous Wroughtnaut et forgé votre grimoire en fer. Ce combat ouvre la voie au Roi Mort.",
+          [obj_kill("irons_spellbooks:fire_boss", "Vaincre l'Écho de Tyros, Premier Porteur de Flamme", "minecraft:fire_charge")],
+          [rew_xp(260)], req_quests("bo01_wroughtnaut", "m08_grimoire_fer"))
+    quest("bo14_dead_king", "boss", 14, "Le Roi Mort", "minecraft:wither_skeleton_skull",
+          "Le Dead King règne sur la citadelle d'Iron's Spellbooks. Vainquez-le, puis assemblez son phylactère à partir de ses éclats et d'une lanterne des âmes. Quatre lingots arcaniques récompensent ce triomphe.",
+          [
+              obj_kill("irons_spellbooks:dead_king", "Vaincre le Dead King", "minecraft:wither_skeleton_skull"),
+              obj_craft("irons_spellbooks:dead_king_phylactery", "Fabriquer le phylactère du Roi Mort"),
+          ],
+          [rew_xp(320), rew_item("irons_spellbooks:arcane_ingot", 4)],
+          [req_quest("bo13_echo_tyros")])
+    quest("bo15_legende", "boss", 15, "La Légende de l'Atelier", "minecraft:sculk",
+          "Toutes les légendes du pack sont tombées : Lord Pumpkinhead, les quatre mutants, le Wildfire, l'Iceologer, l'Illusioner, le Shipbreaker et le Roi Mort. Il reste le Warden, gardien ultime des profondeurs. Vaincre le Warden scelle votre parcours et fait de vous une légende de l'Atelier.",
+          [obj_kill("minecraft:warden", "Vaincre le Warden", "minecraft:sculk")],
+          [rew_xp(1000), rew_item("minecraft:nether_star", 1)],
+          req_quests("bo08_lord_pumpkinhead", "bo09_mutants", "bo10_trois_fleaux",
+                      "bo12_shipbreaker", "bo14_dead_king"))
 
 
 def main() -> None:
