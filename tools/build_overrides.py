@@ -74,6 +74,9 @@ CHEST_LOOT = {
 }
 
 
+HEALING_POTION_COMPONENTS = {"minecraft:potion_contents": {"potion": "minecraft:healing"}}
+
+
 def build_chest_loot() -> None:
     base = "config/paxi/datapacks/atelier_tresors"
     write_json(f"{base}/pack.mcmeta", {"pack": {"pack_format": 48, "description": "Atelier des Saisons — trésors de l’exploration"}})
@@ -85,6 +88,15 @@ def build_chest_loot() -> None:
             if maximum > 1:
                 entry["functions"] = [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": minimum, "max": maximum}}]
             entries.append(entry)
+        if profile in {"foyer", "exploration"}:
+            entries.extend([
+                {"type": "minecraft:item", "name": "ffbandage:bandage", "weight": 3,
+                 "functions": [{"function": "minecraft:set_count",
+                                "count": {"type": "minecraft:uniform", "min": 1, "max": 2}}]},
+                {"type": "minecraft:item", "name": "minecraft:potion", "weight": 2,
+                 "functions": [{"function": "minecraft:set_components",
+                                "components": HEALING_POTION_COMPONENTS}]},
+            ])
         if spec["empty"]: entries.append({"type": "minecraft:empty", "weight": spec["empty"]})
         write_json(f"{base}/data/atelier_tresors/loot_table/chests/{profile}.json", {
             "type": "minecraft:chest", "pools": [{"rolls": spec["rolls"], "entries": entries}]
@@ -194,6 +206,20 @@ def build_recipe_repairs() -> None:
     base = "config/paxi/datapacks/atelier_recettes"
     write_json(f"{base}/pack.mcmeta", {
         "pack": {"pack_format": 48, "description": "Atelier des Saisons — recettes compatibles"}
+    })
+    # An early alternative to natural regeneration, before brewing is unlocked.
+    write_json(f"{base}/data/atelier_recettes/recipe/remede_au_miel.json", {
+        "type": "minecraft:crafting_shapeless",
+        "category": "misc",
+        "ingredients": [
+            {"item": "minecraft:honey_bottle"},
+            {"item": "minecraft:beetroot"},
+            {"item": "minecraft:gold_nugget"},
+        ],
+        "result": {
+            "id": "minecraft:potion",
+            "components": HEALING_POTION_COMPONENTS,
+        },
     })
     # Cultural Delight refers to an item renamed by Farmer's Delight 1.21.1.
     # Keep the original recipe and accept the doughs already shared by the pack.

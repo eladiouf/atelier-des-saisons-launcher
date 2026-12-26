@@ -76,6 +76,8 @@ CATEGORIES: dict[str, list[str]] = {
         "cosmetic-armor-reworked-forked",
     ],
     "Magie": ["irons-spells-n-spellbooks"],
+    "Soins": ["ffbandage"],
+    "Élevage": ["smart-feeding-troughs", "untitled-duck-mod"],
     "Mining": ["veinminer", "veinminer-client", "create-ore-excavation", "spelunkery"],
     "Building & déco": [
         "macaws-bridges", "macaws-doors", "macaws-roofs", "macaws-windows",
@@ -98,7 +100,7 @@ CATEGORIES: dict[str, list[str]] = {
         "appleskin", "mouse-tweaks", "better-advancements", "polymorph", "controlling",
         "xaeros-minimap", "xaeros-world-map",
         "xaeros-minimap-world-map-waystones-compatibility-forge", "waystones",
-        "sophisticated-backpacks", "sophisticated-storage", "toms-storage",
+        "sophisticated-backpacks", "sophisticated-storage", "toms-storage", "storagedrawers",
         "lootr", "leaves-be-gone", "corpse", "comforts", "carry-on",
         "sodium", "sodium-extra", "ferrite-core",
         "modernfix", "immediatelyfast", "entityculling", "clumps",
@@ -156,6 +158,10 @@ VERSION_OVERRIDES: dict[str, str] = {
     "polymorph": "1.1.0+1.21.1",
     "lootr": "1.21.1-1.11.38.128",
     "sophisticated-storage": "1.21.1-1.6.31.2284",
+    "untitled-duck-mod": "2.0.0-neoforge+1.21.1",
+    "ffbandage": "0.2.1+1.21.1-neoforge",
+    "smart-feeding-troughs": "1.21.1-1.2.0",
+    "storagedrawers": "1.21.1-13.9.2",
     "toms-storage": "1.21-2.4.2",
     "controlling": "19.0.7",
     "searchables": "1.0.2",
@@ -178,6 +184,15 @@ VERSION_OVERRIDES: dict[str, str] = {
 
 # Mods CurseForge uniquement (pas présents sur Modrinth)
 CURSEFORGE_MODS: list[dict] = [
+    {
+        "slug": "solcarrot",
+        "title": "Spice of Life: Carrot Edition",
+        "version": "1.16.6",
+        "filename": "solcarrot-1.21.1-1.16.6.jar",
+        "url": "https://mediafilez.forgecdn.net/files/7374/98/solcarrot-1.21.1-1.16.6.jar",
+        "size": 105355,
+        "category": "Agriculture & mobilier",
+    },
     {
         "slug": "refurbished-furniture",
         "title": "MrCrayfish's Furniture Mod: Refurbished",

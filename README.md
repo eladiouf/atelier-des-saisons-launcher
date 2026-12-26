@@ -1,14 +1,14 @@
 # Atelier des Saisons
 
-**Version client : 1.8.0** · Minecraft 1.21.1 · NeoForge 21.1.268 · 205 mods.
+**Version client : 1.9.0** · Minecraft 1.21.1 · NeoForge 21.1.268 · 210 mods.
 
-Les **Chroniques de l’Atelier** utilisent FTB Quests : 16 chapitres et 170 quêtes en français, quatre actes, une progression des armes aux boss et des trésors supplémentaires dans 30 types de coffres. Les minerais ×3 restent actifs dans les nouveaux chunks.
+Les **Chroniques de l’Atelier** utilisent FTB Quests : 17 chapitres et 174 quêtes en français, quatre actes, une progression des armes aux boss et des trésors supplémentaires dans 30 types de coffres. Les minerais ×3 restent actifs dans les nouveaux chunks.
 
 La migration conserve les mondes et les réglages, mais **la progression Questlog n’est pas transférée automatiquement** vers FTB Quests. Sauvegarde tes mondes avant la mise à jour.
 
-**Serveur :** le serveur et le pack serveur v1.5.0 ne sont pas mis à jour avec cette version. Le client v1.8.0 et le serveur v1.5.0 ne sont pas alignés ; leur mise en compatibilité sera réalisée séparément.
+**Serveur :** le serveur et le pack serveur v1.5.0 ne sont pas mis à jour avec cette version. Le client v1.9.0 et le serveur v1.5.0 ne sont pas alignés ; leur mise en compatibilité sera réalisée séparément.
 
-Téléchargement : [Setup client](https://github.com/eladiouf/atelier-des-saisons-launcher/releases/latest/download/AtelierDesSaisons-Setup.exe). SHA-256 : `077d8f13f33d0b6e43852d90e09bfb3f20eb839786d794cd153a83c92c93df44`.
+Téléchargement : [Setup client](https://github.com/eladiouf/atelier-des-saisons-launcher/releases/latest/download/AtelierDesSaisons-Setup.exe). SHA-256 : `2c83bb9c015da2a87b01de5a0d2110daa9df5835aa580f43479d46568796ef0b`.
 
 Les fichiers FTB sont téléchargés depuis le dépôt officiel FTB. Aeronautics Hot Air Fix, sous licence 0BSD, contient un correctif de compatibilité pour la fermeture de Small Ships.
 
@@ -22,7 +22,7 @@ Les fichiers FTB sont téléchargés depuis le dépôt officiel FTB. Aeronautics
 
 ## Nouveautés v1.6.0 — Parcours élargi (Questlog)
 
-- **« Le Parcours de l'Atelier » passe à 16 chapitres et 163 quêtes en français** (contre 9 chapitres / 60 quêtes) : les 60 quêtes existantes sont conservées à l'identique et **103 nouvelles quêtes** les prolongent (31 extensions + 72 dans 7 nouveaux chapitres).
+- **« Le Parcours de l'Atelier » passe à 17 chapitres et 163 quêtes en français** (contre 9 chapitres / 60 quêtes) : les 60 quêtes existantes sont conservées à l'identique et **103 nouvelles quêtes** les prolongent (31 extensions + 72 dans 7 nouveaux chapitres).
 - **7 nouveaux chapitres** : *Quotidien & confort* (10), *Métiers & artisanat* (12), *Bâtisseurs* (9), *Explorateurs* (9), *Profondeurs* (8), *Armurerie* (9), *Boss & légendes* (15).
 - **8 chapitres existants prolongés** : Eau pure & gourde (+1), Saveurs de saison (+4), Ferme & saisons (+4), Compagnons (+6), L'engrenage Create (+6), Apprenti sorcier (+5), Au-delà (+2), Navigation & stockage (+3).
 - **Des ponts entre mods** : l'eau purifiée alimente l'arroseur Farm & Charm ; le pressoir Vinery rejoint l'accord mets & vins Candlelight ; le fer industriel Create Deco mène aux armures steampunk ; les tables Chipped et Village's Plus croisent la magie d'Iron's Spells ; l'exploration des océans prépare les modèles de forge Aquamirae et l'armurerie ; la Netherite avancée complète l'arsenal ; la chaîne des boss (Mowzie's, Born in Chaos, Mutant Monsters, Friends & Foes, Aquamirae, Iron's Spells, Warden) culmine avec **« La Légende de l'Atelier »**.
@@ -147,7 +147,7 @@ Create 6.0.10, Sable 2.0.7, **Create Aeronautics 1.3.3** (airships, avions, voit
 **VillagersPlus** (+ VillagersTradingPlus), **Guard Villagers**, **Village Taverns**, **Villager Names**, **Bountiful** (bêta, testé), **Chef's Delight**, **Open Parties and Claims** (équipes & protection de bases, intégré à Xaero).
 
 ### Parcours & quêtes (1 mod)
-**Questlog 3.6.0** avec « Le Parcours de l'Atelier » (16 chapitres, 163 quêtes en français dans `config/questlog/`).
+**Questlog 3.6.0** avec « Le Parcours de l'Atelier » (17 chapitres, 163 quêtes en français dans `config/questlog/`).
 
 ### Visuel & voix (13 mods)
 **Simple Voice Chat 2.6.28**, **Iris Shaders 1.8.14-beta.1**, **Colorwheel 1.3.3** (Create/Flywheel + Iris + Sable), **Aeronautics Hot Air Fix**, **EMF** + **ETF** (Fresh Animations), **3D Skin Layers**, **Not Enough Animations**, **Particle Rain**, **Visuality: Reforged**, **Wakes Reforged**, **Chat Heads** (client), **Paxi** (datapacks/resource packs globaux). *(Sodium 0.8.15 et Sodium Extra sont comptés dans Confort & performance.)*
@@ -176,9 +176,9 @@ Le pack embarque un datapack Paxi **`atelier_minerais`** (`config/paxi/datapacks
 - **Hors périmètre** : géodes, structures/décorations Terralith, strates `create:striated_ores_*`, bruitages déterministes `spelunkery:noise_*` et dimension Autre Côté (`deeperdarker`).
 - **Serveur dédié** : en solo/LAN, rien de plus à faire ; sur un serveur (VeryCloud…), copie `config/paxi/datapacks/atelier_minerais/` dans le dossier `config/paxi/datapacks/` du serveur.
 
-### Parcours & quêtes — 16 chapitres, 163 quêtes
+### Parcours & quêtes — 17 chapitres, 163 quêtes
 
-Le mod **Questlog 3.6.0** embarque « Le Parcours de l'Atelier » dans `config/questlog/` (16 chapitres, 163 quêtes, 229 objectifs, 100 % en français, `translatable:false`) :
+Le mod **Questlog 3.6.0** embarque « Le Parcours de l'Atelier » dans `config/questlog/` (17 chapitres, 163 quêtes, 229 objectifs, 100 % en français, `translatable:false`) :
 
 | Acte | Chapitres (quêtes) |
 |---|---|
@@ -284,14 +284,14 @@ pack/
 ```
 
 ### Notes de test (v1.7.0)
-- **Validation statique** : 39 `placed_feature` générés dans `config/paxi/datapacks/atelier_minerais` (pack.mcmeta format 48 + 39 JSON, aucun `configured_feature`/`biome`), préfixe `{"type": "minecraft:count", "count": 3}` en tête de `placement` et suite identique aux payloads effectifs (vanilla, Incendium, Terralith, Create, Iron's Spellbooks, Born in Chaos, Expanded Delight, Cultural Delights, Spelunkery), parité vérifiée avec les jars du pack, aucune feature exclue (géodes, `deeperdarker:*`, `create:striated_ores_*`, `spelunkery:noise_*`, skylands/volcano/boulders) ; **163 quêtes / 16 chapitres** (`config/questlog`, 179 fichiers) et `atelier_compat` (30 fichiers) identiques à l'octet à la v1.6.0 ; nettoyage/regénération du datapack par `tools/build_overrides.py` testés.
+- **Validation statique** : 39 `placed_feature` générés dans `config/paxi/datapacks/atelier_minerais` (pack.mcmeta format 48 + 39 JSON, aucun `configured_feature`/`biome`), préfixe `{"type": "minecraft:count", "count": 3}` en tête de `placement` et suite identique aux payloads effectifs (vanilla, Incendium, Terralith, Create, Iron's Spellbooks, Born in Chaos, Expanded Delight, Cultural Delights, Spelunkery), parité vérifiée avec les jars du pack, aucune feature exclue (géodes, `deeperdarker:*`, `create:striated_ores_*`, `spelunkery:noise_*`, skylands/volcano/boulders) ; **163 quêtes / 17 chapitres** (`config/questlog`, 179 fichiers) et `atelier_compat` (30 fichiers) identiques à l'octet à la v1.6.0 ; nettoyage/regénération du datapack par `tools/build_overrides.py` testés.
 - **Serveur NeoForge dédié (copie de test `build/server_zip_verify_v15`)** : datapack + sonde temporaire (mod retiré ensuite) → **43/43** features sondées : les 39 features ciblées ont bien `count(3)` en premier modificateur avec `feature`/`placement` d'origine conservés (priorité Paxi confirmée sur vanilla, Incendium, Create, Spelunkery, Terralith…), témoins exclus intacts (`spelunkery:magnetite_geode`, `create:striated_ores_overworld`), `spelunkery:noise_iron`/`noise_salt` inchangés (0 placement) ; `Loaded 163 quests and 16 chapters from config.`, 0 erreur Questlog, aucune erreur de parsing liée au datapack, arrêt propre.
 - **Overrides & manifeste** : `ads_overrides_d61cc5d57ad2.zip` (1 555 072 octets, 279 fichiers, sha256 `d61cc5d57ad2e1ff2ac2c9a022fcfede6f00bf3c5059ccb1b58453473502b0a3`) publié sur `pack-v1` ; `pack/manifest.json` en 1.7.0 (203 fichiers, `generated_at` 2026-12-26T02:18:39+00:00) ; ancien asset `ads_overrides_3fe32e2dc496.zip` et assets serveur v1.5.0 conservés.
 - **Setup v1.7.0** : `dist/AtelierDesSaisons.exe --version` → `Atelier des Saisons 1.7.0 — pack 1.7.0` ; `AtelierDesSaisons-Setup.exe` 34 873 786 octets, SHA-256 `45d0b3b72fe4790d9147a8c1c0a446ed95a70472fbc5f6f8ce2e8dc9a8c8f391` ; release GitHub `v1.7.0` publiée (release id 497952523) avec Setup + `.sha256` (94 octets).
 - **Portée** : nouveaux chunks uniquement ; en solo/LAN le datapack client suffit ; sur un serveur dédié (VeryCloud), copier `config/paxi/datapacks/atelier_minerais/` dans `config/paxi/datapacks/` du serveur (pack serveur v1.5.0 et VeryCloud non modifiés).
 
 ### Notes de test (v1.6.0)
-- **Validation statique** : 16 chapitres / 163 quêtes, 103 nouvelles quêtes conformes à la spec (229 objectifs : 141 `item_craft`, 38 `item_obtain`, 24 `entity_kill`, 17 `visit_structure`, 4 `visit_biome`, 3 `stat` rétroactifs, 1 `entity_breed`, 1 `visit_dimension`), 0 erreur, graphe acyclique, `sort_order` contigus, cibles/icônes moddées vérifiées dans les jars, recettes `F` standard sans cycle, et **60 quêtes + 9 chapitres existants identiques à l'octet** par rapport à la v1.5.1.
+- **Validation statique** : 17 chapitres / 163 quêtes, 103 nouvelles quêtes conformes à la spec (229 objectifs : 141 `item_craft`, 38 `item_obtain`, 24 `entity_kill`, 17 `visit_structure`, 4 `visit_biome`, 3 `stat` rétroactifs, 1 `entity_breed`, 1 `visit_dimension`), 0 erreur, graphe acyclique, `sort_order` contigus, cibles/icônes moddées vérifiées dans les jars, recettes `F` standard sans cycle, et **60 quêtes + 9 chapitres existants identiques à l'octet** par rapport à la v1.5.1.
 - **Serveur NeoForge dédié (copie de test)** : `Loaded 163 quests and 16 chapters from config.` au démarrage puis après deux `questlog reload`, **0** `QUESTLOG ERROR` / `Broken Quest`, arrêt propre.
 - **Overrides & manifeste** : `ads_overrides_3fe32e2dc496.zip` (1 535 512 octets, 239 fichiers, sha256 `3fe32e2dc49650bbc41380e507babf65461e1dd71f56d8614cb9694d99b03ac9`) publié sur `pack-v1` ; `pack/manifest.json` en 1.6.0 (203 fichiers, `generated_at` 2026-12-26T01:12:22+00:00) ; ancien asset `ads_overrides_21a653425d83.zip` et assets serveur v1.5.0 conservés.
 - **Setup v1.6.0** : `dist/AtelierDesSaisons.exe --version` → `Atelier des Saisons 1.6.0 — pack 1.6.0` ; `AtelierDesSaisons-Setup.exe` 34 872 423 octets, SHA-256 `82c00659fa468abe9e1ce5b140ba9d28263470baddea98dbd7f314e773374c50` ; release GitHub `v1.6.0` publiée (release id 497905309) avec Setup + `.sha256` (94 octets).

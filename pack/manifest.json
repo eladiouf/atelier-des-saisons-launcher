@@ -1,19 +1,19 @@
 {
  "schema": 1,
  "name": "Atelier des Saisons",
- "pack_version": "1.8.0",
+ "pack_version": "1.9.0",
  "minecraft": "1.21.1",
  "loader": "neoforge-21.1.268",
- "generated_at": "2026-12-26T10:45:40+00:00",
+ "generated_at": "2026-12-26T11:42:39+00:00",
  "repo": "eladiouf/atelier-des-saisons-launcher",
- "release": "v1.8.0",
+ "release": "v1.9.0",
  "bundle": {
   "path": "overrides",
-  "asset": "ads_overrides_2d17aee6339e.zip",
-  "size": 1858313,
-  "sha256": "2d17aee6339e39acf044e1babcab32fa16e21c7ad98c00e4296b8e4914b5e46c",
-  "files": 517,
-  "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/v1.8.0/ads_overrides_2d17aee6339e.zip"
+  "asset": "ads_overrides_46c97dac5a0e.zip",
+  "size": 1860217,
+  "sha256": "46c97dac5a0eb379997c01a04a59c610c20af643ba2fa9edc4bd4b43782b97dc",
+  "files": 520,
+  "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/v1.9.0/ads_overrides_46c97dac5a0e.zip"
  },
  "files": [
   {
@@ -477,6 +477,12 @@
    "sha256": "d87ea28262715ebff45b8a82d493e6b468e7a4521bc021df5d88302196d030a8",
    "asset": "ads_0048_ferritecore-7.0.3-neoforge.jar",
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0048_ferritecore-7.0.3-neoforge.jar"
+  },
+  {
+   "path": "mods/ffbandage-0.2.1+1.21.1-neoforge.jar",
+   "size": 57140,
+   "sha256": "658ac14287fe3a3285aa652bd3ba088221f8f7885319a527bee81eb6f5e53fd8",
+   "url": "https://cdn.modrinth.com/data/kJKZNbK6/versions/TfVbxjaZ/ffbandage-0.2.1%2B1.21.1-neoforge.jar"
   },
   {
    "path": "mods/fish_n_ships-neoforge-1.21.1-1.1.2.jar",
@@ -1120,6 +1126,12 @@
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0203_smallships-neoforge-1.21.1-2.0.2.jar"
   },
   {
+   "path": "mods/smartfeedingtroughs-neoforge-1.21.1-1.2.0.jar",
+   "size": 140934,
+   "sha256": "230be54c302edd8f058a3d58e361d4ec135f24216707f7121211761802720c13",
+   "url": "https://cdn.modrinth.com/data/4dEFIhvD/versions/WN2Y2hQf/smartfeedingtroughs-neoforge-1.21.1-1.2.0.jar"
+  },
+  {
    "path": "mods/sodium-extra-neoforge-0.9.7+mc1.21.1.jar",
    "size": 483383,
    "sha256": "87813933edd3779fbce43784e855f464586ae876d3984290a106eb11dbdf41b8",
@@ -1132,6 +1144,12 @@
    "sha256": "2cb5842101f43d21ebeaa03dc0cf3cd5c88e3893306d00431f276ddfa599bb9a",
    "asset": "ads_0112_sodium-neoforge-0.8.15_mc1.21.1.jar",
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0112_sodium-neoforge-0.8.15_mc1.21.1.jar"
+  },
+  {
+   "path": "mods/solcarrot-1.21.1-1.16.6.jar",
+   "size": 105355,
+   "sha256": "ae3e73a08c8373fbee639b2feaf21c2e08caf9e4a44f8dfa610f44a5143f2fd1",
+   "url": "https://mediafilez.forgecdn.net/files/7374/98/solcarrot-1.21.1-1.16.6.jar"
   },
   {
    "path": "mods/sophisticatedbackpacks-1.21.1-3.26.27.2292.jar",
@@ -1167,6 +1185,12 @@
    "sha256": "e9876f3cabe9e687692281800f65793d061b624bb66475f0c016a32213a31b6e",
    "asset": "ads_0116_spelunkery-1.21.1-0.4.5-neoforge.jar",
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0116_spelunkery-1.21.1-0.4.5-neoforge.jar"
+  },
+  {
+   "path": "mods/StorageDrawers-neoforge-1.21.1-13.9.2.jar",
+   "size": 1056411,
+   "sha256": "c68fd03781bd10adf7efa510be53c616d9ab80f6b386be439ff5d475d9c13759",
+   "url": "https://cdn.modrinth.com/data/guitPqEi/versions/mcdNkfmG/StorageDrawers-neoforge-1.21.1-13.9.2.jar"
   },
   {
    "path": "mods/Structory_26.2_v1.3.7.jar",
@@ -1279,6 +1303,12 @@
    "sha256": "37cbfc2dd141f98ea3dede5720f5f93278ee3c791f18c37f5bdc813ae222b276",
    "asset": "ads_0189_ubesdelight-neoforge-1.21.1-0.4.16.jar",
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0189_ubesdelight-neoforge-1.21.1-0.4.16.jar"
+  },
+  {
+   "path": "mods/untitledduckmod-2.0.0-neoforge+1.21.1.jar",
+   "size": 384969,
+   "sha256": "db97aecac55c42f2cb5e3cce81c275a50897799872fcf47ab98616ad100b9b4c",
+   "url": "https://cdn.modrinth.com/data/ojFjz7JF/versions/SEZMbeVS/untitledduckmod-2.0.0-neoforge%2B1.21.1.jar"
   },
   {
    "path": "mods/veinminer-client-neoforge-2.14.1+1.21.1.jar",

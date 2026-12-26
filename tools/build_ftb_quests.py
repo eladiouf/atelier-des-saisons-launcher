@@ -17,14 +17,47 @@ OUT = ROOT / 'pack_overrides/config/ftbquests/quests'
 DATA = ROOT / 'pack_overrides/config/paxi/datapacks/atelier_chroniques'
 
 CHAPTERS = {
- 'main': 'Les Chroniques', 'eau_pure': "Les Eaux de l’Aube",
- 'cuisine': 'Le Festin des Saisons', 'ferme_saisons': 'Les Racines du Monde',
- 'compagnons': 'Les Gardiens du Foyer', 'armurerie': 'La Forge des Saisons',
- 'create': 'L’Ère des Machines', 'navigation': 'Les Voies du Large',
- 'metiers': 'Le Cercle des Métiers', 'batisseurs': 'Bâtisseurs de Légende',
- 'quotidien': 'La Maison des Saisons', 'magie': 'Le Souffle Arcanique',
- 'explorateurs': 'Les Terres Oubliées', 'profondeurs': 'Les Abysses',
- 'au_dela': 'Au-delà du Voile', 'boss': 'La Geste des Légendes',
+    'main': '§eDépart', 'eau_pure': '§bEau', 'cuisine': '§6Cuisine',
+    'ferme_saisons': '§aFerme', 'compagnons': '§dCompagnons',
+    'armurerie': '§7Armurerie', 'create': '§6Create', 'navigation': '§bNavigation',
+    'metiers': '§eMétiers', 'batisseurs': '§aConstruction', 'quotidien': '§dDécoration',
+    'magie': '§5Magie', 'explorateurs': '§aExploration', 'profondeurs': '§3Profondeurs',
+    'au_dela': '§5Dimensions', 'boss': '§cBoss', 'rangement': '§bRangement',
+}
+GROUPS = {
+    'foyer': ('§aFoyer', ('eau_pure', 'ferme_saisons', 'cuisine', 'compagnons')),
+    'atelier': ('§6Atelier', ('metiers', 'create', 'rangement', 'batisseurs', 'quotidien')),
+    'voyage': ('§bAventure', ('explorateurs', 'navigation', 'profondeurs', 'au_dela')),
+    'epreuves': ('§cÉpreuves', ('armurerie', 'magie', 'boss')),
+}
+SHORT_TITLES = {
+    'p01_bienvenue': 'Bienvenue', 'p02_bois': 'Bois', 'p03_etabli': 'Établi',
+    'p04_abri': 'Abri', 'p05_four': 'Four', 'p06_sac': 'Sac à dos', 'p07_waystone': 'Pierre de retour',
+    'e02_bol_argile': 'Bol en argile', 'e04_gourde': 'Gourde', 'e05_gourde_militaire': 'Gourde militaire',
+    'e06_filtre_sable': 'Filtre à sable', 'e07_source': 'Arrosage', 'c06_cafe_matin': 'Café et pancakes',
+    'c09_boulangerie': 'Boulangerie', 'f05_capteur': 'Capteur de saison', 'f06_bucheron': 'Bûcheron',
+    'f07_verger': 'Verger', 'a04_chat': 'Chat', 'a06_oiseaux': 'Basse-cour',
+    'a10_chasseur_primitif': 'Chasse', 'a11_menagerie': 'Ménagerie',
+    'cr10_aeronautique': 'Aéronautique', 'cr12_offroad': 'Tout-terrain', 'cr13_railways': 'Signalisation',
+    'm02_grimoire': 'Grimoire', 'm11_mithril_boussole': 'Boussole de mithril',
+    'x02_nether': 'Nether', 'x03_cuisine_nether': 'Cuisine du Nether', 'x05_end': 'End',
+    'n02_voilier': 'Voilier', 'n06_terminal': 'Terminal', 'n07_enchants': 'Enchantements',
+    'n09_boussoles': 'Boussoles', 'n11_altimetre': 'Altimètre',
+    'q01_hamac': 'Hamac', 'q03_mobilier': 'Mobilier', 'q06_couture': 'Couture',
+    'q08_decoration': 'Décoration', 'q10_foyer': 'Foyer',
+    't02_tisserand': 'Tisserand', 't05_herboriste': 'Herboriste', 't06_alchimiste': 'Alchimiste',
+    't08_oceanographe': 'Océanographe', 't09_cuisinier': 'Cuisinier', 't12_village_artisans': 'Village des artisans',
+    'b01_baguette': 'Baguette', 'b06_trompe_oeil': 'Trompe-l’œil', 'b09_architecte': 'Architecte',
+    'ex03_temples': 'Temples', 'ex05_forteresses': 'Forteresses', 'ex06_incendium': 'Incendium',
+    'ex08_merveilles': 'Merveilles', 'pr01_equipement': 'Spéléologie', 'pr03_aimant': 'Aimant et foreuse',
+    'pr08_resonarium': 'Resonarium', 'ar05_exotiques': 'Armes exotiques',
+    'bo03_umvuthi_naga': 'Naga et Umvuthi', 'bo05_chevalier_chaos': 'Chevalier du Chaos',
+    'bo06_lifestealer': 'Dévoreur et Traqueur', 'bo07_bonescaller_krampus': 'Invocateur et Krampus',
+    'bo08_lord_pumpkinhead': 'Roi des citrouilles', 'bo09_mutants': 'Mutants',
+    'bo10_trois_fleaux': 'Trois Fléaux', 'bo11_cornelia_maze': 'Reines des glaces',
+    'bo12_shipbreaker': 'Briseur de navires', 'bo15_legende': 'Légende',
+    'bo16_ender_dragon': 'Dragon de l’End', 'ar00_premiere_lame': 'Première lame',
+    'h01_printemps': 'Printemps', 'h02_ete': 'Été', 'h03_automne': 'Automne', 'h04_hiver': 'Hiver',
 }
 SEASONS = {
  'main': 'Printemps', 'eau_pure': 'Printemps', 'cuisine': 'Printemps',
@@ -176,7 +209,7 @@ def quest_shape(chapter: str, key: str) -> tuple[str, float]:
 def build():
     qs={p.stem:json.loads(p.read_text(encoding='utf8')) for p in (SOURCE/'quests').glob('*.json')}
     chapters={p.stem:json.loads(p.read_text(encoding='utf8')) for p in (SOURCE/'chapters').glob('*.json')}
-    assert len(qs)==163 and set(chapters)==set(CHAPTERS)
+    assert len(qs)==163 and set(chapters)==set(CHAPTERS) - {'rangement'}
     craft=lambda item:{'type':'questlog:item_craft','item':item,'required_amount':1}
     kill=lambda entity:{'type':'questlog:entity_kill','entity':entity,'required_amount':1}
     xp=lambda n:{'type':'questlog:experience','experience':n}
@@ -222,6 +255,15 @@ def build():
       'bo15_legende':['bo08_lord_pumpkinhead','bo09_mutants','bo10_trois_fleaux','bo12_shipbreaker','bo14_dead_king','bo16_ender_dragon','bo17_wither','ar09_arsenal'],
     }
     for q,deps in changes.items(): setdeps(qs,q,*deps)
+    drawer = 'storagedrawers:oak_full_drawers_1'
+    chapters['rangement'] = {'icon': {'item': drawer}}
+    for key, title, description, item, parent in (
+        ('st01_tiroir', 'Tiroir', 'Fabrique un tiroir pour stocker tes ressources en vrac.', drawer, 'p03_etabli'),
+        ('st02_cle', 'Clé', 'Verrouille le type de ressource du tiroir avec une clé.', 'storagedrawers:drawer_key', 'st01_tiroir'),
+        ('st03_capacite', 'Capacité', 'Prépare une amélioration en fer pour augmenter la capacité du tiroir.', 'storagedrawers:iron_storage_upgrade', 'st01_tiroir'),
+        ('st04_controleur', 'Contrôleur', 'Fabrique un contrôleur pour accéder à plusieurs tiroirs connectés.', 'storagedrawers:controller', 'st01_tiroir'),
+    ):
+        newquest(qs, key, 'rangement', title, description, item, [craft(item)], [xp(30)], [parent])
     graph={q:[r['quest'].split(':',1)[1] for r in v.get('requirements',[])] for q,v in qs.items()}
     done=set(); active=set()
     def visit(q):
@@ -236,8 +278,16 @@ def build():
     grouped=defaultdict(list)
     for k,q in qs.items(): grouped[q['chapter'].split(':',1)[1]].append((k,q))
     save(OUT/'data.snbt',{'version':13,'title':'Les Chroniques de l’Atelier','default_consume_items':False,'progression_mode':'flexible'})
+    save(OUT/'chapter_groups.snbt', {'chapter_groups': [
+        {'id': uid('group', key), 'title': title} for key, (title, _) in GROUPS.items()
+    ]})
+    group_for = {chapter: (uid('group', key), order)
+                 for key, (_, chapters_in_group) in GROUPS.items()
+                 for order, chapter in enumerate(chapters_in_group)}
     for order,(chapter,title) in enumerate(CHAPTERS.items()):
         data={'id':uid('chapter',chapter),'filename':chapter,'title':title,'icon':chapters[chapter]['icon']['item'], 'order_index':order,'quests':[]}
+        if chapter in group_for:
+            data['group'], data['order_index'] = group_for[chapter]
         positions = layout_chapter(chapter, grouped[chapter], graph)
         for index,(key,q) in enumerate(sorted(grouped[chapter],key=lambda kv:(kv[1]['sort_order'],kv[0]))):
             description=q.get('description','')
@@ -253,8 +303,12 @@ def build():
             if key in ('a05_elevage','f09_poulailler'):
                 description+=' Pour cette quête, une reproduction de cette espèce suffit.'
             shape, size = quest_shape(chapter, key)
-            node={'id':uid('quest',key),'title':q['title'], 'shape':shape, 'size':size,
-                  'description':[f'&6{SEASONS[chapter]} — Journal du Maître',LORE[chapter],description],
+            if not any(parent in positions for parent in graph[key]):
+                shape, size = 'diamond', 1.35
+            lore = LORE.get(chapter)
+            description_lines = [f'&6{SEASONS[chapter]} — Journal du Maître', lore, description] if lore else [description]
+            node={'id':uid('quest',key),'title':SHORT_TITLES.get(key, q['title']), 'shape':shape, 'size':size,
+                  'description':description_lines,
                   'icon':icon,'x':positions[key][0],'y':positions[key][1],
                   'tasks':objectives(key,q['objectives']),'rewards':rewards(key,q['rewards']),
                   'dependencies':[uid('quest',x) for x in graph[key]]}

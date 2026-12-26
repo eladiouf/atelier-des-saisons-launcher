@@ -28,8 +28,9 @@ import requests
 
 DEFAULT_REPO = "eladiouf/atelier-des-saisons-launcher"
 DEFAULT_RELEASE = "pack-v1"
+UPSTREAM_MODS = {"storagedrawers", "solcarrot", "smart-feeding-troughs", "untitled-duck-mod", "ffbandage"}
 PACK_NAME = "Atelier des Saisons"
-PACK_VERSION = "1.8.0"
+PACK_VERSION = "1.9.0"
 PACK_MC = "1.21.1"
 PACK_NEOFORGE = "21.1.268"
 MANIFEST_URL_TEMPLATE = "https://github.com/{repo}/releases/download/{tag}/{asset}"
@@ -288,6 +289,12 @@ def main() -> int:
             if not src.is_file():
                 raise SystemExit(f"Fichier manquant: {src}")
             rel_path = f"mods/{m['filename']}"
+            if m["slug"] in UPSTREAM_MODS:
+                entries_for_upload.append({
+                    "path": rel_path, "size": src.stat().st_size,
+                    "sha256": sha256_file(src), "url": m["url"],
+                })
+                continue
             if m.get("source") == "ftb-maven":
                 artifact = m["slug"] + "-neoforge"
                 entries_for_upload.append({
@@ -366,6 +373,12 @@ def main() -> int:
         for m in sorted(mods, key=lambda x: x["filename"].lower()):
             src = project / "pack_stage" / "mods" / m["filename"]
             rel_path = f"mods/{m['filename']}"
+            if m["slug"] in UPSTREAM_MODS:
+                entries_for_upload.append({
+                    "path": rel_path, "size": src.stat().st_size,
+                    "sha256": sha256_file(src), "url": m["url"],
+                })
+                continue
             if m.get("source") == "ftb-maven":
                 artifact = m["slug"] + "-neoforge"
                 entries_for_upload.append({

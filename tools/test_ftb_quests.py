@@ -23,8 +23,8 @@ class ConversionTest(unittest.TestCase):
             shutil.rmtree(builder.SOURCE)
 
     def test_counts_and_unique_ids(self):
-        self.assertEqual(16,len(self.chapters))
-        self.assertEqual(170,len(self.quests))
+        self.assertEqual(17,len(self.chapters))
+        self.assertEqual(174,len(self.quests))
         objects=self.chapters+self.quests+[t for q in self.quests for t in q['tasks']+q['rewards']]
         self.assertEqual(len(objects),len({o['id'] for o in objects}))
         self.assertTrue(all(0 < int(o['id'],16) <= 0x7FFFFFFFFFFFFFFF for o in objects))
