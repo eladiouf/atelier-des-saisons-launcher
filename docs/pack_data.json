@@ -15,9 +15,9 @@
     "scope": "Overworld + Nether",
     "datapack": "atelier_minerais"
   },
-  "mod_count": 210,
-  "content_count": 169,
-  "lib_count": 41,
+  "mod_count": 212,
+  "content_count": 170,
+  "lib_count": 42,
   "by_category": {
     "Gear & combat": 5,
     "Create & technique": 16,
@@ -25,7 +25,7 @@
     "Hands-On & immersion": 12,
     "Confort & performance": 34,
     "Hostilité": 8,
-    "Bibliothèques": 41,
+    "Bibliothèques": 42,
     "Exploration & monde": 23,
     "Villages & quotidien": 7,
     "Cuisine & gastronomie": 9,
@@ -40,7 +40,8 @@
     "Soif & survie": 2,
     "Stockage": 1,
     "Élevage": 2,
-    "Soins": 1
+    "Soins": 1,
+    "Exploration": 1
   },
   "mods": [
     {
@@ -436,6 +437,12 @@
     {
       "title": "Diegesis",
       "version": "1.0.0-beta.30+1.21.1-neoforge",
+      "category": "Bibliothèques",
+      "server": true
+    },
+    {
+      "title": "Dirigo",
+      "version": "1.21.1-1.3.0",
       "category": "Bibliothèques",
       "server": true
     },
@@ -899,6 +906,12 @@
       "title": "Pam's HarvestCraft 2 - Trees",
       "version": "1.0.4",
       "category": "Agriculture & mobilier",
+      "server": true
+    },
+    {
+      "title": "ParCool!",
+      "version": "1.21.1-4.0.2.0",
+      "category": "Exploration",
       "server": true
     },
     {

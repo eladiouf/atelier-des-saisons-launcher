@@ -76,6 +76,7 @@ CATEGORIES: dict[str, list[str]] = {
         "cosmetic-armor-reworked-forked",
     ],
     "Magie": ["irons-spells-n-spellbooks"],
+    "Mobilité": ["parcool"],
     "Soins": ["ffbandage"],
     "Élevage": ["smart-feeding-troughs", "untitled-duck-mod"],
     "Mining": ["veinminer", "veinminer-client", "create-ore-excavation", "spelunkery"],
@@ -159,6 +160,8 @@ VERSION_OVERRIDES: dict[str, str] = {
     "lootr": "1.21.1-1.11.38.128",
     "sophisticated-storage": "1.21.1-1.6.31.2284",
     "untitled-duck-mod": "2.0.0-neoforge+1.21.1",
+    "parcool": "1.21.1-4.0.2.0",
+    "dirigo": "1.21.1-1.3.0",
     "ffbandage": "0.2.1+1.21.1-neoforge",
     "smart-feeding-troughs": "1.21.1-1.2.0",
     "storagedrawers": "1.21.1-13.9.2",
@@ -227,6 +230,7 @@ CURSEFORGE_MODS: list[dict] = [
 
 # Bibliothèques dont la dépendance n'est pas déclarée côté Modrinth
 MANUAL_LIBS: list[dict] = [
+    {"slug": "dirigo", "version": "1.21.1-1.3.0", "reason": "Smart Feeding Troughs"},
     {"slug": "dragonlib", "version": "3.1.1+1.21.1-neoforge", "reason": "Create Railways Navigator"},
     {"slug": "kambrik", "version": "8.0.0-beta.2", "reason": "Bountiful"},
 ]

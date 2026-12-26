@@ -388,6 +388,12 @@
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0160_diegesis-neoforge-1.21.1-1.0.0-beta.30.jar"
   },
   {
+   "path": "mods/dirigo-neoforge-1.21.1-1.3.0.jar",
+   "size": 212507,
+   "sha256": "7a8d6b706b75e3f82cd9d60bff08ec5c846a9f4e92c7ee74b5975a792036d605",
+   "url": "https://cdn.modrinth.com/data/zSARzLjX/versions/YTyhdLCj/dirigo-neoforge-1.21.1-1.3.0.jar"
+  },
+  {
    "path": "mods/DoggyTalentsNext-1.21.1-1.19.3.jar",
    "size": 11232151,
    "sha256": "e45c0f07e88a552b58a569434d55fcc575b643f5c244681711292a62c2e2f564",
@@ -977,6 +983,12 @@
    "sha256": "c652e9606336ba207ba4587803be7124b4aa5cabeaee471743903fdff7148d6b",
    "asset": "ads_0208_pamhc2trees-NEOFORGE-1.21.1-1.0.4.jar",
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0208_pamhc2trees-NEOFORGE-1.21.1-1.0.4.jar"
+  },
+  {
+   "path": "mods/ParCool-1.21.1-4.0.2.0.jar",
+   "size": 1265497,
+   "sha256": "82363025dff28359d740c19457b37ce80fd142a1ebc75df96cd85e2dc12c05ef",
+   "url": "https://cdn.modrinth.com/data/Fsvx2bdR/versions/kMBO0X7s/ParCool-1.21.1-4.0.2.0.jar"
   },
   {
    "path": "mods/particlerain-4.0.5+1.21.1-neoforge.jar",
