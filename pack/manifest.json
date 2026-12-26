@@ -367,6 +367,12 @@
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0176_curios-neoforge-9.6.1_1.21.1.jar"
   },
   {
+   "path": "mods/daycounter-1.0.0-neoforge-1.21.1.jar",
+   "size": 124018,
+   "sha256": "af1dbe858744fb757b9e8b3cabe02dc2d684889818dc8dfe7809af5a18fa0acc",
+   "url": "https://cdn.modrinth.com/data/zMVUM7bb/versions/K4FR1odD/daycounter-1.0.0-neoforge-1.21.1.jar"
+  },
+  {
    "path": "mods/deeperdarker-neoforge-1.21.1-1.4.1.jar",
    "size": 3906057,
    "sha256": "eee3f51222b0bcc714def002ff089ac9e131d3cae4575b542fd0a7dd101fe0af",

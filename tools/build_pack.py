@@ -97,6 +97,7 @@ CATEGORIES: dict[str, list[str]] = {
         "wakes-reforged", "paxi", "chat-heads",
     ],
     "Confort & performance": [
+        "simpledaycounter",
         "jei", "jade", "jade-addons-forge", "just-enough-effect-descriptions-jeed",
         "appleskin", "mouse-tweaks", "better-advancements", "polymorph", "controlling",
         "xaeros-minimap", "xaeros-world-map",
@@ -160,6 +161,7 @@ VERSION_OVERRIDES: dict[str, str] = {
     "lootr": "1.21.1-1.11.38.128",
     "sophisticated-storage": "1.21.1-1.6.31.2284",
     "untitled-duck-mod": "2.0.0-neoforge+1.21.1",
+    "simpledaycounter": "1.0.0",
     "parcool": "1.21.1-4.0.2.0",
     "dirigo": "1.21.1-1.3.0",
     "ffbandage": "0.2.1+1.21.1-neoforge",

@@ -15,15 +15,15 @@
     "scope": "Overworld + Nether",
     "datapack": "atelier_minerais"
   },
-  "mod_count": 213,
-  "content_count": 171,
+  "mod_count": 214,
+  "content_count": 172,
   "lib_count": 42,
   "by_category": {
     "Gear & combat": 5,
     "Create & technique": 16,
     "Visuel & voix": 13,
     "Hands-On & immersion": 12,
-    "Confort & performance": 34,
+    "Confort & performance": 35,
     "Hostilité": 8,
     "Bibliothèques": 42,
     "Exploration & monde": 23,
@@ -1004,6 +1004,12 @@
       "version": "neoforge-1.21.1-2.6.28",
       "category": "Visuel & voix",
       "server": true
+    },
+    {
+      "title": "SimpleDayCounter",
+      "version": "1.0.0",
+      "category": "Confort & performance",
+      "server": false
     },
     {
       "title": "Simply Swords",

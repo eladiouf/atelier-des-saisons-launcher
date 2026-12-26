@@ -1,6 +1,6 @@
 # Atelier des Saisons
 
-**Version client : 1.9.0** · Minecraft 1.21.1 · NeoForge 21.1.268 · 213 mods.
+**Version client : 1.9.0** · Minecraft 1.21.1 · NeoForge 21.1.268 · 214 mods.
 
 Les **Chroniques de l’Atelier** utilisent FTB Quests : 17 chapitres et 174 quêtes en français, quatre actes, une progression des armes aux boss et des trésors supplémentaires dans 30 types de coffres. Les minerais ×3 restent actifs dans les nouveaux chunks.
 
