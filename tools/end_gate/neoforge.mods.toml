@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="0BSD"
+[[mods]]
+modId="atelier_end_gate"
+version="1.0.0"
+displayName="Atelier - Accès à l’End"
+[[dependencies.atelier_end_gate]]
+modId="ftbquests"
+type="required"
+versionRange="[2101.1.42,)"
+ordering="AFTER"
+side="SERVER"

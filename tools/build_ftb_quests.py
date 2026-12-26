@@ -225,7 +225,7 @@ def build():
     chronicles=[
       ('h01_printemps','Chronique I — Le Réveil', 'Le premier foyer reprend vie. L’eau, le pain et le fer ont rendu l’espoir à l’Atelier.', ['p07_waystone','e04_gourde','c03_marmite','f03_ferme_charme','a05_elevage','ar04_acier','bo01_wroughtnaut'],150,'minecraft:oak_sapling'),
       ('h02_ete','Chronique II — L’Essor', 'Les roues tournent et les voiles se lèvent. Le sceau de l’Été réchauffe de nouveau le Cœur.', ['bo02_frostmaw','bo03_umvuthi_naga','bo09_mutants','cr08_fer_industriel','n03_coggue','t08_oceanographe','b04_ponts','q03_mobilier','ar01_steampunk'],250,'minecraft:sunflower'),
-      ('h03_automne','Chronique III — Les Ombres', 'Tu as traversé les mers, les profondeurs et l’End. Le troisième sceau éclaire les ombres.', ['bo08_lord_pumpkinhead','bo10_trois_fleaux','bo12_shipbreaker','m06_grimoire_fer','ex06_incendium','pr05_autre_cote','ar07_abyssal'],400,'minecraft:pumpkin'),
+      ('h03_automne','Chronique III — Les Ombres', 'Tu as traversé les mers, les profondeurs et le Nether. Le troisième sceau éclaire les ombres.', ['bo08_lord_pumpkinhead','bo10_trois_fleaux','bo12_shipbreaker','m06_grimoire_fer','ex06_incendium','pr05_autre_cote','ar07_abyssal'],400,'minecraft:pumpkin'),
       ('h04_hiver','Chronique IV — Le Cœur', 'Le Dragon de l’End est tombé. Le Cœur des Saisons bat à nouveau : tu as terminé la campagne de l’Atelier.', ['bo15_legende'],2000,'minecraft:nether_star')]
     for key,title,desc,deps,exp,icon in chronicles:
         newquest(qs,key,'main',title,desc,icon,[{'type':'questlog:read'}],[xp(exp)],deps)
@@ -252,6 +252,7 @@ def build():
       'bo09_mutants':['h01_printemps','ar05_exotiques'],'bo04_sir_pumpkinhead':['h02_ete','ar06_diamant'],
       'bo10_trois_fleaux':['x02_nether','ar06_diamant'],'bo11_cornelia_maze':['h02_ete','ex07_oceans','ar06_diamant'],
       'bo13_echo_tyros':['h03_automne','m08_grimoire_fer'],
+      'x05_end':['x04_blaze','h03_automne','ar09_arsenal','bo17_wither'],
       'bo15_legende':['bo08_lord_pumpkinhead','bo09_mutants','bo10_trois_fleaux','bo12_shipbreaker','bo14_dead_king','bo16_ender_dragon','bo17_wither','ar09_arsenal'],
     }
     for q,deps in changes.items(): setdeps(qs,q,*deps)
@@ -297,6 +298,8 @@ def build():
                 description += ' Construis le navire au chantier naval puis observe-le pour valider la quête.'
             if key == 'cr07_train':
                 description += ' Récupère le boîtier ferroviaire après l’avoir assemblé pour valider cet objectif.'
+            if key == 'x05_end':
+                description += ' Le serveur ouvre le passage lorsque ton équipe a terminé l’Automne, complété son arsenal et vaincu le Wither.'
             if key == 'x03_cuisine_nether':
                 icon='farmersdelight:cooking_pot'
                 description='Même au-delà du Voile, le foyer rassemble les voyageurs. Fabrique une marmite de Farmer’s Delight pour cuisiner dans le Nether.'
