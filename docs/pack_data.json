@@ -15,17 +15,17 @@
     "scope": "Overworld + Nether",
     "datapack": "atelier_minerais"
   },
-  "mod_count": 214,
-  "content_count": 172,
-  "lib_count": 42,
+  "mod_count": 216,
+  "content_count": 173,
+  "lib_count": 43,
   "by_category": {
     "Gear & combat": 5,
     "Create & technique": 16,
     "Visuel & voix": 13,
     "Hands-On & immersion": 12,
-    "Confort & performance": 34,
+    "Confort & performance": 35,
     "Hostilité": 8,
-    "Bibliothèques": 42,
+    "Bibliothèques": 43,
     "Exploration & monde": 23,
     "Villages & quotidien": 7,
     "Cuisine & gastronomie": 9,
@@ -670,6 +670,12 @@
       "server": true
     },
     {
+      "title": "Inventory Profiles Next",
+      "version": "neoforge-1.21.1-2.2.5",
+      "category": "Confort & performance",
+      "server": false
+    },
+    {
       "title": "Iris Shaders",
       "version": "1.8.14-beta.1+1.21.1-neoforge",
       "category": "Visuel & voix",
@@ -740,6 +746,12 @@
       "version": "v21.1.1-1.21.1-NeoForge",
       "category": "Confort & performance",
       "server": true
+    },
+    {
+      "title": "libIPN",
+      "version": "neoforge-1.21.1-6.6.3",
+      "category": "Bibliothèques",
+      "server": false
     },
     {
       "title": "Lithium",
