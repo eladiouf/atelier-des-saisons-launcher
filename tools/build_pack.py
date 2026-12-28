@@ -9,6 +9,7 @@ Produit :
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import os
@@ -70,6 +71,7 @@ CATEGORIES: dict[str, list[str]] = {
     "Hostilité": [
         "borninchaos", "mutant-monsters", "illager-invasion", "creeper-overhaul",
         "mowzies-mobs", "deeperdarker", "friends-and-foes-forge", "aquamirae",
+        "bossesrise",
     ],
     "Gear & combat": [
         "simply-swords", "better-combat", "immersive-armors", "advanced-netherite",
@@ -187,6 +189,8 @@ VERSION_OVERRIDES: dict[str, str] = {
     "treechop": "0.19.3",
     "tree-giant": "2.0.1",
     "pams-harvestcraft-2-trees": "1.0.4",
+    # Bosses finaux (v1.10.0)
+    "bossesrise": "2.1.2",
 }
 
 # Mods CurseForge uniquement (pas présents sur Modrinth)
@@ -409,10 +413,26 @@ def download_verified(url: str, dest: Path, *, size: int | None = None, sha1: st
 
 
 def main() -> int:
+    ap = argparse.ArgumentParser(description="Télécharge et vérifie les fichiers du pack.")
+    ap.add_argument(
+        "--reuse-existing", action="store_true",
+        help="Réutilise les versions de build/pack_meta.json quand le jar local correspond (build reproductible).",
+    )
+    args = ap.parse_args()
+
     (STAGE / "mods").mkdir(parents=True, exist_ok=True)
     (OVERRIDES / "shaderpacks").mkdir(parents=True, exist_ok=True)
     (OVERRIDES / "config" / "paxi" / "resourcepacks").mkdir(parents=True, exist_ok=True)
     BUILD.mkdir(parents=True, exist_ok=True)
+
+    previous: dict[str, dict] = {}
+    if args.reuse_existing and (BUILD / "pack_meta.json").is_file():
+        try:
+            prev_meta = json.loads((BUILD / "pack_meta.json").read_text(encoding="utf-8"))
+            previous = {m["slug"]: m for m in prev_meta.get("mods", []) if m.get("slug")}
+            log(f"Mode reproductible: {len(previous)} mods connus dans build/pack_meta.json")
+        except Exception as e:  # noqa: BLE001
+            log(f"  ! pack_meta.json précédent illisible ({e}), résolution en ligne")
 
     root_to_cat: dict[str, str] = {}
     for cat, slugs in CATEGORIES.items():
@@ -423,6 +443,26 @@ def main() -> int:
     selected: dict[str, dict] = {}
     auto_notes: dict[str, list[str]] = {}
 
+    if previous:
+        reused = 0
+        for slug, prev in previous.items():
+            if prev.get("source") not in ("modrinth", "atelier-0bsd"):
+                continue
+            staged = STAGE / "mods" / prev.get("filename", "")
+            if not (prev.get("filename") and staged.is_file()
+                    and staged.stat().st_size == prev.get("size")
+                    and sha256_file(staged) == prev.get("sha256")):
+                continue
+            entry = {k: v for k, v in prev.items() if k not in ("manual_reason", "required_by")}
+            if slug in root_to_cat:
+                entry["category"] = root_to_cat[slug]
+            if slug in manual_by_slug:
+                entry["manual_reason"] = manual_by_slug[slug]["reason"]
+            entry["_reused"] = True
+            selected[slug] = entry
+            reused += 1
+        log(f"  {reused} mods réutilisés depuis build/pack_meta.json")
+
     def resolve(slug: str, parent: str | None = None):
         if slug in selected:
             if parent and slug not in root_to_cat:
@@ -430,13 +470,32 @@ def main() -> int:
                 if parent not in auto_notes[slug]:
                     auto_notes[slug].append(parent)
             return
+        prev = previous.get(slug)
+        if prev and prev.get("filename"):
+            staged = STAGE / "mods" / prev["filename"]
+            if (staged.is_file() and staged.stat().st_size == prev.get("size")
+                    and sha256_file(staged) == prev.get("sha256")):
+                entry = {k: v for k, v in prev.items() if k not in ("manual_reason", "required_by")}
+                if slug in root_to_cat:
+                    entry["category"] = root_to_cat[slug]
+                if slug in manual_by_slug:
+                    entry["manual_reason"] = manual_by_slug[slug]["reason"]
+                entry["_reused"] = True
+                selected[slug] = entry
+                if parent and slug not in root_to_cat:
+                    auto_notes.setdefault(slug, [])
+                    if parent not in auto_notes[slug]:
+                        auto_notes[slug].append(parent)
+                return
+            log(f"  ↻ {slug}: jar local absent ou modifié, résolution de la version {prev.get('version')}")
         p = project(slug)
         if "error" in p:
             raise RuntimeError(f"Projet Modrinth introuvable: {slug} ({p['error']})")
         vs = versions(slug)
         if not vs:
             raise RuntimeError(f"Aucune version 1.21.1 NeoForge pour {slug}")
-        explicit = VERSION_OVERRIDES.get(slug) or (manual_by_slug.get(slug) or {}).get("version")
+        prev_version = prev.get("version") if prev and prev.get("source") == "modrinth" else None
+        explicit = VERSION_OVERRIDES.get(slug) or (manual_by_slug.get(slug) or {}).get("version") or prev_version
         v = choose_version(slug, vs, explicit)
         f = next((x for x in v["files"] if x.get("primary")), v["files"][0])
         cat = root_to_cat.get(slug, "Bibliothèques")
@@ -537,30 +596,31 @@ def main() -> int:
     for key in sorted(selected.keys(), key=lambda k: selected[k]["filename"].lower()):
         e = selected[key]
         dest = STAGE / "mods" / e["filename"]
-        hashes = e.get("hashes") or {}
-        download_verified(
-            e["url"], dest,
-            size=e["size"] or None,
-            sha1=hashes.get("sha1"),
-            sha512=hashes.get("sha512"),
-        )
-        if e["slug"] == "aeronautics-hot-air-fix":
-            from build_smallships_fix import PATCHED_NAME, make_patched_jar
-            patched = STAGE / "mods" / PATCHED_NAME
-            make_patched_jar(dest, patched)
-            upstream = BUILD / "upstream" / dest.name
-            upstream.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(dest, upstream)
-            dest = patched
-            e["filename"] = PATCHED_NAME
-            e["version"] = "1.1.1-atelier.1"
-            e["source"] = "atelier-0bsd"
+        if not e.get("_reused"):
+            hashes = e.get("hashes") or {}
+            download_verified(
+                e["url"], dest,
+                size=e["size"] or None,
+                sha1=hashes.get("sha1"),
+                sha512=hashes.get("sha512"),
+            )
+            if e["slug"] == "aeronautics-hot-air-fix":
+                from build_smallships_fix import PATCHED_NAME, make_patched_jar
+                patched = STAGE / "mods" / PATCHED_NAME
+                make_patched_jar(dest, patched)
+                upstream = BUILD / "upstream" / dest.name
+                upstream.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(dest, upstream)
+                dest = patched
+                e["filename"] = PATCHED_NAME
+                e["version"] = "1.1.1-atelier.1"
+                e["source"] = "atelier-0bsd"
         sha = sha256_file(dest)
         size = dest.stat().st_size
         # Renseigne la taille réelle (utile pour Framework)
         e["size"] = size
         e["sha256"] = sha
-        meta_mods.append({k: v for k, v in e.items() if k not in ("hashes", "url")})
+        meta_mods.append({k: v for k, v in e.items() if k not in ("hashes", "_reused")})
         manifest_entries.append({
             "path": f"mods/{e['filename']}",
             "size": size,

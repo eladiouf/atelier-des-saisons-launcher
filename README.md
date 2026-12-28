@@ -1,16 +1,25 @@
 # Atelier des Saisons
 
-**Version client : 1.9.0** · Minecraft 1.21.1 · NeoForge 21.1.268 · 216 mods.
+**Version client : 1.10.0** · Minecraft 1.21.1 · NeoForge 21.1.268 · 217 mods.
 
-Les **Chroniques de l’Atelier** utilisent FTB Quests : 17 chapitres et 174 quêtes en français, quatre actes, une progression des armes aux boss et des trésors supplémentaires dans 30 types de coffres. Les minerais ×3 restent actifs dans les nouveaux chunks.
+Les **Chroniques de l’Atelier** utilisent FTB Quests : 22 chapitres et 192 quêtes en français, quatre actes, une progression des armes aux cinq chapitres dédiés aux Colosses de Bosses’Rise et des trésors supplémentaires dans 30 types de coffres. Les minerais ×3 restent actifs dans les nouveaux chunks.
 
 La migration conserve les mondes et les réglages, mais **la progression Questlog n’est pas transférée automatiquement** vers FTB Quests. Sauvegarde tes mondes avant la mise à jour.
 
-**Serveur :** le serveur et le pack serveur v1.5.0 ne sont pas mis à jour avec cette version. Le client v1.9.0 et le serveur v1.5.0 ne sont pas alignés ; leur mise en compatibilité sera réalisée séparément.
+**Serveur :** le serveur et le pack serveur v1.5.0 ne sont pas mis à jour avec cette version. Le client v1.10.0 et le serveur v1.5.0 ne sont pas alignés ; leur mise en compatibilité sera réalisée séparément.
 
-Téléchargement : [Setup client](https://github.com/eladiouf/atelier-des-saisons-launcher/releases/latest/download/AtelierDesSaisons-Setup.exe). SHA-256 : `e8029e0529f46206100ac06522168096a28e3f920fbd0cdd24e5508ae60d64e0`.
+Téléchargement : [Setup client](https://github.com/eladiouf/atelier-des-saisons-launcher/releases/latest/download/AtelierDesSaisons-Setup.exe). **Brouillon v1.10.0 local, non publié : le Setup reste à reconstruire avant publication.** SHA-256 du Setup v1.9.0 actuellement publié : `e8029e0529f46206100ac06522168096a28e3f920fbd0cdd24e5508ae60d64e0`.
 
 Les fichiers FTB sont téléchargés depuis le dépôt officiel FTB. Aeronautics Hot Air Fix, sous licence 0BSD, contient un correctif de compatibilité pour la fermeture de Small Ships.
+
+## Nouveautés v1.10.0 — Les Colosses de Bosses’Rise
+
+> **Brouillon local — non publié.** Manifeste, bundle d’overrides et documentation préparés en local ; aucun upload, aucune release et aucun asset existant modifié.
+
+- **Bosses’Rise 2.1.2** (NeoForge 1.21.1, catégorie `Hostilité`, fichier `block_factorys_bosses-2.1.2-neo-1.21.1.jar`, 23 943 105 octets, SHA-256 `9e230bd509e7aeb3af4c08125db0340734c0179d83483649a16e45c0ea085e8c`) ajoute **5 boss** : Ashlord le Dragon infernal, Nerakyss le Kraken, Sirok le Ver des sables, Skor le Yéti et Helvar le Chevalier des enfers. Traduction française complète (308 clés) fournie par `AtelierFrancais`. GeckoLib 4.9.6 était déjà présent : **217 mods** (174 contenus + 43 bibliothèques), un seul ajout.
+- **5 chapitres dédiés aux Colosses** (groupe Épreuves, après « Boss » : **Ashlord**, **Nerakyss**, **Sirok**, **Skor**, **Helvar**) : chaque chapitre déroule le parcours complet **préparation → localisation de la structure → victoire** (`co01_ashlord` à `co05_helvar`, avec étape équipage pirate pour Nerakyss et clé d’Arène pour Helvar), débloqué en parallèle par `bo15_legende` (Warden), puis **« Unbound »** (`co06_unbound`, checkmark dans `helvar`) qui exige les cinq boss. La Chronique IV « Le Cœur » (`h04_hiver`) dépend désormais aussi d’« Unbound ». Total : **22 chapitres et 192 quêtes** (18 nouvelles), identifiants de victoire conservés.
+- **Ajustements** : les descriptions de `bo15_legende`, `bo16_ender_dragon` et `h04_hiver` mentionnent les cinq Colosses comme ultime défi ; « Unbound » utilise une forme diamant.
+- **Pack** : `pack/manifest.json` régénéré en 1.10.0 (217 fichiers) avec le bundle local `ads_overrides_efa6cb4d3cd1.zip` (861 fichiers, 2 065 369 octets, SHA-256 `efa6cb4d3cd154fab2d5621ef4c8d3f33843f54bac6c9369bd5fe7d33e0f47cc`) ; Bosses’Rise est servi depuis le CDN Modrinth (aucun nouvel asset).
 
 ## Nouveautés v1.7.0 — Minerais ×3
 
@@ -282,6 +291,12 @@ tools/
 pack/
   manifest.json      # manifeste du pack (203 mods + bundle overrides) utilisé par l'updater
 ```
+
+### Notes de test (v1.10.0 — brouillon local)
+- **Validation statique** : 18 chapitres / 180 quêtes (`config/ftbquests/quests`, 18 fichiers de chapitres), 6 nouvelles quêtes `co01_ashlord` → `co06_unbound`, traduction `block_factorys_bosses` 308 clés dans `AtelierFrancais` ; suite `unittest` complète au vert.
+- **Pack** : `build/pack_meta.json` en 1.10.0 (217 mods : 174 contenus + 43 bibliothèques, 593,5 Mo) ; `pack/manifest.json` (217 fichiers, `generated_at` 2026-12-28T13:48:26+00:00) et bundle `ads_overrides_ba2d692b7db1.zip` (857 fichiers) générés localement avec `publish_pack.py --skip-upload` (jeton factice, aucun appel de publication).
+- **Reproductibilité** : `build_pack.py --reuse-existing` réutilise les jars locaux vérifiés de v1.9.0 (Incendium 5.4.4 n’est plus listé par l’API Modrinth en 1.21.1) et ne résout que Bosses’Rise.
+- **Non fait** : aucun test en jeu, aucun Setup v1.10.0 reconstruit, aucune publication GitHub.
 
 ### Notes de test (v1.7.0)
 - **Validation statique** : 39 `placed_feature` générés dans `config/paxi/datapacks/atelier_minerais` (pack.mcmeta format 48 + 39 JSON, aucun `configured_feature`/`biome`), préfixe `{"type": "minecraft:count", "count": 3}` en tête de `placement` et suite identique aux payloads effectifs (vanilla, Incendium, Terralith, Create, Iron's Spellbooks, Born in Chaos, Expanded Delight, Cultural Delights, Spelunkery), parité vérifiée avec les jars du pack, aucune feature exclue (géodes, `deeperdarker:*`, `create:striated_ores_*`, `spelunkery:noise_*`, skylands/volcano/boulders) ; **163 quêtes / 17 chapitres** (`config/questlog`, 179 fichiers) et `atelier_compat` (30 fichiers) identiques à l'octet à la v1.6.0 ; nettoyage/regénération du datapack par `tools/build_overrides.py` testés.

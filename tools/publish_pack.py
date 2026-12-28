@@ -28,9 +28,9 @@ import requests
 
 DEFAULT_REPO = "eladiouf/atelier-des-saisons-launcher"
 DEFAULT_RELEASE = "pack-v1"
-UPSTREAM_MODS = {"inventory-profiles-next", "libipn", "just-hammers", "malisisdoorsreborn", "dirigo", "parcool", "storagedrawers", "solcarrot", "smart-feeding-troughs", "untitled-duck-mod", "ffbandage"}
+UPSTREAM_MODS = {"bossesrise", "inventory-profiles-next", "libipn", "just-hammers", "malisisdoorsreborn", "dirigo", "parcool", "storagedrawers", "solcarrot", "smart-feeding-troughs", "untitled-duck-mod", "ffbandage"}
 PACK_NAME = "Atelier des Saisons"
-PACK_VERSION = "1.9.0"
+PACK_VERSION = "1.10.0"
 PACK_MC = "1.21.1"
 PACK_NEOFORGE = "21.1.268"
 MANIFEST_URL_TEMPLATE = "https://github.com/{repo}/releases/download/{tag}/{asset}"

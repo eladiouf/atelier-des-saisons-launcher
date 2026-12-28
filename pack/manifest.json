@@ -1,19 +1,19 @@
 {
  "schema": 1,
  "name": "Atelier des Saisons",
- "pack_version": "1.9.0",
+ "pack_version": "1.10.0",
  "minecraft": "1.21.1",
  "loader": "neoforge-21.1.268",
- "generated_at": "2026-12-26T13:35:22+00:00",
+ "generated_at": "2026-12-28T18:10:52+00:00",
  "repo": "eladiouf/atelier-des-saisons-launcher",
- "release": "v1.9.0",
+ "release": "v1.10.0",
  "bundle": {
   "path": "overrides",
-  "asset": "ads_overrides_35449ea2c51f.zip",
-  "size": 2053167,
-  "sha256": "35449ea2c51fb5b75f990f1a03f668f1c651e820ffed2de0500c19f7eb64c63e",
-  "files": 853,
-  "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/v1.9.0/ads_overrides_35449ea2c51f.zip"
+  "asset": "ads_overrides_3a6971c7cd81.zip",
+  "size": 2065764,
+  "sha256": "3a6971c7cd817db12d078b63aa59e5c142b14580ea57f18b86b76751686a58ee",
+  "files": 861,
+  "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/v1.10.0/ads_overrides_3a6971c7cd81.zip"
  },
  "files": [
   {
@@ -106,6 +106,12 @@
    "sha256": "0446e9faa98b764ba010ac31e337d14ac96bbb2fbfeff9b599e1efd510dfde5a",
    "asset": "ads_0010_bettercombat-neoforge-2.4.0_1.21.1.jar",
    "url": "https://github.com/eladiouf/atelier-des-saisons-launcher/releases/download/pack-v1/ads_0010_bettercombat-neoforge-2.4.0_1.21.1.jar"
+  },
+  {
+   "path": "mods/block_factorys_bosses-2.1.2-neo-1.21.1.jar",
+   "size": 23943105,
+   "sha256": "9e230bd509e7aeb3af4c08125db0340734c0179d83483649a16e45c0ea085e8c",
+   "url": "https://cdn.modrinth.com/data/q2bV1Tm1/versions/lE9PF6Wp/block_factorys_bosses-2.1.2-neo-1.21.1.jar"
   },
   {
    "path": "mods/born_in_chaos_[Neoforge]_1.21.1_1.7.6.jar",

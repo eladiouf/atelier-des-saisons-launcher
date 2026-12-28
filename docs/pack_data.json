@@ -1,11 +1,11 @@
 {
-  "version": "1.9.0",
+  "version": "1.10.0",
   "minecraft": "1.21.1",
   "neoforge": "neoforge-21.1.268",
   "questlog": {
-    "chapters": 17,
-    "quests": 174,
-    "new_quests": 4,
+    "chapters": 22,
+    "quests": 192,
+    "new_quests": 18,
     "acts": 4,
     "language": "fr"
   },
@@ -15,16 +15,16 @@
     "scope": "Overworld + Nether",
     "datapack": "atelier_minerais"
   },
-  "mod_count": 216,
-  "content_count": 173,
+  "mod_count": 217,
+  "content_count": 174,
   "lib_count": 43,
   "by_category": {
     "Gear & combat": 5,
     "Create & technique": 16,
     "Visuel & voix": 13,
     "Hands-On & immersion": 12,
-    "Confort & performance": 35,
-    "Hostilité": 8,
+    "Confort & performance": 36,
+    "Hostilité": 9,
     "Bibliothèques": 43,
     "Exploration & monde": 23,
     "Villages & quotidien": 7,
@@ -33,16 +33,15 @@
     "Animaux & faune": 6,
     "Mining": 5,
     "Agriculture & mobilier": 10,
+    "Soins": 1,
     "Navigation & bateaux": 2,
     "Parcours & quêtes": 1,
     "Magie": 1,
+    "Building & decoration": 1,
+    "Mobilité": 1,
     "Saisons": 1,
-    "Soif & survie": 2,
-    "Stockage": 1,
     "Élevage": 2,
-    "Soins": 1,
-    "Exploration": 1,
-    "Building & decoration": 1
+    "Soif & survie": 2
   },
   "mods": [
     {
@@ -186,6 +185,12 @@
     {
       "title": "Born in Chaos",
       "version": "1.7.6",
+      "category": "Hostilité",
+      "server": true
+    },
+    {
+      "title": "Bosses'Rise",
+      "version": "2.1.2",
       "category": "Hostilité",
       "server": true
     },
@@ -936,7 +941,7 @@
     {
       "title": "ParCool!",
       "version": "1.21.1-4.0.2.0",
-      "category": "Exploration",
+      "category": "Mobilité",
       "server": true
     },
     {
@@ -1104,7 +1109,7 @@
     {
       "title": "Storage Drawers",
       "version": "1.21.1-13.9.2",
-      "category": "Stockage",
+      "category": "Confort & performance",
       "server": true
     },
     {

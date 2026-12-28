@@ -22,14 +22,25 @@ CHAPTERS = {
     'armurerie': '§7Armurerie', 'create': '§6Create', 'navigation': '§bNavigation',
     'metiers': '§eMétiers', 'batisseurs': '§aConstruction', 'quotidien': '§dDécoration',
     'magie': '§5Magie', 'explorateurs': '§aExploration', 'profondeurs': '§3Profondeurs',
-    'au_dela': '§5Dimensions', 'boss': '§cBoss', 'rangement': '§bRangement',
+    'au_dela': '§5Dimensions', 'boss': '§cBoss',
+    'ashlord': '§4Ashlord', 'kraken': '§3Nerakyss', 'sirok': '§6Sirok',
+    'skor': '§bSkor', 'helvar': '§5Helvar', 'rangement': '§bRangement',
 }
 GROUPS = {
     'foyer': ('§aFoyer', ('eau_pure', 'ferme_saisons', 'cuisine', 'compagnons')),
     'atelier': ('§6Atelier', ('metiers', 'create', 'rangement', 'batisseurs', 'quotidien')),
     'voyage': ('§bAventure', ('explorateurs', 'navigation', 'profondeurs', 'au_dela')),
-    'epreuves': ('§cÉpreuves', ('armurerie', 'magie', 'boss')),
+    'epreuves': ('§cÉpreuves', ('armurerie', 'magie', 'boss', 'ashlord', 'kraken', 'sirok', 'skor', 'helvar')),
 }
+BOSS_CHAPTERS = ('ashlord', 'kraken', 'sirok', 'skor', 'helvar')
+BOSS_ICONS = {
+    'ashlord': 'block_factorys_bosses:dragon_bone',
+    'kraken': 'block_factorys_bosses:kraken_tooth',
+    'sirok': 'block_factorys_bosses:sandworm_gauntlet',
+    'skor': 'block_factorys_bosses:ice_gauntlet',
+    'helvar': 'block_factorys_bosses:knight_sword',
+}
+BOSS_KILL_QUESTS = ('co01_ashlord', 'co02_nerakyss', 'co03_sirok', 'co04_skor', 'co05_helvar')
 SHORT_TITLES = {
     'p01_bienvenue': 'Bienvenue', 'p02_bois': 'Bois', 'p03_etabli': 'Établi',
     'p04_abri': 'Abri', 'p05_four': 'Four', 'p06_sac': 'Sac à dos', 'p07_waystone': 'Pierre de retour',
@@ -57,6 +68,17 @@ SHORT_TITLES = {
     'bo10_trois_fleaux': 'Trois Fléaux', 'bo11_cornelia_maze': 'Reines des glaces',
     'bo12_shipbreaker': 'Briseur de navires', 'bo15_legende': 'Légende',
     'bo16_ender_dragon': 'Dragon final', 'ar00_premiere_lame': 'Première lame',
+    'co01_ashlord_prep': 'Arc et pommes', 'co01_ashlord_tour': 'Tour du Dragon',
+    'co01_ashlord': 'Dragon infernal',
+    'co02_nerakyss_prep': 'Corde et pains', 'co02_nerakyss_epave': 'Épave du Kraken',
+    'co02_nerakyss_equipage': 'Équipage pirate', 'co02_nerakyss': 'Kraken',
+    'co03_sirok_prep': 'Bouclier et gourde', 'co03_sirok_nid': 'Nid du Ver',
+    'co03_sirok': 'Ver des sables',
+    'co04_skor_prep': 'Tenue du froid', 'co04_skor_repaire': 'Repaire du Yéti',
+    'co04_skor': 'Yéti',
+    'co05_helvar_prep': 'Lame pour le Nether', 'co05_helvar_arene': 'Arène des enfers',
+    'co05_helvar_cle': 'Clé de l’Arène', 'co05_helvar': 'Chevalier des enfers',
+    'co06_unbound': 'Unbound',
     'h01_printemps': 'Printemps', 'h02_ete': 'Été', 'h03_automne': 'Automne', 'h04_hiver': 'Hiver',
 }
 SEASONS = {
@@ -66,6 +88,7 @@ SEASONS = {
  'metiers': 'Été', 'batisseurs': 'Été', 'quotidien': 'Été',
  'magie': 'Automne', 'explorateurs': 'Automne', 'profondeurs': 'Automne',
  'au_dela': 'Automne', 'boss': 'Légendes',
+ 'ashlord': 'Légendes', 'kraken': 'Légendes', 'sirok': 'Légendes', 'skor': 'Légendes', 'helvar': 'Légendes',
 }
 ANIMALS = {('entity_tame','minecraft:wolf'):'loup', ('entity_tame','minecraft:cat'):'chat',
            ('entity_breed','minecraft:cow'):'vache', ('entity_breed','minecraft:chicken'):'poule'}
@@ -86,6 +109,11 @@ LORE = {
  'profondeurs':'Sous la pierre, les échos du Cœur guident les explorateurs.',
  'au_dela':'Le Voile sépare l’Atelier des royaumes où dorment les sceaux.',
  'boss':'Les Légendes protègent les sceaux dispersés du Cœur.',
+ 'ashlord':"Premier Colosse de Bosses’Rise, Ashlord règne sur la Tour du Dragon.",
+ 'kraken':"Nerakyss hante les épaves des océans profonds, gardé par son équipage pirate.",
+ 'sirok':"Sirok, le Ver des sables, attend dans son nid au cœur du désert.",
+ 'skor':"Skor, le Yéti, veille dans son repaire des plaines enneigées avec ses squelettes gelés.",
+ 'helvar':"Helvar scelle l’Arène des enfers derrière une porte qui exige sa clé.",
 }
 FRENCH = {
  'item.ftbquests.book':'Livre de quêtes', 'item.ftbquests.book.tooltip':'Clic droit pour ouvrir les quêtes',
@@ -174,7 +202,7 @@ def newquest(qs, key, chapter, title, desc, icon, objs, reward, deps):
     setdeps(qs,key,*deps)
 
 def layout_chapter(chapter: str, items: list, graph: dict) -> dict:
-    """Lay out each chapter left-to-right in dependency order, without overlap."""
+    """Lay out each chapter cleanly left-to-right without overlap or extreme aspect ratios."""
     keys = {key for key, _ in items}
     rank = {key: (q['sort_order'], key) for key, q in items}
     depth = {}
@@ -188,19 +216,31 @@ def layout_chapter(chapter: str, items: list, graph: dict) -> dict:
     for key in keys: level(key)
     layers = defaultdict(list)
     for key in keys: layers[depth[key]].append(key)
+    max_per_col = 5
+    dx = 2.0 if len(layers) >= 8 and max(len(v) for v in layers.values()) == 1 else 2.4
+    dy = 1.85
     positions = {}
+    x_cursor = 0.0
     for col in sorted(layers):
         def order(key):
             parents = [positions[p][1] for p in graph[key] if p in positions]
             return (sum(parents) / len(parents) if parents else 0, rank[key])
         layer = sorted(layers[col], key=order)
-        for row, key in enumerate(layer):
-            positions[key] = (float(col * 2.5), float((row - (len(layer)-1)/2) * 2.0))
+        if len(layer) > max_per_col:
+            # Split very tall columns into two balanced side-by-side sub-columns.
+            half = (len(layer) + 1) // 2
+            subcols = [layer[:half], layer[half:]]
+        else:
+            subcols = [layer]
+        for sub in subcols:
+            for row, key in enumerate(sub):
+                positions[key] = (float(x_cursor), float((row - (len(sub) - 1) / 2) * dy))
+            x_cursor += dx
     return positions
 
 def quest_shape(chapter: str, key: str) -> tuple[str, float]:
     if key.startswith('h0'): return 'hexagon', 1.3
-    if chapter == 'boss': return 'diamond', 1.15
+    if chapter == 'boss' or chapter in BOSS_CHAPTERS: return 'diamond', 1.15
     if chapter == 'compagnons': return 'heart', 1.0
     if chapter == 'create': return 'gear', 1.0
     if chapter == 'armurerie': return 'square', 1.0
@@ -209,24 +249,94 @@ def quest_shape(chapter: str, key: str) -> tuple[str, float]:
 def build():
     qs={p.stem:json.loads(p.read_text(encoding='utf8')) for p in (SOURCE/'quests').glob('*.json')}
     chapters={p.stem:json.loads(p.read_text(encoding='utf8')) for p in (SOURCE/'chapters').glob('*.json')}
-    assert len(qs)==163 and set(chapters)==set(CHAPTERS) - {'rangement'}
+    assert len(qs)==163 and set(chapters)==set(CHAPTERS) - {'rangement',*BOSS_CHAPTERS}
     craft=lambda item:{'type':'questlog:item_craft','item':item,'required_amount':1}
     kill=lambda entity:{'type':'questlog:entity_kill','entity':entity,'required_amount':1}
     xp=lambda n:{'type':'questlog:experience','experience':n}
+    bcraft=lambda item,name,amount=1:{'type':'questlog:item_craft','item':item,'required_amount':amount,'display':{'name':name}}
+    bobtain=lambda item,name,amount=1:{'type':'questlog:item_obtain','item':item,'required_amount':amount,'display':{'name':name}}
+    bkill=lambda entity,name,amount=1:{'type':'questlog:entity_kill','entity':entity,'required_amount':amount,'display':{'name':name}}
+    bstructure=lambda structure,name:{'type':'questlog:visit_structure','structure':structure,'required_amount':1,'display':{'name':name}}
     newquest(qs,'ar00_premiere_lame','armurerie','La Première Lame',
              'Le premier foyer réclame des outils simples. Fabrique une épée et une hache de pierre pour défendre ton atelier.',
              'minecraft:stone_sword',[craft('minecraft:stone_sword'),craft('minecraft:stone_axe')],[xp(25)],['p03_etabli'])
     newquest(qs,'bo16_ender_dragon','boss','Le Dragon de l’Éclipse',
-             'Ultime épreuve de l’Atelier. Termine l’Automne, complète ton arsenal et vaincs le Wither avant d’affronter le Dragon de l’End.',
+             'Épreuve majeure de l’Atelier. Termine l’Automne, complète ton arsenal et vaincs le Wither avant d’affronter le Dragon de l’End. Les Colosses de Bosses’Rise restent l’ultime défi.',
              'minecraft:dragon_head',[kill('minecraft:ender_dragon')],[xp(1200)],['x05_end','h03_automne','ar09_arsenal','bo17_wither'])
     newquest(qs,'bo17_wither','boss','Le Fléau',
              'Le Wither menace le dernier foyer. Invoque-le et vaincs-le pour ouvrir la route du Cœur.',
              'minecraft:wither_skeleton_skull',[kill('minecraft:wither')],[xp(500)],['bo14_dead_king','ar08_trempe_ultime'])
+    # Chapitre Ashlord — préparation, Tour du Dragon, victoire.
+    newquest(qs,'co01_ashlord_prep','ashlord','Chasse au dragon',
+             'Ashlord crache le feu et domine la tour de haut. Fabrique un arc et deux pommes dorées avant de partir en expédition.',
+             'minecraft:bow',[bcraft('minecraft:bow','Fabriquer un arc'),bcraft('minecraft:golden_apple','Fabriquer deux pommes dorées',2)],[xp(150)],['bo15_legende'])
+    newquest(qs,'co01_ashlord_tour','ashlord','La Tour du Dragon',
+             'Utilise la Boussole d’explorateur et cherche « block_factorys_bosses:dragon_tower » (plaines, jungles, marais, savanes, collines venteuses). Gravis ses étages gardés : le spawner d’Ashlord trône au sommet.',
+             'explorerscompass:explorerscompass',[bstructure('block_factorys_bosses:dragon_tower','Repérer la Tour du Dragon')],[xp(200)],['co01_ashlord_prep'])
+    newquest(qs,'co01_ashlord','ashlord','Ashlord, le Dragon infernal',
+             'Ashlord s’éveille dès que tu approches du spawner, au sommet de la Tour du Dragon. Terrasse le Dragon infernal de Bosses’Rise pour briser le premier sceau.',
+             'block_factorys_bosses:dragon_bone',[bkill('block_factorys_bosses:infernal_dragon','Vaincre Ashlord')],[xp(800)],['co01_ashlord_tour'])
+    # Chapitre Nerakyss — préparation, épave, équipage pirate, victoire.
+    newquest(qs,'co02_nerakyss_prep','kraken','Armer l’abordage',
+             'Nerakyss ne surgit qu’une fois l’équipage pirate anéanti. Fabrique un rouleau de corde pour l’abordage et cinq pains pour tenir le siège.',
+             'block_factorys_bosses:rope_roll',[bcraft('block_factorys_bosses:rope_roll','Fabriquer un rouleau de corde'),bcraft('minecraft:bread','Fabriquer cinq pains',5)],[xp(150)],['bo15_legende'])
+    newquest(qs,'co02_nerakyss_epave','kraken','L’Épave du Kraken',
+             'Utilise la Boussole d’explorateur et cherche « block_factorys_bosses:kraken_ship » (océans profonds, froids, tièdes ou tempérés). À moins de 32 blocs du spawner, l’équipage pirate monte à l’abordage.',
+             'explorerscompass:explorerscompass',[bstructure('block_factorys_bosses:kraken_ship','Trouver l’épave du Kraken')],[xp(200)],['co02_nerakyss_prep'])
+    newquest(qs,'co02_nerakyss_equipage','kraken','Déloger l’équipage',
+             'Un capitaine, un fou et un arbalétrier gardent l’épave. Élimine l’équipage pirate : quand il tombe, l’orage éclate et Nerakyss jaillit près de l’épave.',
+             'block_factorys_bosses:pirate_saber',[bkill('block_factorys_bosses:pirate_captain','Vaincre le capitaine pirate'),bkill('block_factorys_bosses:pirate_rook','Vaincre le pirate fou'),bkill('block_factorys_bosses:crossbow_pirate','Vaincre le pirate arbalétrier')],[xp(250)],['co02_nerakyss_epave'])
+    newquest(qs,'co02_nerakyss','kraken','Nerakyss, le Kraken',
+             'L’équipage tombé, l’orage éclate et Nerakyss jaillit près de l’épave. Abats le Kraken de Bosses’Rise pour libérer les mers et briser le deuxième sceau.',
+             'block_factorys_bosses:kraken_tooth',[bkill('block_factorys_bosses:kraken','Vaincre Nerakyss')],[xp(800)],['co02_nerakyss_equipage'])
+    # Chapitre Sirok — préparation, nid, victoire.
+    newquest(qs,'co03_sirok_prep','sirok','Braver le désert',
+             'Le désert brûle et Sirok frappe sous le sable. Fabrique un bouclier et emporte une gourde en cuir pour tenir dans la chaleur.',
+             'minecraft:shield',[bcraft('minecraft:shield','Fabriquer un bouclier'),bobtain('thirstcanteen:leather_canteen','Avoir une gourde en cuir')],[xp(150)],['bo15_legende'])
+    newquest(qs,'co03_sirok_nid','sirok','Le Nid du Ver des sables',
+             'Utilise la Boussole d’explorateur et cherche « block_factorys_bosses:sandworm_nest » au cœur du désert. Repère le terrier : le Ver des sables y attend, prêt à jaillir.',
+             'explorerscompass:explorerscompass',[bstructure('block_factorys_bosses:sandworm_nest','Trouver le nid de Sirok')],[xp(200)],['co03_sirok_prep'])
+    newquest(qs,'co03_sirok','sirok','Sirok, le Ver des sables',
+             'Sirok surgit du nid et empoisonne tout autour de lui. Terrasse le Ver des sables de Bosses’Rise pour briser le troisième sceau ; il laisse tomber son gantelet.',
+             'block_factorys_bosses:sandworm_gauntlet',[bkill('block_factorys_bosses:sandworm','Vaincre Sirok')],[xp(800)],['co03_sirok_nid'])
+    # Chapitre Skor — préparation, repaire, victoire.
+    newquest(qs,'co04_skor_prep','skor','Braver le grand froid',
+             'Les plaines enneigées ne pardonnent pas. Enfile une tunique en cuir et fabrique deux pommes dorées avant d’affronter Skor.',
+             'minecraft:leather_chestplate',[bobtain('minecraft:leather_chestplate','Porter une tunique en cuir'),bcraft('minecraft:golden_apple','Fabriquer deux pommes dorées',2)],[xp(150)],['bo15_legende'])
+    newquest(qs,'co04_skor_repaire','skor','Le Repaire de Skor',
+             'Utilise la Boussole d’explorateur et cherche « block_factorys_bosses:yeti_hideout » dans les plaines enneigées. Le repaire est gardé par cinq squelettes gelés.',
+             'explorerscompass:explorerscompass',[bstructure('block_factorys_bosses:yeti_hideout','Trouver le repaire de Skor')],[xp(200)],['co04_skor_prep'])
+    newquest(qs,'co04_skor','skor','Skor, le Yéti',
+             'Skor et ses cinq squelettes gelés défendent le repaire. Brise la glace et terrasse le Yéti de Bosses’Rise pour briser le quatrième sceau.',
+             'block_factorys_bosses:ice_gauntlet',[bkill('block_factorys_bosses:yeti','Vaincre Skor')],[xp(800)],['co04_skor_repaire'])
+    # Chapitre Helvar — préparation, arène, clé, victoire, puis conclusion Unbound.
+    newquest(qs,'co05_helvar_prep','helvar','Une lame pour l’Outreterre',
+             'Helvar règne sur une arène du Nether. Assure-toi d’avoir une épée en diamant et deux pommes dorées avant de franchir le Voile.',
+             'minecraft:diamond_sword',[bobtain('minecraft:diamond_sword','Avoir une épée en diamant'),bobtain('minecraft:golden_apple','Avoir deux pommes dorées',2)],[xp(150)],['bo15_legende'])
+    newquest(qs,'co05_helvar_arene','helvar','L’Arène des enfers',
+             'Dans le Nether, utilise la Boussole d’explorateur et cherche « block_factorys_bosses:underworld_arena » (vallées d’âmes et terres désolées). Le donjon, la tour et les coffres-forts recèlent la clé de Helvar.',
+             'explorerscompass:explorerscompass',[bstructure('block_factorys_bosses:underworld_arena','Trouver l’Arène des enfers')],[xp(200)],['co05_helvar_prep'])
+    newquest(qs,'co05_helvar_cle','helvar','La Clé de l’Arène',
+             'La grande porte de l’arène ne s’ouvre qu’avec une clé d’Arène des enfers, consommée à l’ouverture. Fouille les coffres rares et les spawners d’épreuve de l’arène, les coffres-forts (environ 35 %, ouverts avec une clé d’épreuve ancienne) ou les âmes et chevaliers de l’arène (environ 1,5 %).',
+             'block_factorys_bosses:underworld_arena_key',[bobtain('block_factorys_bosses:underworld_arena_key','Obtenir une clé d’Arène des enfers')],[xp(250)],['co05_helvar_arene'])
+    newquest(qs,'co05_helvar','helvar','Helvar, le Chevalier des enfers',
+             'La porte franchie, Helvar t’attend dans l’arène avec sa lame et ses rifts. Mets fin au règne du Chevalier des enfers de Bosses’Rise pour briser le cinquième sceau.',
+             'block_factorys_bosses:knight_sword',[bkill('block_factorys_bosses:underworld_knight','Vaincre Helvar')],[xp(800)],['co05_helvar_cle'])
+    newquest(qs,'co06_unbound','helvar','Unbound',
+             'Les cinq Colosses de Bosses’Rise sont tombés : Ashlord, Nerakyss, Sirok, Skor et Helvar. Le dernier sceau se brise ; le Cœur des Saisons peut enfin renaître.',
+             'block_factorys_bosses:ancient_trial_key',[{'type':'questlog:read','display':{'name':'Les cinq Colosses sont tombés'}}],[xp(3000)],
+             list(BOSS_KILL_QUESTS))
+    qs['bo15_legende']['description']=(
+        'Toutes les légendes du pack sont tombées : Lord Pumpkinhead, les quatre mutants, le Wildfire, l’Iceologer, '
+        'l’Illusioner, le Shipbreaker et le Roi Mort. Vaincre le Warden scelle ce parcours et ouvre la route des cinq Colosses de Bosses’Rise : Ashlord, Nerakyss, Sirok, Skor et Helvar.'
+    )
+    if not any(r.get('item') == 'explorerscompass:explorerscompass' for r in qs['bo15_legende'].get('rewards', [])):
+        qs['bo15_legende'].setdefault('rewards', []).append({'type': 'questlog:item', 'item': 'explorerscompass:explorerscompass', 'count': 1})
     chronicles=[
       ('h01_printemps','Chronique I — Le Réveil', 'Le premier foyer reprend vie. L’eau, le pain et le fer ont rendu l’espoir à l’Atelier.', ['p07_waystone','e04_gourde','c03_marmite','f03_ferme_charme','a05_elevage','ar04_acier','bo01_wroughtnaut'],150,'minecraft:oak_sapling'),
       ('h02_ete','Chronique II — L’Essor', 'Les roues tournent et les voiles se lèvent. Le sceau de l’Été réchauffe de nouveau le Cœur.', ['bo02_frostmaw','bo03_umvuthi_naga','bo09_mutants','cr08_fer_industriel','n03_coggue','t08_oceanographe','b04_ponts','q03_mobilier','ar01_steampunk'],250,'minecraft:sunflower'),
       ('h03_automne','Chronique III — Les Ombres', 'Tu as traversé les mers, les profondeurs et le Nether. Le troisième sceau éclaire les ombres.', ['bo08_lord_pumpkinhead','bo10_trois_fleaux','bo12_shipbreaker','m06_grimoire_fer','ex06_incendium','pr05_autre_cote','ar07_abyssal'],400,'minecraft:pumpkin'),
-      ('h04_hiver','Chronique IV — Le Cœur', 'Le Dragon de l’End est tombé. Le Cœur des Saisons bat à nouveau : tu as terminé la campagne de l’Atelier.', ['bo15_legende'],2000,'minecraft:nether_star')]
+      ('h04_hiver','Chronique IV — Le Cœur', 'Les cinq Colosses sont tombés. Le Cœur des Saisons bat à nouveau : tu as terminé la campagne de l’Atelier.', ['bo15_legende','co06_unbound'],2000,'minecraft:nether_star')]
     for key,title,desc,deps,exp,icon in chronicles:
         newquest(qs,key,'main',title,desc,icon,[{'type':'questlog:read'}],[xp(exp)],deps)
     # These links are already implied by the boss branches. Adding them to the
@@ -258,6 +368,8 @@ def build():
     for q,deps in changes.items(): setdeps(qs,q,*deps)
     drawer = 'storagedrawers:oak_full_drawers_1'
     chapters['rangement'] = {'icon': {'item': drawer}}
+    for key, icon in BOSS_ICONS.items():
+        chapters[key] = {'icon': {'item': icon}}
     for key, title, description, item, parent in (
         ('st01_tiroir', 'Tiroir', 'Fabrique un tiroir pour stocker tes ressources en vrac.', drawer, 'p03_etabli'),
         ('st02_cle', 'Clé', 'Verrouille le type de ressource du tiroir avec une clé.', 'storagedrawers:drawer_key', 'st01_tiroir'),
@@ -306,8 +418,10 @@ def build():
             if key in ('a05_elevage','f09_poulailler'):
                 description+=' Pour cette quête, une reproduction de cette espèce suffit.'
             shape, size = quest_shape(chapter, key)
-            if key == 'bo16_ender_dragon':
+            if key in ('bo16_ender_dragon', 'co06_unbound'):
                 shape, size = 'diamond', 1.65
+            elif key in BOSS_KILL_QUESTS:
+                shape, size = 'diamond', 1.30
             elif not any(parent in positions for parent in graph[key]):
                 shape, size = 'diamond', 1.35
             lore = LORE.get(chapter)
@@ -319,6 +433,9 @@ def build():
                   'dependencies':[uid('quest',x) for x in graph[key]]}
             data['quests'].append(node)
         save(OUT/'chapters'/f'{chapter}.snbt',data)
+    for stale in (OUT/'chapters').glob('*.snbt'):
+        if stale.stem not in CHAPTERS:
+            stale.unlink()
     save(DATA/'pack.mcmeta',{'pack':{'pack_format':48,'description':'Chroniques de l’Atelier : objectifs animaux'}})
     for (typ,entity),name in ANIMALS.items():
         trigger='minecraft:tame_animal' if typ=='entity_tame' else 'minecraft:bred_animals'
@@ -327,6 +444,8 @@ def build():
     translations = json.loads((ROOT/'tools/ftb_fr.json').read_text(encoding='utf8'))
     translations.update(FRENCH)
     save(ROOT/'pack_overrides/config/paxi/resourcepacks/AtelierFrancais/assets/ftbquests/lang/fr_fr.json', translations)
+    bossesrise_fr = json.loads((ROOT/'tools/bossesrise_fr.json').read_text(encoding='utf8'))
+    save(ROOT/'pack_overrides/config/paxi/resourcepacks/AtelierFrancais/assets/block_factorys_bosses/lang/fr_fr.json', bossesrise_fr)
     print(f'Generated {len(qs)} quests in {len(CHAPTERS)} chapters; roots: {[k for k,v in graph.items() if not v]}')
 
 if __name__=='__main__': build()
